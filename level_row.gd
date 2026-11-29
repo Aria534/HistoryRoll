@@ -62,9 +62,23 @@ func _fit_name() -> void:
 		return
 	var font := name_label.get_theme_font("font")
 	var font_size := name_font_size
-	# Reserve the lock socket even while unlocked, so names do not shift.
+	# Fit the complete hero name in up to two lines, keeping the lock socket
+	# reserved in both states so unlocking never shifts the lettering.
 	var available_width := maxf(1.0, size.x - name_label.offset_left + name_label.offset_right - 8.0)
-	while font_size > 24 and font.get_string_size(level_title, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > available_width:
+	var available_height := maxf(1.0, size.y + name_label.offset_bottom - name_label.offset_top)
+	var display_title := level_title
+	if font.get_string_size(level_title, HORIZONTAL_ALIGNMENT_LEFT, -1, name_font_size).x > available_width:
+		var last_space := level_title.rfind(" ")
+		if last_space > 0:
+			display_title = level_title.substr(0, last_space) + "\n" + level_title.substr(last_space + 1)
+	name_label.text = display_title
+	while font_size > 24:
+		var paragraph := TextParagraph.new()
+		paragraph.width = available_width
+		paragraph.line_spacing = name_label.get_theme_constant("line_spacing")
+		paragraph.add_string(display_title, font, font_size)
+		if paragraph.get_line_count() <= 2 and paragraph.get_size().y <= available_height:
+			break
 		font_size -= 1
 	name_label.add_theme_font_size_override("font_size", font_size)
 
