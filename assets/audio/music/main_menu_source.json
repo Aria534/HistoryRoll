@@ -1,0 +1,38 @@
+{
+    "source":  "Disney\u0027s Brave - Instrumental Soundtrack.mp3",
+    "source_start_seconds":  19,
+    "source_end_seconds":  58,
+    "duration_seconds":  39,
+    "model":  "UVR-MDX-NET-Inst_HQ_3.onnx",
+    "model_sha256":  "317554b07fe1ea5279a77f2b1520a41ea4b93432560c4ffd08792c30fddf9adc",
+    "uvr_model_fingerprint":  "55657dd70583b0fedfba5f67df11d711",
+    "model_configuration":  {
+                                "compensate":  1.022,
+                                "mdx_dim_f_set":  3072,
+                                "mdx_dim_t_set":  8,
+                                "mdx_n_fft_scale_set":  6144,
+                                "primary_stem":  "Instrumental"
+                            },
+    "primary_stem":  "Instrumental",
+    "overlap":  0.5,
+    "symmetric_denoise":  true,
+    "stft_roundtrip_max_error":  5.9604644775390625E-08,
+    "processing_seconds":  275.75,
+    "original_rms":  0.10752073675394058,
+    "instrumental_rms":  0.10254424065351486,
+    "excluded_stem_rms":  0.020805723965168,
+    "instrumental_peak":  0.5572531819343567,
+    "safety_gain":  1.0,
+    "human_listening_review":  false,
+    "references":  [
+                       "https://github.com/TRvlvr/model_repo/releases/tag/all_public_uvr_models",
+                       "https://raw.githubusercontent.com/TRvlvr/application_data/main/mdx_model_data/model_data_new.json"
+                   ],
+    "output_resource":  "res://assets/audio/music/main_menu.ogg",
+    "output_codec":  "vorbis",
+    "output_sample_rate":  48000,
+    "output_bytes":  705639,
+    "output_sha256":  "67b0842d2b75d9c1fbe4a8523255ba42de27daa8797e0af7aadaa1791293a731",
+    "processing_scope":  "BGM only; story narration, SFX, scenes, and gameplay unchanged.",
+    "review_note":  "Model instrumental stem extracted and playback tested. Human listening is required to confirm no faint vocal residue or separation artifacts."
+}
