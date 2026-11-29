@@ -37,6 +37,10 @@ func _ready() -> void:
 	fade_overlay.modulate.a = 1.0
 	presentation.modulate.a = 0.0
 	logo.scale = Vector2(0.9, 0.9)
+	# Each viewport needs its own scalable nine-slice borders.
+	for target: Control in [tagline, loading_bar]:
+		var style_name := "normal" if target == tagline else "fill"
+		target.add_theme_stylebox_override(style_name, target.get_theme_stylebox(style_name).duplicate())
 	resized.connect(_update_layout)
 	_update_layout()
 	_begin_menu_load()
@@ -187,27 +191,38 @@ func _update_layout() -> void:
 	# Lower the old font minimum before assigning smaller portrait rectangles.
 	for caption: Label in [tagline, subject, loading_label]:
 		caption.add_theme_font_size_override("font_size", 12)
-	var design := Vector2(1065.0, 1477.0)
+	var design := Vector2(1086.0, 1448.0)
 	var factor := minf(safe.size.x / design.x, safe.size.y / design.y)
 	var origin := safe.get_center() - design * factor * 0.5
-	var logo_width := 900.0 * factor
+	var logo_width := 840.0 * factor
 	logo.size = Vector2(logo_width, logo_width / logo.texture.get_size().aspect())
-	logo.position = origin + Vector2((design.x - 900.0) * 0.5, 10.0) * factor
-	tagline.position = origin + Vector2(242.5, 622.0) * factor
-	tagline.size = Vector2(580.0, 62.0) * factor
+	logo.position = origin + Vector2((design.x - 840.0) * 0.5, 10.0) * factor
+	tagline.position = origin + Vector2(260.0, 578.0) * factor
+	tagline.size = Vector2(566.0, 56.0) * factor
 	_fit_caption(tagline, 45.0 * factor)
-	subject_banner.position = origin + Vector2(202.5, 698.0) * factor
-	subject_banner.size = Vector2(660.0, 62.0) * factor
+	subject_banner.position = origin + Vector2(232.0, 646.0) * factor
+	subject_banner.size = Vector2(622.0, 56.0) * factor
 	subject.position = subject_banner.position + Vector2(subject_banner.size.x * 0.03, 0.0)
 	subject.size = subject_banner.size * Vector2(0.94, 1.0)
 	_fit_caption(subject, 38.0 * factor)
 	# Keep this existing node name so scene/script references remain compatible.
 	# Its new texture is the decorative winding board, with live 1–30 lettering.
-	var board_width := 950.0 * factor
+	var board_width := 1000.0 * factor
 	explorers.size = Vector2(board_width, board_width / explorers.texture.get_size().aspect())
-	explorers.position = origin + Vector2(80.0, 727.95) * factor
-	bar_frame.size = Vector2(730.0 * factor, maxf(32.0, 38.0 * factor))
-	bar_frame.position = Vector2(safe.get_center().x - bar_frame.size.x * 0.5, explorers.position.y + explorers.size.y + 44.0 * factor)
+	explorers.position = origin + Vector2(43.0, 592.0) * factor
+	bar_frame.size = Vector2(810.0 * factor, maxf(18.0, 46.0 * factor))
+	bar_frame.position = origin + Vector2((design.x - 810.0) * 0.5, 1338.0) * factor
+	# Keep fill minimums proportional; fixed 10 px borders overflow phone bars.
+	var fill_style := loading_bar.get_theme_stylebox("fill") as StyleBoxTexture
+	fill_style.texture_margin_left = 20.0 * factor
+	fill_style.texture_margin_right = 20.0 * factor
+	fill_style.texture_margin_top = 10.0 * factor
+	fill_style.texture_margin_bottom = 10.0 * factor
+	var caption_style := tagline.get_theme_stylebox("normal") as StyleBoxTexture
+	caption_style.texture_margin_left = 32.0 * factor
+	caption_style.texture_margin_right = 32.0 * factor
+	caption_style.texture_margin_top = 8.0 * factor
+	caption_style.texture_margin_bottom = 8.0 * factor
 	var inset := maxf(2.0, bar_frame.size.y * 0.17)
 	loading_bar.size = bar_frame.size - Vector2.ONE * inset * 2.0
 	loading_bar.position = bar_frame.position + Vector2.ONE * inset

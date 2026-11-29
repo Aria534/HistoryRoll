@@ -5,8 +5,8 @@
 [ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="3_title"]
 [ext_resource type="FontFile" path="res://assets/fonts/Roboto-Variable.ttf" id="4_body"]
 
-[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/background.png" id="5_background"]
-[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/winding_board_perspective.png" id="6_explorers"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/stone_path/background.png" id="5_background"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/stone_path/board.png" id="6_explorers"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/subject_banner.svg" id="7_subject"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/discovery/loading_banner.svg" id="8_loading"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/bar_track.svg" id="9_track"]
@@ -122,6 +122,7 @@ clip_text = true
 vertical_alignment = 1
 
 [node name="SubjectBanner" type="TextureRect" parent="Presentation"]
+z_index = 1
 layout_mode = 1
 anchor_left = 0.204
 anchor_top = 0.476
@@ -132,6 +133,7 @@ texture = ExtResource("7_subject")
 expand_mode = 1
 
 [node name="Subject" type="Label" parent="Presentation"]
+z_index = 2
 layout_mode = 1
 anchor_left = 0.222
 anchor_top = 0.476
