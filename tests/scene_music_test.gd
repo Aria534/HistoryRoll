@@ -26,11 +26,13 @@ func _run() -> void:
 		await _test_loading_handoff(enabled)
 		await _test_scene("res://settings.tscn", AudioScript.MAIN_MENU_TRACK, enabled)
 		await _test_scene("res://player_name_entry.tscn", AudioScript.MAIN_MENU_TRACK, enabled)
-		await _test_scene("res://certificate.tscn", AudioScript.VICTORY_TRACK, enabled)
-		await _test_scene("res://character_unlock.tscn", AudioScript.VICTORY_TRACK, enabled)
-		await _test_scene("res://level_selection.tscn", AudioScript.LEVEL_SELECT_TRACK, enabled)
+		await _test_scene("res://certificate.tscn", AudioScript.MAIN_MENU_TRACK, enabled)
+		await _test_scene("res://character_unlock.tscn", AudioScript.MAIN_MENU_TRACK, enabled)
+		await _test_scene("res://level_selection.tscn", AudioScript.MAIN_MENU_TRACK, enabled)
 		await _test_scene("res://hero_cards.tscn", AudioScript.MAIN_MENU_TRACK, enabled)
-		await _test_scene("res://gameplay_placeholder.tscn", AudioScript.GAMEPLAY_TRACK, enabled)
+		await _test_scene("res://gameplay_placeholder.tscn", AudioScript.MAIN_MENU_TRACK, enabled)
+		await _test_scene("res://story_mode.tscn", AudioScript.MAIN_MENU_TRACK, enabled)
+		await _test_all_board_music(enabled)
 		await _test_story_ending(enabled)
 	audio.stop_music(0.0)
 	audio.set_music_enabled(saved_music, false)
@@ -75,6 +77,26 @@ func _test_loading_handoff(enabled: bool) -> void:
 	_check(player.stream == original_stream, "loading and Main Menu share the same loaded track")
 	if enabled:
 		_check(player.get_playback_position() >= original_position, "Main Menu does not restart the loading soundtrack")
+	# The actual menu scenes must keep the same playback through Choose Your
+	# Level and back; matching a resource alone does not prove it did not restart.
+	var progress = _new_progress()
+	for scene_path: String in ["res://player_name_entry.tscn", "res://level_selection.tscn", "res://main_menu_tscn.tscn"]:
+		var previous_position := player.get_playback_position()
+		var screen = load(scene_path).instantiate()
+		if scene_path != "res://main_menu_tscn.tscn":
+			screen.progress_manager = progress
+		get_root().add_child(screen)
+		await create_timer(0.12).timeout
+		var context := scene_path.get_file() + " menu handoff"
+		_check_music(AudioScript.MAIN_MENU_TRACK, enabled, context)
+		_check(player.stream == original_stream, context + " keeps the same Ogg stream")
+		if enabled:
+			_check(player.get_playback_position() >= previous_position,
+				context + " continues playback without restarting")
+		screen.queue_free()
+		await process_frame
+		await process_frame
+	progress.free()
 	menu.queue_free()
 	splash.queue_free()
 	await process_frame
@@ -110,6 +132,14 @@ func _test_scene(scene_path: String, track_path: String, enabled: bool) -> void:
 		_check(screen.help_overlay.visible and audio.get_current_track_path() == track_path,
 			"Level Selection How to Play keeps the same soundtrack")
 		screen.close_help_button.pressed.emit()
+	elif scene_path == "res://story_mode.tscn":
+		_check(not screen.music_player.playing and screen.procedural_music_playback == null,
+			"cinematic Story Mode does not create a second background score")
+		_check(screen.voice_player.playing, "cinematic narration still plays on its separate bus")
+		screen.pause_button.pressed.emit()
+		_check(not audio.is_music_playing(), "cinematic Pause also pauses the shared soundtrack")
+		screen.pause_button.pressed.emit()
+		_check(audio.is_music_playing() == enabled, "cinematic Resume respects the saved Music setting")
 	elif scene_path == "res://character_unlock.tscn":
 		_check(not screen.has_error and progress.highest_unlocked_level == 1,
 			"unlock music preserves the valid reward flow and does not unlock the next level early")
@@ -121,6 +151,40 @@ func _test_scene(scene_path: String, track_path: String, enabled: bool) -> void:
 	await process_frame
 	await process_frame
 	progress.free()
+
+
+func _test_all_board_music(enabled: bool) -> void:
+	_prepare_audio(enabled)
+	audio.play_music(AudioScript.MAIN_MENU_TRACK, 0.0)
+	await create_timer(0.12).timeout
+	var player := audio.get_node("MusicPlayer") as AudioStreamPlayer
+	var original_stream := player.stream
+	for level_id: int in range(1, 7):
+		var progress = _new_progress()
+		progress.selected_level = level_id
+		progress.highest_unlocked_level = 6
+		var previous_position := player.get_playback_position()
+		var board = load("res://gameplay_placeholder.tscn").instantiate()
+		board.progress_manager = progress
+		get_root().add_child(board)
+		await create_timer(0.12).timeout
+		_check_music(AudioScript.MAIN_MENU_TRACK, enabled, "Level %d board" % level_id)
+		_check(player.stream == original_stream, "Level %d board keeps the same shared stream" % level_id)
+		if enabled:
+			_check(player.get_playback_position() >= previous_position, "Level %d board does not restart music" % level_id)
+		previous_position = player.get_playback_position()
+		# Exercise results using an isolated completion fixture, without touching
+		# the real player's levels or changing any movement/dice rules.
+		board._complete_level()
+		await create_timer(0.12).timeout
+		_check_music(AudioScript.MAIN_MENU_TRACK, enabled, "Level %d results" % level_id)
+		_check(player.stream == original_stream, "Level %d results keep the same shared stream" % level_id)
+		if enabled:
+			_check(player.get_playback_position() >= previous_position, "Level %d results do not restart music" % level_id)
+		board.queue_free()
+		await process_frame
+		await process_frame
+		progress.free()
 
 
 func _test_story_ending(enabled: bool) -> void:
@@ -136,14 +200,23 @@ func _test_story_ending(enabled: bool) -> void:
 	await create_timer(0.7).timeout
 	_check_music(AudioScript.MAIN_MENU_TRACK, enabled, "Story ending / coming-soon screen")
 	_check(not progress.is_story_watched(1), "ending music does not mark an unwatched story complete")
-	# Exercise playback controls without inventing or installing a story movie.
+	var player := audio.get_node("MusicPlayer") as AudioStreamPlayer
+	var original_stream := player.stream
+	var original_position := player.get_playback_position()
 	story.video_available = true
 	story._on_replay_pressed()
-	_check(not audio.is_music_playing() and audio.get_current_track_path().is_empty(),
-		"Replay stops global music before the video owns its audio")
+	var paused_position := player.get_playback_position()
+	await create_timer(0.15).timeout
+	_check(not audio.is_music_playing() and audio.get_current_track_path() == AudioScript.MAIN_MENU_TRACK
+		and player.stream == original_stream, "Replay pauses the shared music while preserving its stream")
+	_check(absf(player.get_playback_position() - paused_position) < 0.03,
+		"video playback holds the shared music at its paused position")
 	story._show_ending(false)
 	await create_timer(0.7).timeout
 	_check_music(AudioScript.MAIN_MENU_TRACK, enabled, "Story ending after Replay")
+	_check(player.stream == original_stream, "video ending resumes the original shared stream")
+	if enabled:
+		_check(player.get_playback_position() >= original_position, "video ending resumes without restarting the soundtrack")
 	story._on_back_pressed()
 	_check(requested == ["res://hero_cards.tscn"], "Story Back keeps the existing Hero Cards destination")
 	story.queue_free()

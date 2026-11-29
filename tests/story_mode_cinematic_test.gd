@@ -96,7 +96,10 @@ func _test_player_controls_and_save() -> void:
 	_check(story.midground_layer is TextureRect and story.foreground_layer is TextureRect, "StoryPlayer uses replaceable texture layers instead of color-only fake layers")
 	_check(story.voice_player.bus == "Master" and story.music_player.bus == "Music" and story.sfx_player.bus == "SFX", "narration, music, and SFX use separate audio buses")
 	_check(story.voice_player.playing, "Lapulapu narration starts with the cinematic shot")
-	_check(story.music_player.playing and story.procedural_music_playback != null, "offline procedural score starts with the cinematic")
+	var audio := get_root().get_node("AudioManager")
+	_check(not story.music_player.playing and story.procedural_music_playback == null
+		and audio.get_current_track_path() == "res://assets/audio/music/main_menu.ogg",
+		"cinematic uses the single global soundtrack without a second procedural score")
 	var character_start: Vector2 = story.character_sprite.position
 	var camera_start: Vector2 = story.background_layer.position
 	var camera_scale_start: Vector2 = story.background_layer.scale

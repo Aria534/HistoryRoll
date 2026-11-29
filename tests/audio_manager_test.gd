@@ -27,7 +27,47 @@ func _run() -> void:
 	_check(AudioServer.get_bus_index("SFX") >= 0, "SFX bus is available")
 	_check(manager.get_child_count() == 1 + AudioManagerScript.SFX_POOL_SIZE, "one music player and a reusable SFX pool are created")
 	_check(manager.is_music_enabled(), "music defaults to enabled when no setting exists")
-	var fallback_started: bool = manager.play_music(AudioManagerScript.MAIN_MENU_TRACK, 0.0)
+	var menu_started: bool = manager.play_music(AudioManagerScript.MAIN_MENU_TRACK, 0.0)
+	var menu_stream := manager.get_child(0).stream as AudioStreamOggVorbis
+	_check(menu_started and menu_stream != null and not manager.is_using_fallback_music(), "Main Menu loads the installed Ogg soundtrack instead of fallback music")
+	_check(menu_stream != null and absf(menu_stream.get_length() - 39.0) < 0.02, "installed menu excerpt lasts 39 seconds (source 00:19-00:58)")
+	_check(menu_stream != null and menu_stream.loop, "installed menu excerpt loops through the existing AudioManager")
+	await create_timer(0.12).timeout
+	var music_player := manager.get_child(0) as AudioStreamPlayer
+	var original_serial: int = manager._transition_serial
+	var original_position := music_player.get_playback_position()
+	for role: String in [AudioManagerScript.LEVEL_SELECT_TRACK, AudioManagerScript.GAMEPLAY_TRACK, AudioManagerScript.VICTORY_TRACK]:
+		_check(manager.play_music(role, 0.6) and manager.get_current_track_path() == AudioManagerScript.MAIN_MENU_TRACK,
+			"built-in role %s resolves to the shared soundtrack" % role.get_file())
+		_check(music_player.stream == menu_stream and manager._transition_serial == original_serial
+			and music_player.get_playback_position() >= original_position,
+			"role %s keeps the same player position without a new fade or restart" % role.get_file())
+	music_player.seek(38.9)
+	await create_timer(0.35).timeout
+	_check(manager.is_music_playing() and music_player.get_playback_position() < 1.0,
+		"actual Ogg playback wraps to the beginning at the 39-second loop boundary")
+	music_player.seek(1.0)
+	await create_timer(0.08).timeout
+	manager.set_music_paused(true)
+	var paused_position := music_player.get_playback_position()
+	await create_timer(0.12).timeout
+	_check(not manager.is_music_playing() and music_player.stream == menu_stream,
+		"temporary video pause keeps the shared stream loaded without audible music")
+	_check(absf(music_player.get_playback_position() - paused_position) < 0.03,
+		"temporary video pause freezes the actual Ogg playback position")
+	manager.set_music_paused(false)
+	await create_timer(0.08).timeout
+	_check(manager.is_music_playing() and music_player.get_playback_position() >= paused_position,
+		"ending the video pause resumes the same Ogg position")
+	manager.set_music_paused(true)
+	manager.set_music_enabled(false, false)
+	_check(not manager.is_music_playing(), "Music OFF remains silent during a video pause")
+	manager.set_music_enabled(true, false)
+	_check(not manager.is_music_playing(), "Music ON cannot start playback while the video pause is active")
+	manager.set_music_paused(false)
+	_check(manager.is_music_playing(), "the enabled soundtrack resumes only after the video pause ends")
+	menu_stream = null
+	var fallback_started: bool = manager.play_music("user://historyroll_missing_music_test.ogg", 0.0)
 	_check(fallback_started and manager.is_using_fallback_music(), "missing OGG files use audible built-in fallback music")
 	_check(manager.is_music_playing(), "fallback music starts when Music is ON")
 	var fallback_peak := 0.0
