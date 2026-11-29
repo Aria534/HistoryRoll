@@ -33,7 +33,7 @@ var selection_message := ""
 
 
 func _ready() -> void:
-	_request_music("res://assets/audio/music/level_select.ogg")
+	_request_music("res://assets/audio/music/main_menu.ogg")
 	resized.connect(_apply_responsive_layout)
 	_apply_responsive_layout()
 	if progress_manager == null:
