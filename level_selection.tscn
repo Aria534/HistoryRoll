@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bi0rgtrdac8qr" path="res://level_selection.gd" id="1_level"]
 [ext_resource type="Texture2D" uid="uid://bwd2oyjmy4ulx" path="res://assets/level_selection_pixel/heritage_courtyard/background.png" id="2_background"]
-[ext_resource type="Texture2D" uid="uid://i0ofebakg1ap" path="res://assets/level_selection_pixel/parchment_forest/back.svg" id="3_back"]
+[ext_resource type="Texture2D" path="res://assets/level_selection_pixel/rounded_reference/back.svg" id="3_back"]
 [ext_resource type="FontFile" uid="uid://be0coy4o0ujk2" path="res://assets/fonts/BreeSerif-Regular.ttf" id="4_font"]
 [ext_resource type="PackedScene" path="res://level_row.tscn" id="5_row"]
 [ext_resource type="Texture2D" uid="uid://cbkp0vjc1iuyw" path="res://assets/level_selection_pixel/parchment_forest/lapulapu.png" id="6_lapulapu"]
@@ -11,14 +11,25 @@
 [ext_resource type="Texture2D" uid="uid://cw1x5l6irbcyv" path="res://assets/level_selection_pixel/parchment_forest/luna.png" id="9_luna"]
 [ext_resource type="Texture2D" uid="uid://ja7vw0klix6p" path="res://assets/level_selection_pixel/parchment_forest/aquino.png" id="10_aquino"]
 [ext_resource type="Texture2D" uid="uid://ce036u1vk5y6g" path="res://assets/level_selection_pixel/parchment_forest/mabini.png" id="11_mabini"]
-[ext_resource type="Texture2D" uid="uid://d6gji10kwr07" path="res://assets/level_selection_pixel/heritage_courtyard/title_with_text.png" id="12_title_frame"]
-[ext_resource type="Texture2D" uid="uid://dgibt8etrc0cv" path="res://assets/level_selection_pixel/heritage_courtyard/play.png" id="13_play_frame"]
-[ext_resource type="Texture2D" uid="uid://bxhbf5bfmapv7" path="res://assets/level_selection_pixel/parchment_forest/icon_base.svg" id="14_help"]
-[ext_resource type="Texture2D" uid="uid://bcmryttwe3x27" path="res://assets/level_selection_pixel/parchment_forest/row.png" id="16_row_frame"]
+[ext_resource type="Texture2D" path="res://assets/level_selection_pixel/faithful_reference/title.png" id="12_title_frame"]
+[ext_resource type="Texture2D" path="res://assets/level_selection_pixel/faithful_reference/play.png" id="13_play_frame"]
+[ext_resource type="Texture2D" path="res://assets/level_selection_pixel/rounded_reference/icon_base.svg" id="14_help"]
+[ext_resource type="Texture2D" path="res://assets/level_selection_pixel/faithful_reference/rows.png" id="16_row_frame"]
 [ext_resource type="Texture2D" uid="uid://dj28v74vtnngw" path="res://assets/how_to_play_ui/library/got_it.png" id="17_b6sn7"]
 [ext_resource type="Script" uid="uid://dn7p550u6nijw" path="res://how_to_play_panel.gd" id="17_help_layout"]
 [ext_resource type="Texture2D" uid="uid://dvg655oabashr" path="res://assets/how_to_play_ui/library/frame.png" id="18_help_art"]
 [ext_resource type="FontFile" uid="uid://bnslflg5jdysq" path="res://assets/fonts/Roboto-Variable.ttf" id="19_help_body"]
+
+[ext_resource type="FontFile" path="res://assets/fonts/CherryBombOne-Regular.ttf" id="20_round_font"]
+
+[ext_resource type="Script" path="res://curved_title_label.gd" id="21_curve_label"]
+[ext_resource type="Shader" path="res://assets/level_selection_pixel/rounded_reference/curved_title.gdshader" id="22_curve_shader"]
+
+[sub_resource type="ShaderMaterial" id="Material_curved_title"]
+resource_local_to_scene = true
+shader = ExtResource("22_curve_shader")
+shader_parameter/label_width = 792.0
+shader_parameter/curve_height = 18.0
 
 [sub_resource type="AtlasTexture" id="SkyStrip"]
 atlas = ExtResource("2_background")
@@ -30,7 +41,7 @@ variation_embolden = 0.5
 
 [sub_resource type="AtlasTexture" id="Atlas_title"]
 atlas = ExtResource("12_title_frame")
-region = Rect2(0, 0, 2172, 724)
+region = Rect2(0, 0, 2058, 764)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_level1"]
@@ -40,7 +51,32 @@ filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_row"]
 atlas = ExtResource("16_row_frame")
-region = Rect2(78, 191, 2019, 348)
+region = Rect2(45, 27, 1168, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Atlas_row2"]
+atlas = ExtResource("16_row_frame")
+region = Rect2(45, 236, 1168, 208)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Atlas_row3"]
+atlas = ExtResource("16_row_frame")
+region = Rect2(45, 445, 1168, 203)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Atlas_row4"]
+atlas = ExtResource("16_row_frame")
+region = Rect2(45, 644, 1168, 204)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Atlas_row5"]
+atlas = ExtResource("16_row_frame")
+region = Rect2(45, 845, 1168, 201)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Atlas_row6"]
+atlas = ExtResource("16_row_frame")
+region = Rect2(45, 1042, 1168, 203)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_level2"]
@@ -307,27 +343,29 @@ offset_bottom = 1448.0
 mouse_filter = 1
 
 [node name="BackButton" type="TextureButton" parent="UIRoot" unique_id=1582335023]
+texture_filter = 2
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 35.0
-offset_top = 24.0
-offset_right = 131.0
-offset_bottom = 120.0
+offset_left = 45.0
+offset_top = 22.0
+offset_right = 137.0
+offset_bottom = 114.0
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("3_back")
 ignore_texture_size = true
 stretch_mode = 5
 
 [node name="HelpButton" type="TextureButton" parent="UIRoot" unique_id=1312519284]
+texture_filter = 2
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -131.0
-offset_top = 24.0
-offset_right = -35.0
-offset_bottom = 120.0
+offset_left = -137.0
+offset_top = 22.0
+offset_right = -45.0
+offset_bottom = 114.0
 grow_horizontal = 0
 mouse_default_cursor_shape = 2
 texture_normal = ExtResource("14_help")
@@ -352,18 +390,19 @@ theme_override_font_sizes/font_size = 72
 text = "?"
 horizontal_alignment = 1
 vertical_alignment = 1
+mouse_filter = 2
 
 [node name="TitleBanner" type="TextureRect" parent="UIRoot" unique_id=807028397]
 unique_name_in_owner = true
-texture_filter = 2
+texture_filter = 4
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -429.0
-offset_top = 50.0
-offset_right = 429.0
-offset_bottom = 330.0
+offset_left = -380.0
+offset_top = 12.0
+offset_right = 380.0
+offset_bottom = 298.0
 grow_horizontal = 2
 mouse_filter = 2
 texture = SubResource("Atlas_title")
@@ -374,31 +413,33 @@ stretch_mode = 5
 visible = false
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.5
+anchor_top = 0.50
 anchor_right = 1.0
-anchor_bottom = 0.85
-offset_left = 42.0
-offset_right = -42.0
+anchor_bottom = 0.86
+offset_left = 64.0
+offset_right = -64.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0.95, 0.79, 1)
-theme_override_colors/font_shadow_color = Color(0.23, 0.055, 0.015, 1)
-theme_override_colors/font_outline_color = Color(0.23, 0.055, 0.015, 1)
-theme_override_constants/shadow_offset_y = 3
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = SubResource("Font_heading")
+theme_override_colors/font_shadow_color = Color(0.18, 0.045, 0.005, 1)
+theme_override_colors/font_outline_color = Color(0.18, 0.045, 0.005, 1)
+theme_override_constants/shadow_offset_y = 4
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("20_round_font")
 theme_override_font_sizes/font_size = 64
 text = "CHOOSE YOUR LEVEL"
 horizontal_alignment = 1
 vertical_alignment = 1
+material = SubResource("Material_curved_title")
+script = ExtResource("21_curve_label")
 
 [node name="LevelButtonsArea" type="Control" parent="UIRoot" unique_id=1400040509]
 unique_name_in_owner = true
 layout_mode = 1
-anchor_left = 0.1142
-anchor_top = 0.246
-anchor_right = 0.8794
-anchor_bottom = 0.875
+anchor_left = 0.10
+anchor_top = 0.2145
+anchor_right = 0.896
+anchor_bottom = 0.82
 mouse_filter = 1
 
 [node name="Level1Button" parent="UIRoot/LevelButtonsArea" unique_id=1076678431 instance=ExtResource("5_row")]
@@ -406,10 +447,11 @@ unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 144.0
+offset_bottom = 140.0
 grow_horizontal = 2
 portrait = SubResource("Atlas_level1")
 row_texture = SubResource("Atlas_row")
+offset_top = 0.0
 
 [node name="Level2Button" parent="UIRoot/LevelButtonsArea" unique_id=522892594 instance=ExtResource("5_row")]
 unique_name_in_owner = true
@@ -418,12 +460,13 @@ anchors_preset = -1
 anchor_top = 0.1666667
 anchor_right = 1.0
 anchor_bottom = 0.1666667
-offset_bottom = 144.0
+offset_bottom = 140.0
 disabled = true
 level_id = 2
 level_title = "LEVEL 2 - ANDRES BONIFACIO"
 portrait = SubResource("Atlas_level2")
-row_texture = SubResource("Atlas_row")
+row_texture = SubResource("Atlas_row2")
+offset_top = 0.0
 
 [node name="Level3Button" parent="UIRoot/LevelButtonsArea" unique_id=1622845960 instance=ExtResource("5_row")]
 unique_name_in_owner = true
@@ -432,12 +475,13 @@ anchors_preset = -1
 anchor_top = 0.3333333
 anchor_right = 1.0
 anchor_bottom = 0.3333333
-offset_bottom = 144.0
+offset_bottom = 140.0
 disabled = true
 level_id = 3
 level_title = "LEVEL 3 - JOSE RIZAL"
 portrait = SubResource("Atlas_level3")
-row_texture = SubResource("Atlas_row")
+row_texture = SubResource("Atlas_row3")
+offset_top = 0.0
 
 [node name="Level4Button" parent="UIRoot/LevelButtonsArea" unique_id=1796087367 instance=ExtResource("5_row")]
 unique_name_in_owner = true
@@ -446,15 +490,15 @@ anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_top = -4.0
-offset_bottom = 144.0
+offset_top = 0.0
+offset_bottom = 140.0
 grow_horizontal = 2
 grow_vertical = 2
 disabled = true
 level_id = 4
 level_title = "LEVEL 4 - ANTONIO LUNA"
 portrait = SubResource("Atlas_level4")
-row_texture = SubResource("Atlas_row")
+row_texture = SubResource("Atlas_row4")
 
 [node name="Level5Button" parent="UIRoot/LevelButtonsArea" unique_id=1708645918 instance=ExtResource("5_row")]
 unique_name_in_owner = true
@@ -463,12 +507,13 @@ anchors_preset = -1
 anchor_top = 0.6666667
 anchor_right = 1.0
 anchor_bottom = 0.6666667
-offset_bottom = 144.0
+offset_bottom = 140.0
 disabled = true
 level_id = 5
 level_title = "LEVEL 5 - MELCHORA AQUINO"
 portrait = SubResource("Atlas_level5")
-row_texture = SubResource("Atlas_row")
+row_texture = SubResource("Atlas_row5")
+offset_top = 0.0
 
 [node name="Level6Button" parent="UIRoot/LevelButtonsArea" unique_id=1112743727 instance=ExtResource("5_row")]
 unique_name_in_owner = true
@@ -477,23 +522,24 @@ anchors_preset = -1
 anchor_top = 0.8333333
 anchor_right = 1.0
 anchor_bottom = 0.8333333
-offset_bottom = 144.0
+offset_bottom = 140.0
 disabled = true
 level_id = 6
 level_title = "LEVEL 6 - APOLINARIO MABINI"
 portrait = SubResource("Atlas_level6")
-row_texture = SubResource("Atlas_row")
+row_texture = SubResource("Atlas_row6")
+offset_top = 0.0
 
 [node name="PlayButton" type="TextureButton" parent="UIRoot" unique_id=1085011560]
 unique_name_in_owner = true
-texture_filter = 2
+texture_filter = 4
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.27
-anchor_top = 0.99
-anchor_right = 0.73
-anchor_bottom = 0.99
-offset_top = -164.0
+anchor_left = 0.286
+anchor_top = 0.94
+anchor_right = 0.69
+anchor_bottom = 0.94
+offset_top = -154.0
 mouse_default_cursor_shape = 2
 disabled = true
 texture_normal = SubResource("Atlas_play")
@@ -511,14 +557,18 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(1, 0.98, 0.9, 1)
-theme_override_colors/font_outline_color = Color(0.02, 0.08, 0.18, 1)
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("4_font")
-theme_override_font_sizes/font_size = 54
-text = "▶  PLAY"
+theme_override_colors/font_color = Color(1, 0.94, 0.77, 1)
+theme_override_colors/font_outline_color = Color(0.18, 0.045, 0.005, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("20_round_font")
+theme_override_font_sizes/font_size = 82
+text = "PLAY"
 horizontal_alignment = 1
 vertical_alignment = 1
+offset_left = 175.0
+offset_right = -52.0
+offset_top = -8.0
+mouse_filter = 2
 
 [node name="HelpOverlay" type="Control" parent="UIRoot" unique_id=1676897280]
 unique_name_in_owner = true
