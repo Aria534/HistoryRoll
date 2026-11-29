@@ -1,56 +1,91 @@
-﻿# HistoryRoll background music
+# HistoryRoll shared background music
 
-Place Godot-compatible Ogg Vorbis files in this folder using these exact names:
+`res://assets/audio/music/main_menu.ogg` is the shared soundtrack for Loading,
+Main Menu, name entry, Level Selection / Help, all six gameplay boards and
+results, Character Unlock, unlock confirmation, certificates, Settings, Hero
+Cards, cinematic Story Mode, and story ending screens.
 
-| Track | Screens |
-| --- | --- |
-| `main_menu.ogg` | Loading, Main Menu, Settings, Hero Cards, and Hero Story ending / coming-soon screens |
-| `level_select.ogg` | Level Selection and its How to Play overlay |
-| `gameplay.ogg` | All gameplay boards |
-| `victory.ogg` | Level Complete results, Character Unlock, and level-unlock confirmation |
+AudioManager resolves the existing `level_select.ogg`, `gameplay.ogg`, and
+`victory.ogg` role requests to `main_menu.ogg`. The resolved path is checked
+before loading or fading. Related scenes keep the same playing stream and
+position without restarting. Generic custom/test-track requests still work.
 
-Loading requests the Main Menu track immediately. The existing AudioManager
-continues that same stream into Main Menu without restarting it. The nine-second
-loading interval is unchanged. Settings and Hero Cards How to Play overlays keep
-their parent screen's music.
+The existing 39-second clip loops continuously, so no longer duplicate file is
+needed. Replace `main_menu.ogg` with another Ogg Vorbis file to replace the
+shared soundtrack on the next run.
 
-Story Mode keeps its existing hero-specific / built-in soundtrack. Optional
-Story Mode files can be referenced from the corresponding story data as
-`res://assets/audio/music/<name>.ogg`. Hero Story movies suspend global music
-before playback; their ending and coming-soon screens restore menu music.
-The final movie files are not installed in the current project.
+## Narration, videos, and preferences
 
-The existing `AudioManager` Autoload owns one global music player, enables
-looping, and handles scene fades. Music OFF is loaded from
-`user://historyroll_settings.cfg` before startup playback and remains OFF across
-these screens. SFX uses its separate bus and setting. No additional Autoloads,
-scene-local music players, or scene changes are needed for this integration.
+Cinematic Story Mode uses the global soundtrack with separate narration/SFX.
+Its scene-local MusicPlayer stays inactive. Cinematic Pause/Resume also pauses
+and resumes the shared music.
 
-There are currently no `.ogg` tracks in this folder. The existing lightweight
-built-in instrumental for each role provides offline background music until a
-listed file is installed. A matching `.ogg` replaces it on the next run without
-script or scene changes.
+Hero Story videos temporarily pause the soundtrack so embedded narration stays
+clear. Ending, skipping, or leaving a video resumes the same loaded music from
+its paused position. Replay pauses it again. Movie files and audio are unchanged.
 
-## Verification (2026-11-23)
+`set_music_paused(paused)` never changes the saved Music ON/OFF setting. Music
+OFF stays silent during videos, on resume, and across scene changes. Startup
+loads `user://historyroll_settings.cfg` before playback. SFX remains separate.
 
-Executed with Godot 4.7.1 and the Dummy audio mixer:
+## Installed clip (2026-11-29)
 
-- Scene music coverage: 132 passed, 0 failed.
-- Existing AudioManager: 25 passed, 0 failed.
-- Existing Hero Story video player: 59 passed, 0 failed.
-- Existing Settings design: 303 passed, 0 failed.
-- Existing Splash Screen: 218 passed, 0 failed.
+Source: user-provided `Disney's Brave - Instrumental Soundtrack.mp3`.
+Excerpt: 00:19-00:58, exactly 39.000 seconds.
+Format: stereo Ogg Vorbis, 48 kHz, 705,639 bytes.
 
-Total: **737 passed, 0 failed**. The scene suite uses isolated progress/settings
-files and checks both Music ON and OFF, soundtrack roles, single-player ownership,
-loading-to-menu continuity, Story Replay, and unchanged SFX state. A Music-bus
-capture during loading contained 8,192 frames with a nonzero peak of 0.0415;
-this confirms generated audio reaches the mixer. The separate splash suite
-measured the normal loading transition at 9.224 seconds including fades.
+The clip has 40 ms fade-in and 120 ms fade-out to soften repeat clicks. The
+full source MP3 is not copied into the project. Existing music gain stays -8 dB.
 
-The real player save and settings files retained their original SHA-256 hashes.
-Some existing suites still report ObjectDB/resource cleanup warnings on exit.
-The Editor import completes but reports its existing external-text-editor
-configuration errors. No script or parse errors were reported. Speaker listening,
-physical Android playback, and audio from the absent final movie files were not
-tested.
+## Instrumental replacement verification (2026-11-29)
+
+The runtime clip is now the separated **Instrumental** stem from the same
+00:19-00:58 source excerpt. Processing used UVR-MDX-NET-Inst_HQ_3 locally,
+with overlapping windows and symmetric denoising. Model source, checksum,
+settings, and output checksum are recorded in `main_menu_source.json`.
+The separation tools/model are temporary build-time tools; the game only
+loads the finished Ogg and continues to work offline.
+
+Latest checks with the instrumental replacement:
+
+- FFprobe and a full FFmpeg decode: 39.000 seconds, Vorbis, 48 kHz stereo.
+- AudioManager: 41 passed, 0 failed, including actual Ogg loop-boundary playback.
+- Scene music integration: 388 passed, 0 failed, including every board/results
+  screen, Music ON/OFF, and video pause/resume.
+- Actual Music-bus capture: 8,192 frames, peak 0.1362.
+- Audio/navigation code, all scenes, real Settings, and original MP3 unchanged.
+
+Total: **429 passed, 0 failed**. The existing scene-suite ObjectDB shutdown
+warning remains. A human listening review is still needed to assess faint
+vocal residue or separation artifacts; model extraction and playback checks
+do not certify complete removal of every vocal trace.
+
+The 988-check table below describes the earlier shared-music integration run,
+before the instrumental extraction. Cinematic/movie suites were not rerun
+for this audio-only replacement.
+
+## Verification (Godot 4.7.1, 2026-11-29)
+
+| Executed suite | Passed | Failed |
+| --- | ---: | ---: |
+| AudioManager | 41 | 0 |
+| Scene music integration | 388 | 0 |
+| Story Mode cinematic | 353 | 0 |
+| Hero Story video player | 206 | 0 |
+| Total | 988 | 0 |
+
+Checks cover actual Ogg loop-boundary playback, shared-role changes without
+restart, Music ON/OFF, pause-position freeze/resume, all six boards/results,
+narration/SFX separation, and native playback of the four installed hero movies.
+Full-length movie completion was not rerun. Loading's actual Music-bus capture
+contained 8,192 frames, peak 0.1352. Movie audio reached its existing SFX bus.
+
+No script/parse errors or failed checks were reported. The scene suite reports
+an ObjectDB shutdown warning; cinematic/video suites also report resources still
+in use at shutdown. Those cleanup diagnostics remain unresolved. All four
+suites returned exit code 0. Physical Android and speaker listening were not tested.
+
+Gameplay/progression scripts, every scene file, the installed clip, and the
+real Settings file retained their recorded hashes. The real progress file was
+updated between automated test runs (17:44:46 local time) and preserved as found;
+it was not reset or overwritten to restore its earlier hash.
