@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "feature": "HistoryRoll loading screen — grounded stone-path reference design",
+  "created": "2026-11-29",
+  "reference": "Latest user-provided loading-screen reference in this conversation",
+  "generation_tool": "imagegen skill, built-in image_gen mode",
+  "scope": "Loading presentation only. Existing scene, hierarchy, startup timing, music, Main Menu and gameplay reused.",
+  "files": [
+    {
+      "path": "res://assets/splash_ui/hero_board/stone_path/background.png",
+      "role": "Opaque Philippine garden scenery with grounded nipa hut and foreground props",
+      "width": 1024,
+      "height": 1536,
+      "prompt": "Use case: precise-object-edit. Asset type: opaque portrait BACKGROUND SCENERY ONLY for the existing HistoryRoll loading scene. Input images: IMAGE 1 is the user's new loading-screen reference and is the exact scenic/composition guide; IMAGE 2 is the existing running scene; IMAGE 3 is the separate hero/logo foreground; IMAGE 4 is the old board. Recreate only the environment of IMAGE 1, rebuilding the space hidden by the removed foreground elements. Portrait 1024x1536. Match the polished illustrated 2D cartoon game look with clean brown outlines, saturated bright blue sky, fluffy white clouds, fresh green garden, friendly warm lighting. Leafy branches frame the top left and top right. Keep roughly the upper 48 percent as OPEN blue sky because the separate six-hero/logo and two live caption banners are placed there. Put one small nipa hut on wooden stilts at the LEFT edge around 42-53 percent height, firmly resting on the grassy ground. From roughly 49 percent down, create a broad, mostly open, gently receding garden lawn with soft warm soil patches; this will hold a separate five-row winding STONE path. Keep this lawn smooth and continuous, without a rectangular raised platform or any board/ribbon/tiles. Keep lower-middle lawn clear for that path. At extreme lower LEFT put the same golden hourglass on a gray stone plinth, then small rolled parchment and compass close to the bottom-left edge. At extreme lower RIGHT put the same ivory die beside stacked red and blue history books, on the ground. Use a few small pink flowers and rounded rocks around the OUTER margins, matching IMAGE 1. Keep bottom-center around 92-98 percent open for one separate live progress bar. REMOVE the six heroes, the HistoryRoll scroll/logo, ALL text, ALL banners, the entire numbered path, snakes, ladders, START sign and progress bar. Also REMOVE the right fort gate and its flag from THIS background export because that landmark will be included in the separate board foreground and must not duplicate. No people, no UI, no letters/numbers, no floating props, no stage/pedestal/lawn step under the path. Fully opaque edge-to-edge scenery, no transparency."
+    },
+    {
+      "path": "res://assets/splash_ui/hero_board/stone_path/board.png",
+      "role": "Transparent cream/terracotta stone path, thirty blank faces, two snakes, START sign, grounded gate and flag",
+      "width": 1536,
+      "height": 1024,
+      "prompt": "Use case: background-extraction. Asset type: transparent foreground artwork for the EXISTING HistoryRoll portrait loading screen. Input images in order: IMAGE 1 is the user's NEW reference and is the AUTHORITATIVE design to copy; IMAGE 2 is the currently implemented loading screen and shows the old design being replaced; IMAGE 3 is the existing six-hero logo and is style context only; IMAGE 4 is the old thin railed board, which must NOT be copied. Extract/recreate ONLY the lower stone-tile snakes-and-ladders garden path and its stone gate/flag from IMAGE 1. Match IMAGE 1's thick, warm, individual cream and terracotta stone slabs with rounded irregular edges, contact shadows, small grass tufts and warm dirt seams: a path resting naturally directly on the garden ground. NOT a floating board, NOT a fenced pink-railed ribbon, NOT a rectangular grid. Landscape 1536x1024 transparent canvas, tightly framed with a small safety margin. Exactly FIVE horizontal winding lanes with SIX large individual stone faces per lane, including the turning faces: 30 blank stone faces altogether. All stone TOP FACES must be BLANK, with NO NUMBERS: sharp correctly centered numbers will be drawn by Godot later. Bottom lane runs left to right from the wooden START sign (future 1..6); turn at far right into the second lane running right to left (future 7..12); turn at left into the middle lane running left to right (future 13..18); turn at right into the fourth lane running right to left (future 19..24); turn at left into the top lane running left to right (future 25..30). Keep a recognizable division seam for each of the six stones in every lane; no extra tiny stones counted as tiles. The TOP lane should curve naturally into the OPEN ARCH of the warm-stone Philippine fort gate at UPPER RIGHT; its doorway threshold and bottom foundation sit on the same ground as the final slab, never hovering. Philippine flag above the gate: blue above red, white triangle with golden sun and stars. Gate and flag may extend above the top lane but stay completely inside the canvas. Include ONLY TWO friendly smooth green/yellow cartoon snakes, matching IMAGE 1: one from the left end of the middle lane down to the left of the first bottom stone; one from the middle of the top lane down to the middle of the fourth lane. Rounded natural tapered tails with NO ARROWHEADS. Keep snakes mainly at stone edges/grass gaps so the blank central face of each stone is usable for text. Include the small golden-brown wooden START sign at lower-left with the exact word START; its post is planted in the ground and it must not cover the center of the first stone. REMOVE BOTH LADDERS from this export: two existing separate wooden sprites will be placed later in Godot. A narrow irregular natural grass/dirt foundation around and between the path is allowed to blend it into the background, but use real transparent alpha beyond this artwork. No blue sky/background rectangle, no hero portraits, no HistoryRoll logo, no caption banners, no progress bar, no die/books/hourglass, no extra text or numbers. Bright polished hand-painted educational 2D cartoon illustration matching IMAGE 1, crisp brown outlines, warm light, clean shapes, large readable stone faces.",
+      "refinement_prompts": [
+        "Use case: precise-object-edit. Edit target: the attached newly generated transparent stone-path artwork. Preserve the complete canvas, gate, flag, two green snakes, START sign, colors, grass foundation, proportions, and all other stones EXACTLY. Make ONLY TWO small fixes so there are exactly 30 numbered-stone faces (five lanes, six stones per lane): there is an EXTRA CREAM WEDGE in EACH of the TWO RIGHT-HAND U-TURNS, one near x=1320,y=510 and one near x=1350,y=815 on the 1536x1024 canvas. Remove the dividing seam between each cream wedge and the red/terracotta stone directly BELOW-LEFT of it, and color that cream wedge the same terracotta as that red stone, merging each pair into ONE continuous smoothly curved red stone top face. Each resulting right-turn stone must have one broad blank surface with no internal divider. Do NOT merge any other stones or alter their layout. The five lanes must each have exactly six blank usable stone top faces: bottom 1..6, then 7..12 right-to-left, middle 13..18 left-to-right, upper 19..24 right-to-left, top 25..30 left-to-right; these numbers are explanation only and must NOT be drawn. Keep ALL faces blank for code-rendered numbering. No ladders, no numbers, no new words, no added stone railings, no other composition changes. Maintain true transparent background outside the grass/path silhouette, not an opaque black or green backdrop.",
+        "Use case: precise-object-edit. Edit the attached transparent stone-path PNG with ONLY TWO small drawn mortar seams. Keep every other pixel and object, all colors, all shapes, snakes, gate, grass, blank stone faces, START sign, and transparent canvas unchanged. The two large terracotta U-turns at the RIGHT each need ONE thin dark-brown stone dividing line across the MIDPOINT of the bend so the upper and lower lane each have their own distinct stone face. On this 1536x1024 canvas: add a narrow horizontal/slightly perspective-tilted dark mortar crack from approximately (1225,514) on the inner edge to (1372,514) on the outer edge of the U-turn; add a second narrow dark mortar crack from approximately (1250,821) on the inner edge to (1412,821) on the outer edge of the lower U-turn. Follow the stone's surface shading; each seam is only a few pixels wide and visibly separates the top and bottom stone faces. Do not add cream wedges. Do not join upper and lower faces. Do not change the palette, number or placement of any other stones. Result: exactly 30 blank stone faces, five lanes with six faces each. No numbers, no ladders, no new text, no scene background. Preserve real transparency."
+      ]
+    }
+  ],
+  "retained_assets": [
+    "res://assets/splash_ui/hero_board/hero_header.png",
+    "res://assets/splash_ui/hero_board/natural_ladder.png",
+    "res://assets/splash_ui/hero_board/tile_font.tres",
+    "res://assets/audio/music/main_menu.ogg"
+  ],
+  "integration": {
+    "scene": "res://splash_screen.tscn",
+    "node_count": 14,
+    "new_or_removed_nodes": 0,
+    "reference_design_size": [
+      1086,
+      1448
+    ],
+    "live_numbering": "Numbers 1–30 remain rendered by splash_board_art.gd, centered on usable stone faces rather than generated into the PNG.",
+    "ladder_placements": [
+      {
+        "bottom": [
+          510,
+          850
+        ],
+        "top": [
+          570,
+          620
+        ],
+        "width": 86
+      },
+      {
+        "bottom": [
+          925,
+          850
+        ],
+        "top": [
+          995,
+          620
+        ],
+        "width": 86
+      }
+    ],
+    "progress": "Existing live ProgressBar and threaded Main Menu loading. Proportional nine-slice margins prevent overflow on small phones.",
+    "timing": "Existing 9.0-second minimum with 0.45-second fades and 8.1-second hold.",
+    "music": "Existing shared instrumental soundtrack continues into Main Menu."
+  },
+  "verification": {
+    "engine": "Godot 4.7.1",
+    "suite": "res://tests/splash_screen_test.gd",
+    "passed": 1139,
+    "failed": 0,
+    "measured_startup_seconds": 9.6,
+    "viewport_sizes": [
+      [
+        1024,
+        1536
+      ],
+      [
+        720,
+        1280
+      ],
+      [
+        1086,
+        1448
+      ],
+      [
+        1065,
+        1477
+      ],
+      [
+        1080,
+        1920
+      ],
+      [
+        1080,
+        2340
+      ],
+      [
+        1080,
+        2400
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        442,
+        663
+      ]
+    ],
+    "visual_review": [
+      "Actual Godot 442×663 final capture",
+      "Actual Godot 720×1280 partially filled 1-second capture"
+    ],
+    "checks": [
+      "Thirty sequential centered labels fit within their stone faces",
+      "Artwork preserves its aspect ratio",
+      "Both ladders clear the number labels",
+      "Bar fill stays inside its frame",
+      "Touch/mouse/key skip guards and one Main Menu transition",
+      "Existing Main Menu buttons and saved Music preference"
+    ],
+    "physical_android_test": false,
+    "remaining_diagnostics": "Two ObjectDB instances reported at test shutdown. Import-only editor check retains the existing external-editor configuration errors.",
+    "raster_processing": "Generated PNGs copied unchanged from built-in image_gen output; no programmatic bitmap editing."
+  }
+}
