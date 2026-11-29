@@ -66,12 +66,9 @@ var procedural_environment := "ambient"
 
 
 func _ready() -> void:
-	# Story Mode owns its hero score player. Stop the global scene soundtrack
-	# first so procedural or hero-specific story music cannot overlap it.
-	var audio_manager := get_node_or_null("/root/AudioManager")
-	if audio_manager != null and audio_manager.has_method("stop_music"):
-		audio_manager.call("stop_music", 0.35)
-		await get_tree().create_timer(0.35).timeout
+	# Cinematic narration shares the app soundtrack; the scene-local music
+	# node stays inactive so it cannot add a second score.
+	_start_procedural_score("ambient")
 	if progress_manager == null:
 		progress_manager = get_node("/root/ProgressManager")
 	voice_player.bus = "Master"
@@ -95,6 +92,10 @@ func _connect_once(signal_value: Signal, callback: Callable) -> void:
 
 
 func _apply_saved_audio_settings() -> void:
+	# The Autoload has already loaded and applied the current preferences.
+	# Reading the real config again would override its live Music OFF state.
+	if get_node_or_null("/root/AudioManager") != null:
+		return
 	var config := ConfigFile.new()
 	if config.load(SETTINGS_PATH) != OK:
 		return
@@ -147,10 +148,7 @@ func _start_scene(index: int, show_opening := false) -> void:
 	_set_character_texture(resolved_character_path if show_character else "")
 	_play_optional_audio(voice_player, str(scene.get("voice_path", "")), false)
 	_play_optional_audio(sfx_player, str(scene.get("sfx_path", "")), false)
-	var music_path := str(scene.get("music_path", ""))
-	_play_optional_audio(music_player, music_path, true)
-	if music_path.is_empty():
-		_start_procedural_score(str(scene.get("environment", "ambient")))
+	_start_procedural_score(str(scene.get("environment", "ambient")))
 	_apply_motion(str(scene.get("motion", "pan_right")), bool(scene.get("shake", false)), float(scene.get("duration", 9.0)))
 	_apply_environment_motion(str(scene.get("environment", "ambient")), bool(scene.get("shake", false)))
 	_fade_from_black()
@@ -305,14 +303,15 @@ func _play_optional_audio(player: AudioStreamPlayer, path: String, keep_existing
 
 
 func _start_procedural_score(environment: String) -> void:
+	# Retain this existing entry point while routing every shot to the single
+	# global soundtrack instead of generating a separate cinematic score.
 	procedural_environment = environment
-	procedural_music_time = 0.0
-	var generator := AudioStreamGenerator.new()
-	generator.mix_rate = SCORE_MIX_RATE
-	generator.buffer_length = 0.5
-	music_player.stream = generator
-	music_player.play()
-	procedural_music_playback = music_player.get_stream_playback() as AudioStreamGeneratorPlayback
+	procedural_music_playback = null
+	music_player.stop()
+	music_player.stream = null
+	var audio_manager := get_node_or_null("/root/AudioManager")
+	if audio_manager != null:
+		audio_manager.play_music("res://assets/audio/music/main_menu.ogg", 0.6)
 
 
 func _process(_delta: float) -> void:
@@ -440,7 +439,9 @@ func _on_pause_pressed() -> void:
 	scene_timer.paused = cinematic_paused
 	subtitle_timer.paused = cinematic_paused
 	voice_player.stream_paused = cinematic_paused
-	music_player.stream_paused = cinematic_paused
+	var audio_manager := get_node_or_null("/root/AudioManager")
+	if audio_manager != null:
+		audio_manager.set_music_paused(cinematic_paused)
 	sfx_player.stream_paused = cinematic_paused
 	if motion_tween and motion_tween.is_valid():
 		if cinematic_paused: motion_tween.pause()
@@ -507,6 +508,10 @@ func _show_unavailable_story() -> void:
 
 
 func _stop_scene_media_and_motion() -> void:
+	if cinematic_paused:
+		var audio_manager := get_node_or_null("/root/AudioManager")
+		if audio_manager != null:
+			audio_manager.set_music_paused(false)
 	scene_timer.stop()
 	subtitle_timer.stop()
 	voice_player.stop()

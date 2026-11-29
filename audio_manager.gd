@@ -48,6 +48,7 @@ var _player: AudioStreamPlayer
 var _sfx_players: Array[AudioStreamPlayer] = []
 var _fade_tween: Tween
 var _transition_serial := 0
+var _music_paused := false
 var _reported_missing_tracks: Dictionary = {}
 var _fallback_playback: AudioStreamGeneratorPlayback
 var _fallback_role := ""
@@ -78,6 +79,16 @@ func play_music(track_path: String, fade_duration := 0.6) -> bool:
 	if normalized_path.is_empty():
 		stop_music(fade_duration)
 		return true
+	# All built-in screen roles share one soundtrack. Custom tracks remain
+	# available through the reusable API, including isolated test fixtures.
+	if normalized_path in [LEVEL_SELECT_TRACK, GAMEPLAY_TRACK, VICTORY_TRACK]:
+		normalized_path = MAIN_MENU_TRACK
+	# Check the resolved path before loading or fading anything.
+	if normalized_path == current_track_path and _player.stream != null:
+		if music_enabled and not _player.playing:
+			_start_loaded_track(fade_duration)
+		return true
+
 	var next_stream: AudioStream
 	if ResourceLoader.exists(normalized_path, "AudioStream"):
 		next_stream = load(normalized_path) as AudioStream
@@ -86,12 +97,6 @@ func play_music(track_path: String, fade_duration := 0.6) -> bool:
 			_reported_missing_tracks[normalized_path] = true
 			print("AudioManager: using built-in fallback until installed: %s" % normalized_path)
 		next_stream = _create_fallback_stream()
-
-	# Related scenes can request the same role without restarting its music.
-	if normalized_path == current_track_path and _player.stream != null:
-		if music_enabled and not _player.playing:
-			_start_loaded_track(fade_duration)
-		return true
 
 	if next_stream == null:
 		push_warning("Background music could not be loaded: %s" % normalized_path)
@@ -140,6 +145,8 @@ func _finish_stop(serial: int) -> void:
 		return
 	_player.stop()
 	_player.stream = null
+	_music_paused = false
+	_player.stream_paused = false
 	current_track_path = ""
 	_fallback_playback = null
 	_fallback_role = ""
@@ -163,12 +170,23 @@ func set_music_enabled(enabled: bool, save_setting := true) -> void:
 		_save_music_setting()
 
 
+func set_music_paused(paused: bool) -> void:
+	# Story videos suspend this existing player without losing the stream or
+	# playback position. This never changes the saved Music ON/OFF setting.
+	_music_paused = paused
+	if _player == null:
+		return
+	_player.stream_paused = paused
+	if not paused and music_enabled and _player.stream != null and not _player.playing:
+		_start_loaded_track(0.35)
+
+
 func is_music_enabled() -> bool:
 	return music_enabled
 
 
 func is_music_playing() -> bool:
-	return _player != null and _player.playing and music_enabled
+	return _player != null and _player.playing and music_enabled and not _music_paused
 
 
 func get_current_track_path() -> String:
@@ -228,7 +246,7 @@ func is_using_fallback_music() -> bool:
 
 
 func _start_loaded_track(fade_duration: float) -> void:
-	if _player.stream == null or not music_enabled:
+	if _player.stream == null or not music_enabled or _music_paused:
 		return
 	_kill_fade()
 	_player.volume_db = SILENCE_DB if fade_duration > 0.0 else music_volume_db
@@ -316,7 +334,7 @@ func _get_track_role(track_path: String) -> String:
 
 
 func _process(_delta: float) -> void:
-	if _fallback_playback == null or not music_enabled or not _player.playing:
+	if _fallback_playback == null or not music_enabled or _music_paused or not _player.playing:
 		return
 	var available_frames := mini(_fallback_playback.get_frames_available(), 2048)
 	for _frame: int in range(available_frames):
