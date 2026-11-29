@@ -48,6 +48,7 @@ var ending_visible := false
 var playback_paused := false
 var _transitioning := false
 var _fade_tween: Tween
+var _background_music_paused := false
 
 
 func _ready() -> void:
@@ -220,13 +221,16 @@ func _change_scene(path: String) -> void:
 
 func _suspend_background_music() -> void:
 	var audio_manager := get_node_or_null("/root/AudioManager")
-	if audio_manager != null and audio_manager.has_method("stop_music"):
-		audio_manager.stop_music(0.0)
+	if audio_manager != null and audio_manager.has_method("set_music_paused"):
+		_background_music_paused = true
+		audio_manager.set_music_paused(true)
 
 
 func _restore_hero_cards_music() -> void:
 	var audio_manager := get_node_or_null("/root/AudioManager")
 	if audio_manager != null and audio_manager.has_method("play_music"):
+		_background_music_paused = false
+		audio_manager.set_music_paused(false)
 		audio_manager.play_music(MAIN_MENU_MUSIC, 0.45)
 
 
@@ -254,6 +258,11 @@ func _kill_fade() -> void:
 
 
 func _exit_tree() -> void:
+	if _background_music_paused:
+		var audio_manager := get_node_or_null("/root/AudioManager")
+		if audio_manager != null:
+			audio_manager.set_music_paused(false)
+		_background_music_paused = false
 	video_player.stop()
 	video_player.stream = null
 	_kill_fade()
