@@ -1,0 +1,84 @@
+{
+  "date": "2026-11-29",
+  "purpose": "Apply the user's rounded cartoon Level Selection reference in the existing HistoryRoll scene.",
+  "mode": "built-in imagegen; no CLI/API fallback; generated PNGs copied unchanged",
+  "prompts": {
+    "play_blank": "Use case: precise-object-edit. Asset type: transparent PLAY button base for existing Godot UI. Edit target is the provided local red-and-gold PLAY button PNG. Preserve its complete rounded capsule, red glossy inner fill, gold/cream beveled double border, dark outline and left golden right-pointing triangle exactly. Remove ONLY the four cream letters PLAY and their dark shadows from the right half, filling the cleared area with continuous natural red gloss/shading matching the surrounding button. The right half must be completely blank for live Godot text. Same full horizontal button silhouette and same proportions, transparent alpha outside, no leaves or ornaments, no new icons, no text anywhere. Do not crop the triangle or button border.",
+    "row": "Use case: precise-object-edit. Asset type: reusable blank level row frame for HistoryRoll mobile game. Edit the provided existing parchment button PNG to match a polished smooth cartoon educational-game UI. Keep a single wide horizontal cream/light golden parchment panel with golden bevel border, warm dark-brown outline, soft bright upper highlight, clipped/beveled rounded right end, straight left end that will sit behind a separate octagonal hero portrait, and an elegant light orange curled swirl design confined to the far right. Replace the jagged pixel-step outline with clean gently rounded cartoon edges and smooth gold trim, like a high quality illustrated mobile game button. Warm cream center must be calm and blank for one or two lines of dark live hero-name text. No text, no letters, no portrait, no padlock, no socket, no extra icons, no leaves or flowers. Preserve the source canvas dimensions, aspect ratio, location and size of the single panel exactly, including its generous transparent area above and below; only smooth and polish the existing panel. Genuine transparent alpha outside the panel. Entire frame visible."
+  },
+  "reused_assets": [
+    "heritage_courtyard/background.png",
+    "heritage_courtyard/title.png",
+    "parchment_forest/lapulapu.png",
+    "parchment_forest/bonifacio.png",
+    "parchment_forest/rizal.png",
+    "parchment_forest/luna.png",
+    "parchment_forest/aquino.png",
+    "parchment_forest/mabini.png"
+  ],
+  "native_assets": "back.svg, icon_base.svg and padlock.svg extend the existing SVG icon system.",
+  "tests": {
+    "navigation": {
+      "passed": 97,
+      "failed": 0
+    },
+    "layout": {
+      "passed": 980,
+      "failed": 0
+    },
+    "portrait_sizes": [
+      "1024x1536",
+      "720x1280",
+      "1086x1448",
+      "1080x1920",
+      "1080x2340",
+      "1080x2400",
+      "390x844",
+      "442x663"
+    ],
+    "physical_android_tested": false,
+    "human_audio_listening_tested": false
+  },
+  "notes": [
+    "No save reset or hardcoded unlock state.",
+    "Real progress/settings, gameplay, main menu, music and navigation script hashes unchanged.",
+    "Same 64 level_selection scene nodes and hierarchy.",
+    "First render had one title-clearance failure; corrected before final 980/0 run.",
+    "Headless navigation suite reports 4 ObjectDB instances and 2 resources at exit; rendered suite has no error or warning entries.",
+    "Editor import reports this machine's external text editor launch configuration error, exit 0.",
+    "Following user feedback, replaced Titan One with Cherry Bomb One after actual Godot font comparison. Only font references changed; final 980 layout + 97 navigation checks passed."
+  ],
+  "generated_assets": {
+    "row.png": {
+      "width": 2172,
+      "height": 724,
+      "sha256": "3321662b0bdd8b68cf12e42b087b6e10d81a7d3671b458b3fa1846236d1a0914"
+    },
+    "play_blank.png": {
+      "width": 2172,
+      "height": 724,
+      "sha256": "40861667f5df633c5daf314e79287c5ef5003a6fb39021c0f6a0317d3a02495a"
+    }
+  },
+  "font": {
+    "family": "Cherry Bomb One",
+    "path": "res://assets/fonts/CherryBombOne-Regular.ttf",
+    "license": "res://assets/fonts/CherryBombOne-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/cherrybombone",
+    "sha256": "9596c6793eb0335057d655b13751ce7ccb50ef0cd15cb52c58465fb62de2bb8f",
+    "exact_reference_typeface_identified": false
+  },
+  "title_curve": {
+    "font_size": 64,
+    "previous_font_size": 58,
+    "curve_height": 18,
+    "script": "res://curved_title_label.gd",
+    "shader": "res://assets/level_selection_pixel/rounded_reference/curved_title.gdshader",
+    "new_nodes": 0,
+    "verification": {
+      "layout_passed": 980,
+      "failed": 0,
+      "physical_android_tested": false
+    }
+  }
+}

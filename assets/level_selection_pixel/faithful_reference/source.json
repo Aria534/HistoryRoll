@@ -1,0 +1,104 @@
+{
+  "date": "2026-11-29",
+  "reference_size": [
+    1124,
+    1399
+  ],
+  "purpose": "Apply the user's supplied Level Selection reference faithfully after font-family approximations were rejected.",
+  "generation_mode": "built-in imagegen; PNG outputs copied unchanged into project; no CLI/API fallback and no programmatic raster editing",
+  "prompts": {
+    "rows": "Use case: background-extraction. Asset type: transparent six-row level-button atlas for the existing Godot game HistoryRoll. Image 1 is the user's exact reference, and is the sole visual reference. Extract/reproduce ONLY its SIX cream-and-gold horizontal hero level cards with their left octagonal portraits and the exact dark-brown tall rounded playful lettering, retaining the illustration identity, friendly faces, gold frames, parchment fill, orange right-side swirls, and typography shapes/proportions. This is faithful reference extraction, NOT a redesign and NOT a new font approximation. Remove the five padlock icons AND their brown sockets from the right side, filling with the matching clean parchment and orange swirls. Dynamic locks are drawn separately in Godot. All six complete rows must have the SAME width and height. Include left portraits seamlessly attached to the panels just as in Image 1. Preserve the following text and line breaks verbatim: row1 single line 'LEVEL 1 - LAPU-LAPU'; row2 two lines 'LEVEL 2 - ANDRES' / 'BONIFACIO'; row3 single line 'LEVEL 3 - JOSE RIZAL'; row4 two lines 'LEVEL 4 - ANTONIO' / 'LUNA'; row5 two lines 'LEVEL 5 - MELCHORA' / 'AQUINO'; row6 two lines 'LEVEL 6 - APOLINARIO' / 'MABINI'. No extra descriptions, stars, or text. Maintain the original tall soft hand-drawn bubble letterforms exactly as closely as possible; do not use flattened blocky or geometric circular fonts. Composition: square 1536x1536 transparent sprite sheet, six wide rows arranged vertically, centered, with generous transparent gutters between rows, at least 20px transparent margin around entire sheet. Each button around 1480x210 pixels; equal size; entire silhouette visible without cropping, no rows touching. No title, book crest, PLAY, back/help icons, backdrop, scenery, watermark or leaves. Actual transparent alpha outside the six separate row silhouettes. No locks baked anywhere.",
+    "title": "Use case: background-extraction. Asset type: transparent HistoryRoll Level Selection title crest. Image 1 is the user's full level-selection reference; Image 2 is the extracted six-row atlas, only a typography consistency reference. Faithfully extract/reproduce ONLY the complete title crest from Image 1: open cream book, gold rising sun/rays, layered deep-red and burgundy ribbon, glossy red horizontal plaque with polished cream-and-gold beveled rim, dark chocolate outline and small gold diamond below center. Include the exact cream tall chunky rounded hand-lettered text 'CHOOSE YOUR LEVEL', with strong dark brown outline and slight shadow. Follow the reference's gently arched baseline, taller letter proportions, irregular rounded terminals, and full-width lettering exactly as closely as possible. This must visually match Image 1's actual lettering, not a geometric circular bubble font and not squat/blocky Titan One. Preserve the reference crest design with NO leaves or laurels anywhere, no flowers. Output ONE complete title asset with tight transparent margins, about 2.7:1 width to height, entire sun/book/ribbons/plaque fully visible. No back/help icons, scenery, extra text, level cards, watermarks, or backdrop. Genuine transparent alpha outside the crest.",
+    "play": "Use case: background-extraction. Asset type: transparent PLAY button for HistoryRoll's existing Godot Level Selection. Image 1 is the user's full reference screen and is the exact button reference. Images 2 and 3 are extracted row/title assets, only for consistency. Extract/reproduce ONLY the red-and-gold PLAY button at the bottom of Image 1. Preserve the same rounded capsule silhouette, thick gold/cream double bevel border, dark chocolate outline and lower shadow, vivid red face with soft gloss, golden right-pointing triangle on the left, and large tall soft rounded cream hand-lettered 'PLAY' with dark brown outline on the right. Match the reference letter shapes and proportions, not a short circular/geometric font. Text verbatim: 'PLAY'. No leaves, no laurels, no flowers or side ornaments. One complete button only, entire silhouette visible, tight transparent margins, width-to-height about 3.3:1 as in Image 1. No scenery, other icons, extra text, title, rows or watermark. Actual transparent alpha outside the button."
+  },
+  "integration": {
+    "scene": "res://level_selection.tscn",
+    "row_scene": "res://level_row.tscn",
+    "existing_embedded_artwork_mode": true,
+    "visible_lettering": "Reference-based lettering is rendered in the PNG assets. It is not Cherry Bomb One or a newly identified TTF.",
+    "dynamic_padlocks": true,
+    "node_count_before": 64,
+    "node_count_after": 64,
+    "backend_navigation_and_progression_changed": false
+  },
+  "verification": {
+    "godot": "4.7.1 desktop, Compatibility renderer, Dummy audio",
+    "navigation_passed": 97,
+    "layout_passed": 955,
+    "failed": 0,
+    "viewport_sizes": [
+      "1024x1536",
+      "720x1280",
+      "1086x1448",
+      "1124x1399",
+      "1080x1920",
+      "1080x2340",
+      "1080x2400",
+      "390x844",
+      "442x663"
+    ],
+    "physical_android_tested": false,
+    "actual_save_settings_gameplay_audio_hash_changes": 0
+  },
+  "remaining_messages": [
+    "Headless navigation exits 0 with 4 ObjectDB instances and 2 resources still in use at shutdown.",
+    "Rendered final suite has no script/error/warning entries.",
+    "Editor import logs the workstation's external text editor configuration error and exits 0."
+  ],
+  "font_identification": "The exact reference typeface was not identified. Do not describe the visible PNG lettering as an exact installed TTF.",
+  "assets": {
+    "rows.png": {
+      "width": 1254,
+      "height": 1254,
+      "sha256": "37eb2c8b3807d038d7c553ab2051bae29bef97b38d13cda754a84c05995587a7"
+    },
+    "title.png": {
+      "width": 2058,
+      "height": 764,
+      "sha256": "985bbade6d7db2e1ce040d45bb2a136817840b194287bcc95d79f06ed2c58763"
+    },
+    "play.png": {
+      "width": 2172,
+      "height": 724,
+      "sha256": "4fac7ce142005a0ed2b9d68623e14b28fc69e4bb4c9fb022b1294ba02ce3e366"
+    }
+  },
+  "atlas_regions": [
+    [
+      45,
+      27,
+      1168,
+      208
+    ],
+    [
+      45,
+      236,
+      1168,
+      208
+    ],
+    [
+      45,
+      445,
+      1168,
+      203
+    ],
+    [
+      45,
+      644,
+      1168,
+      204
+    ],
+    [
+      45,
+      845,
+      1168,
+      201
+    ],
+    [
+      45,
+      1042,
+      1168,
+      203
+    ]
+  ]
+}
