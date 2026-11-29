@@ -17,6 +17,7 @@ func _run() -> void:
 	await _test_viewport(Vector2i(1024, 1536), "level_selection_1024x1536.png")
 	await _test_viewport(Vector2i(720, 1280), "level_selection_720x1280.png")
 	await _test_viewport(Vector2i(1086, 1448), "level_selection_reference_1086x1448.png")
+	await _test_viewport(Vector2i(1124, 1399), "level_selection_exact_reference_1124x1399.png")
 	await _test_viewport(Vector2i(1080, 1920), "level_selection_1080x1920.png")
 	await _test_viewport(Vector2i(1080, 2340), "level_selection_1080x2340.png")
 	await _test_viewport(Vector2i(1080, 2400), "level_selection_1080x2400.png")
@@ -60,13 +61,13 @@ func _test_viewport(viewport_size: Vector2i, capture_name: String) -> void:
 	_check(_rect_is_inside(screen.title_banner.get_global_rect(), viewport_size), "%s title banner stays on-screen" % size_label)
 	var title_label: Label = screen.title_banner.get_node("TitleLabel")
 	var title_art := screen.title_banner.texture as AtlasTexture
-	_check(not title_label.visible, "%s separate title Label is hidden to prevent duplicate lettering" % size_label)
+	_check(not title_label.visible and title_label.text == "CHOOSE YOUR LEVEL", "%s reference crest draws its exact lettering without duplicate live text" % size_label)
 	_check(title_art != null and title_art.region == Rect2(Vector2.ZERO, title_art.atlas.get_size()), "%s title atlas includes the complete book and banner artwork" % size_label)
 	_check(screen.title_banner.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED, "%s illustrated title keeps its proportions" % size_label)
 	_check(screen.back_button.visible and screen.help_button.visible, "%s top controls remain visible beside the transparent banner" % size_label)
 	_check(_rect_is_inside(screen.back_button.get_global_rect(), viewport_size), "%s Back Arrow stays on-screen" % size_label)
 	_check(_rect_is_inside(screen.help_button.get_global_rect(), viewport_size), "%s Help icon stays on-screen" % size_label)
-	_check(screen.help_button.texture_normal.resource_path.ends_with("parchment_forest/icon_base.svg"), "%s Help uses the matching wooden icon" % size_label)
+	_check(screen.help_button.texture_normal.resource_path.ends_with("rounded_reference/icon_base.svg"), "%s Help uses the matching wooden icon" % size_label)
 	_check(_rect_is_inside(screen.play_button.get_global_rect(), viewport_size), "%s PLAY stays on-screen" % size_label)
 	var instructions: Label = screen.get_node("UIRoot/HelpOverlay/Panel/Margin/Content/Instructions")
 	_check(instructions.text.contains("Earn 10 points"), "%s Help explains correct-answer scoring" % size_label)
@@ -79,14 +80,13 @@ func _test_viewport(viewport_size: Vector2i, capture_name: String) -> void:
 		var button: LevelSelectionRow = screen.level_buttons[level_id]
 		var button_rect := button.get_global_rect()
 		_check(_rect_is_inside(button_rect, viewport_size), "%s Level %d stays on-screen" % [size_label, level_id])
-		_check(button.name_label.visible and button.portrait_rect.visible, "%s Level %d displays its separate portrait and complete name" % [size_label, level_id])
-		_check(button.frame_rect.texture == button.row_texture, "%s Level %d keeps its shared parchment frame when unlocked" % [size_label, level_id])
-		var font := button.name_label.get_theme_font("font")
-		var lettering := font.get_string_size(button.level_title, HORIZONTAL_ALIGNMENT_LEFT, -1, button.name_label.get_theme_font_size("font_size"))
-		_check(lettering.x <= button.name_label.size.x, "%s Level %d name fits without truncation" % [size_label, level_id])
-		_check(button.name_label.get_global_rect().end.x < button.lock_icon.get_global_rect().position.x, "%s Level %d name does not overlap its padlock" % [size_label, level_id])
-		_check(button.portrait_rect.get_global_rect().end.x < button.name_label.get_global_rect().position.x, "%s Level %d portrait has space before its name" % [size_label, level_id])
-		_check(is_equal_approx(button.lock_icon.position.x + button.lock_icon.size.x, button.size.x - 24.0), "%s Level %d padlock keeps its right margin" % [size_label, level_id])
+		_check(button.use_embedded_artwork and not button.name_label.visible and not button.portrait_rect.visible, "%s Level %d draws the reference artwork once without duplicate faces or names" % [size_label, level_id])
+		_check(button.frame_rect.texture == button.row_texture, "%s Level %d preserves its full-color reference artwork in both states" % [size_label, level_id])
+		var row_atlas := button.row_texture as AtlasTexture
+		_check(row_atlas != null and row_atlas.atlas.resource_path.ends_with("faithful_reference/rows.png"), "%s Level %d uses its independently assigned atlas row" % [size_label, level_id])
+		_check(button.name_label.text == button.level_title, "%s Level %d retains its complete textual name" % [size_label, level_id])
+		_check(_rect_contains(button_rect, button.frame_rect.get_global_rect()), "%s Level %d artwork stays inside its button" % [size_label, level_id])
+		_check(is_equal_approx(button.lock_icon.position.x + button.lock_icon.size.x, button.size.x - 28.0), "%s Level %d padlock keeps its reference right margin" % [size_label, level_id])
 		_check(is_equal_approx(button.lock_icon.position.y + button.lock_icon.size.y * 0.5, button.size.y * 0.5), "%s Level %d padlock stays vertically centered" % [size_label, level_id])
 		_check(_rect_contains(button.frame_rect.get_global_rect(), button.lock_icon.get_global_rect()), "%s Level %d padlock fits fully inside its parchment frame" % [size_label, level_id])
 		if level_id == 1:
@@ -94,7 +94,7 @@ func _test_viewport(viewport_size: Vector2i, capture_name: String) -> void:
 		else:
 			_check(button.disabled, "%s Level %d is disabled" % [size_label, level_id])
 			_check(button.is_lock_visible(), "%s Level %d shows its padlock" % [size_label, level_id])
-			var lock_uses_reference := button.lock_icon is TextureRect and (button.lock_icon as TextureRect).texture.resource_path.ends_with("parchment_forest/padlock.svg")
+			var lock_uses_reference := button.lock_icon is TextureRect and (button.lock_icon as TextureRect).texture.resource_path.ends_with("rounded_reference/padlock.svg")
 			_check(lock_uses_reference, "%s Level %d uses the cream-and-gold reference lock" % [size_label, level_id])
 			if button.is_lock_visible():
 				visible_lock_count += 1
