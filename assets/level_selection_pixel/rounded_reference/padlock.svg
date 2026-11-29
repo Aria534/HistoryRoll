@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="224" viewBox="0 0 96 112">
+<defs><linearGradient id="socket" x2="0" y2="1"><stop stop-color="#B8641F"/><stop offset="1" stop-color="#71300C"/></linearGradient><linearGradient id="cream" x2="0" y2="1"><stop stop-color="#FFF0B9"/><stop offset="1" stop-color="#F5C064"/></linearGradient></defs>
+<rect x="3" y="5" width="90" height="104" rx="22" fill="#3E1A05"/>
+<rect x="4" y="2" width="88" height="104" rx="21" fill="url(#socket)" stroke="#572504" stroke-width="3"/>
+<rect x="9" y="7" width="78" height="94" rx="17" fill="none" stroke="#E8A64D" stroke-width="2"/>
+<path d="M30 49V33C30 9 66 9 66 33V49" fill="none" stroke="#512300" stroke-width="11" stroke-linecap="round"/>
+<path d="M30 48V33C30 9 66 9 66 33V48" fill="none" stroke="#FFEAB5" stroke-width="6" stroke-linecap="round"/>
+<rect x="21" y="43" width="54" height="43" rx="8" fill="url(#cream)" stroke="#512300" stroke-width="4"/>
+<path d="M28 49H67" stroke="#FFF7DD" stroke-width="3" stroke-linecap="round"/>
+<circle cx="48" cy="60" r="5" fill="#512300"/><path d="M45 63H51L52 74H44Z" fill="#512300"/>
+</svg>
