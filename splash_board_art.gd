@@ -4,50 +4,49 @@ extends TextureRect
 # Decorative loading artwork only; playable level boards use their own rules.
 # Full-image coordinates include the gate, keeping its doorway attached on resize.
 const ART_SIZE := Vector2(1536.0, 1024.0)
-const ROAD_TOP := 195.0
+const ROAD_TOP := 235.0
 const NUMBER_FONT := preload("res://assets/splash_ui/hero_board/tile_font.tres")
 const LADDER_TEXTURE := preload("res://assets/splash_ui/hero_board/natural_ladder.png")
 const LADDER_REGION := Rect2(48, 74, 628, 2031)
 # Both ends rest within numbered road faces, away from the centered lettering.
 const LADDER_PLACEMENTS := [
-	{"bottom": Vector2(725, 740), "top": Vector2(530, 411), "width": 86.0},
-	{"bottom": Vector2(985, 932), "top": Vector2(1060, 585), "width": 92.0},
+	{"bottom": Vector2(510, 850), "top": Vector2(570, 620), "width": 86.0},
+	{"bottom": Vector2(925, 850), "top": Vector2(995, 620), "width": 86.0},
 ]
-# Clockwise face outlines traced from the artwork, in START-to-gate order.
-# Curved turns count as tiles too. Adjacent cream faces still have divider seams.
+# Usable stone-top outlines in START-to-gate order. Keep lettering clear
+# of the snake and START sign; both right bends have visible divider seams.
 var TILE_POLYGONS: Array[PackedVector2Array] = [
-	PackedVector2Array([Vector2(220,855), Vector2(448,855), Vector2(430,960), Vector2(170,950)]),
-	PackedVector2Array([Vector2(448,855), Vector2(620,855), Vector2(626,960), Vector2(430,960)]),
-	PackedVector2Array([Vector2(620,855), Vector2(784,855), Vector2(804,960), Vector2(626,960)]),
-	PackedVector2Array([Vector2(784,855), Vector2(965,850), Vector2(1002,955), Vector2(804,960)]),
-	PackedVector2Array([Vector2(965,850), Vector2(1155,853), Vector2(1188,960), Vector2(1002,955)]),
-	PackedVector2Array([Vector2(1155,853), Vector2(1285,820), Vector2(1400,870), Vector2(1350,920), Vector2(1188,960)]),
-	PackedVector2Array([Vector2(1240,690), Vector2(1345,715), Vector2(1415,780), Vector2(1400,870), Vector2(1285,820), Vector2(1261,795), Vector2(1228,775)]),
-	PackedVector2Array([Vector2(1124,690), Vector2(1240,690), Vector2(1228,775), Vector2(1101,775)]),
-	PackedVector2Array([Vector2(720,690), Vector2(1124,690), Vector2(1101,775), Vector2(708,775)]),
-	PackedVector2Array([Vector2(525,690), Vector2(720,690), Vector2(708,775), Vector2(510,775)]),
-	PackedVector2Array([Vector2(350,690), Vector2(525,690), Vector2(510,775), Vector2(335,775)]),
-	PackedVector2Array([Vector2(190,685), Vector2(350,690), Vector2(335,775), Vector2(140,745)]),
-	PackedVector2Array([Vector2(46,658), Vector2(165,649), Vector2(190,685), Vector2(140,745), Vector2(80,710), Vector2(45,670)]),
-	PackedVector2Array([Vector2(46,658), Vector2(62,599), Vector2(100,550), Vector2(205,522), Vector2(240,610), Vector2(165,649)]),
-	PackedVector2Array([Vector2(205,522), Vector2(535,526), Vector2(645,532), Vector2(628,615), Vector2(240,610)]),
-	PackedVector2Array([Vector2(645,532), Vector2(840,531), Vector2(837,615), Vector2(628,615)]),
-	PackedVector2Array([Vector2(840,531), Vector2(1024,531), Vector2(1042,615), Vector2(837,615)]),
-	PackedVector2Array([Vector2(1024,531), Vector2(1240,513), Vector2(1290,610), Vector2(1042,615)]),
-	PackedVector2Array([Vector2(1240,505), Vector2(1434,509), Vector2(1405,560), Vector2(1360,590), Vector2(1290,610)]),
-	PackedVector2Array([Vector2(986,384), Vector2(1200,380), Vector2(1325,405), Vector2(1410,445), Vector2(1434,509), Vector2(1240,505), Vector2(1235,480), Vector2(1196,461), Vector2(975,460)]),
-	PackedVector2Array([Vector2(764,384), Vector2(986,384), Vector2(975,460), Vector2(757,461)]),
-	PackedVector2Array([Vector2(574,384), Vector2(764,384), Vector2(757,461), Vector2(553,460)]),
-	PackedVector2Array([Vector2(361,382), Vector2(574,384), Vector2(553,460), Vector2(325,446)]),
-	PackedVector2Array([Vector2(154,340), Vector2(289,348), Vector2(320,369), Vector2(361,382), Vector2(325,446), Vector2(220,420), Vector2(170,380)]),
-	PackedVector2Array([Vector2(495,225), Vector2(470,311), Vector2(340,313), Vector2(290,328), Vector2(289,348), Vector2(154,340), Vector2(170,292), Vector2(230,255), Vector2(330,229)]),
-	PackedVector2Array([Vector2(495,225), Vector2(669,229), Vector2(656,313), Vector2(470,311)]),
-	PackedVector2Array([Vector2(669,229), Vector2(824,229), Vector2(837,314), Vector2(656,313)]),
-	PackedVector2Array([Vector2(824,229), Vector2(1005,229), Vector2(1024,312), Vector2(837,314)]),
-	PackedVector2Array([Vector2(1005,229), Vector2(1152,228), Vector2(1173,305), Vector2(1024,312)]),
-	PackedVector2Array([Vector2(1155,235), Vector2(1235,242), Vector2(1275,264), Vector2(1300,282), Vector2(1265,305), Vector2(1220,313), Vector2(1155,313)]),
+	PackedVector2Array([Vector2(255,850), Vector2(407,850), Vector2(398,935), Vector2(253,935)]),
+	PackedVector2Array([Vector2(421,850), Vector2(603,850), Vector2(596,938), Vector2(407,938)]),
+	PackedVector2Array([Vector2(620,850), Vector2(793,850), Vector2(791,940), Vector2(607,940)]),
+	PackedVector2Array([Vector2(811,850), Vector2(979,850), Vector2(982,940), Vector2(804,940)]),
+	PackedVector2Array([Vector2(998,850), Vector2(1173,850), Vector2(1178,939), Vector2(995,939)]),
+	PackedVector2Array([Vector2(1188,850), Vector2(1247,836), Vector2(1272,824), Vector2(1406,824), Vector2(1385,866), Vector2(1344,905), Vector2(1266,936), Vector2(1191,940)]),
+	PackedVector2Array([Vector2(1154,699), Vector2(1235,700), Vector2(1318,725), Vector2(1368,764), Vector2(1402,810), Vector2(1270,810), Vector2(1230,785), Vector2(1162,785)]),
+	PackedVector2Array([Vector2(960,701), Vector2(1135,701), Vector2(1145,783), Vector2(958,783)]),
+	PackedVector2Array([Vector2(769,702), Vector2(942,702), Vector2(941,783), Vector2(768,783)]),
+	PackedVector2Array([Vector2(574,702), Vector2(749,702), Vector2(746,783), Vector2(573,783)]),
+	PackedVector2Array([Vector2(365,702), Vector2(550,702), Vector2(549,783), Vector2(360,783)]),
+	PackedVector2Array([Vector2(234,703), Vector2(345,703), Vector2(328,773), Vector2(213,773), Vector2(177,750), Vector2(176,720)]),
+	PackedVector2Array([Vector2(110,565), Vector2(180,549), Vector2(258,549), Vector2(264,623), Vector2(218,635), Vector2(186,615), Vector2(142,615), Vector2(111,639), Vector2(94,613), Vector2(100,585)]),
+	PackedVector2Array([Vector2(284,546), Vector2(472,546), Vector2(466,628), Vector2(283,628)]),
+	PackedVector2Array([Vector2(493,546), Vector2(682,546), Vector2(680,628), Vector2(490,628)]),
+	PackedVector2Array([Vector2(701,549), Vector2(902,549), Vector2(900,630), Vector2(704,630)]),
+	PackedVector2Array([Vector2(923,546), Vector2(1115,546), Vector2(1124,628), Vector2(921,628)]),
+	PackedVector2Array([Vector2(1135,545), Vector2(1215,536), Vector2(1250,518), Vector2(1366,518), Vector2(1351,565), Vector2(1310,604), Vector2(1217,628), Vector2(1145,628)]),
+	PackedVector2Array([Vector2(1107,401), Vector2(1190,401), Vector2(1272,425), Vector2(1332,457), Vector2(1361,502), Vector2(1245,502), Vector2(1201,481), Vector2(1110,481)]),
+	PackedVector2Array([Vector2(919,401), Vector2(1090,401), Vector2(1092,481), Vector2(917,481)]),
+	PackedVector2Array([Vector2(790,402), Vector2(896,402), Vector2(896,480), Vector2(795,480)]),
+	PackedVector2Array([Vector2(539,402), Vector2(696,402), Vector2(695,481), Vector2(532,481)]),
+	PackedVector2Array([Vector2(350,402), Vector2(514,402), Vector2(505,481), Vector2(337,480)]),
+	PackedVector2Array([Vector2(188,397), Vector2(325,399), Vector2(318,474), Vector2(221,476), Vector2(177,453), Vector2(161,430)]),
+	PackedVector2Array([Vector2(259,247), Vector2(409,244), Vector2(396,326), Vector2(255,324), Vector2(226,304), Vector2(231,272)]),
+	PackedVector2Array([Vector2(425,246), Vector2(595,246), Vector2(588,326), Vector2(411,326)]),
+	PackedVector2Array([Vector2(618,246), Vector2(774,247), Vector2(773,326), Vector2(610,326)]),
+	PackedVector2Array([Vector2(811,246), Vector2(947,246), Vector2(942,326), Vector2(815,326)]),
+	PackedVector2Array([Vector2(968,247), Vector2(1105,247), Vector2(1118,326), Vector2(963,326)]),
+	PackedVector2Array([Vector2(1124,252), Vector2(1247,255), Vector2(1294,273), Vector2(1294,299), Vector2(1248,321), Vector2(1134,326)]),
 ]
-
 var TILE_CENTERS: Array[Vector2] = []
 var _number_font: FontVariation
 var _ink_cache: Dictionary = {}
