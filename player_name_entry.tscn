@@ -8,6 +8,14 @@
 [ext_resource type="Texture2D" path="res://assets/player_identity/rounded_entry/back_arrow.svg" id="6_back"]
 [ext_resource type="Texture2D" path="res://assets/player_identity/rounded_entry/continue_arrow.svg" id="7_next"]
 
+[ext_resource type="Shader" path="res://assets/level_selection_pixel/rounded_reference/curved_title.gdshader" id="8_curve"]
+
+[sub_resource type="ShaderMaterial" id="NameTitleCurve"]
+resource_local_to_scene = true
+shader = ExtResource("8_curve")
+shader_parameter/label_width = 800.0
+shader_parameter/curve_height = 36.0
+
 [sub_resource type="StyleBoxTexture" id="Green"]
 texture = ExtResource("5_green")
 texture_margin_left = 84.0
@@ -106,6 +114,7 @@ theme_override_constants/separation = 22
 alignment = 0
 
 [node name="WelcomeHeading" type="Label" parent="Presentation/Form"]
+material = SubResource("NameTitleCurve")
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 148)
