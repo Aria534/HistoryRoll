@@ -81,6 +81,7 @@ func _apply_scene_theme() -> void:
 	title_label.custom_minimum_size.y = title_height
 	title_label.add_theme_stylebox_override("normal", title)
 	title_label.set("maximum_font_size", clampi(int(width * 0.078), 44, 76))
+	title_label.set("curve_height", clampf(width * 0.04, 12.0, 36.0))
 
 	status_label.custom_minimum_size.y = 52.0 if compact else 56.0
 	status_label.add_theme_font_override("font", TITLE_FONT)

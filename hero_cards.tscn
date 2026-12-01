@@ -1,12 +1,20 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="FontFile" path="res://assets/fonts/storybook/heading.fnt" id="heading_font"]
-[ext_resource type="Script" path="res://storybook_heading.gd" id="heading_fit"]
+[ext_resource type="Script" path="res://curved_title_label.gd" id="heading_fit"]
 
 [ext_resource type="Script" path="res://hero_cards.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/hero_cards_ui/heritage_village/background.png" id="2_background"]
 [ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="3_title_font"]
 [ext_resource type="FontFile" path="res://assets/fonts/Roboto-Variable.ttf" id="4_body_font"]
+
+[ext_resource type="Shader" path="res://assets/hero_cards_ui/heritage_village/title_curve.gdshader" id="7_curve"]
+
+[sub_resource type="ShaderMaterial" id="HeroTitleCurve"]
+resource_local_to_scene = true
+shader = ExtResource("7_curve")
+shader_parameter/label_width = 900.0
+shader_parameter/curve_height = 28.0
 
 [node name="HeroCards" type="Control"]
 layout_mode = 3
@@ -68,6 +76,7 @@ layout_mode = 2
 theme_override_constants/separation = 16
 
 [node name="TitleLabel" type="Label" parent="SafeArea/WoodFrame/FrameMargin/Content"]
+material = SubResource("HeroTitleCurve")
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 126)
 layout_mode = 2
@@ -83,6 +92,7 @@ theme_override_constants/shadow_offset_y = 0
 texture_filter = 2
 script = ExtResource("heading_fit")
 maximum_font_size = 54
+curve_height = 28.0
 
 
 [node name="StatusLabel" type="Label" parent="SafeArea/WoodFrame/FrameMargin/Content"]
