@@ -3,7 +3,7 @@ extends Control
 
 const ProgressScript = preload("res://progress_manager.gd")
 const DESIGN_SIZE := Vector2(1024, 1536)
-const NAME_ENTRY_BACKGROUND: Texture2D = preload("res://assets/player_identity/name_entry_background_no_leaves.png")
+const NAME_ENTRY_BACKGROUND: Texture2D = preload("res://assets/player_identity/rounded_entry/panel.png")
 const LEVEL_SELECTION_SCENE := "res://level_selection.tscn"
 const MAIN_MENU_SCENE := "res://main_menu_tscn.tscn"
 const CERTIFICATE_SCENE := "res://certificate.tscn"
@@ -24,13 +24,14 @@ var _keyboard_height := 0
 
 func _ready() -> void:
 	$Presentation/Artwork.texture = NAME_ENTRY_BACKGROUND
-	name_input.custom_minimum_size = Vector2(544.0, 84.0)
+	name_input.custom_minimum_size = Vector2(744.0, 150.0)
 	name_input.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	name_input.mouse_default_cursor_shape = Control.CURSOR_IBEAM
 	name_input.focus_mode = Control.FOCUS_ALL
 	# Keep a clear caret visible throughout editing, including the first click.
 	name_input.caret_blink = false
 	name_input.add_theme_constant_override("caret_width", 3)
+	name_input.add_theme_font_size_override("font_size", 56)
 	resized.connect(_apply_layout)
 	_apply_layout()
 	_apply_layout.call_deferred()
@@ -81,13 +82,13 @@ func _apply_layout() -> void:
 	if _keyboard_height > 0 and get_window().size.y > 0:
 		keyboard_top -= float(_keyboard_height) / get_window().size.y * size.y
 	var keyboard_open := _keyboard_height > 0
-	%WelcomeHeading.hide()
+	%WelcomeHeading.visible = not keyboard_open
 	%Subtitle.visible = not keyboard_open
 	var minimum_height := form.get_combined_minimum_size().y
-	form.size = Vector2(644.0, minimum_height if keyboard_open else maxf(500.0, minimum_height))
-	var form_bottom := presentation.position.y + (610.0 + form.size.y) * ui_scale
+	form.size = Vector2(800.0, minimum_height if keyboard_open else maxf(1040.0, minimum_height))
+	var form_bottom := presentation.position.y + (170.0 + form.size.y) * ui_scale
 	var lift := maxf(0.0, form_bottom - keyboard_top + 24.0 * ui_scale) if _keyboard_height > 0 else 0.0
-	form.position.y = 610.0 - lift / ui_scale
+	form.position = Vector2((DESIGN_SIZE.x - form.size.x) * 0.5, 170.0 - lift / ui_scale)
 
 func _on_name_editing_toggled(editing: bool) -> void:
 	# Keep the ready-to-type marker clear even before the first typed character.
@@ -107,11 +108,13 @@ func _on_name_input_gui_input(event: InputEvent) -> void:
 		name_input.edit()
 
 func _on_name_changed(value: String) -> void:
+	# Keep the empty placeholder readable while entered names remain prominent.
+	name_input.add_theme_font_size_override("font_size", 56 if value.is_empty() else 84)
 	var error := ProgressScript.get_player_name_error(value)
 	continue_button.disabled = not error.is_empty() or scene_transition_pending
 	certificate_button.disabled = continue_button.disabled
 	character_count.text = "%d / %d" % [value.length(), ProgressScript.MAX_PLAYER_NAME_LENGTH]
-	validation_label.text = error if not value.is_empty() else "Use letters, spaces, hyphens or apostrophes."
+	validation_label.text = error if not value.is_empty() else ""
 
 func _on_continue_pressed() -> void:
 	_save_and_open(LEVEL_SELECTION_SCENE)

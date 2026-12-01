@@ -1,21 +1,61 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3]
 
-[ext_resource type="FontFile" path="res://assets/fonts/storybook/heading.fnt" id="heading_font"]
-[ext_resource type="Script" path="res://storybook_heading.gd" id="heading_fit"]
 [ext_resource type="Script" path="res://player_name_entry.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/player_identity/name_entry_background.png" id="2_art"]
-[ext_resource type="Theme" path="res://assets/player_identity/identity_theme.tres" id="3_theme"]
-[ext_resource type="Texture2D" path="res://assets/player_identity/green_button.svg" id="4_green"]
+[ext_resource type="Texture2D" path="res://assets/player_identity/rounded_entry/panel.png" id="2_art"]
+[ext_resource type="Theme" path="res://assets/player_identity/rounded_entry/entry_theme.tres" id="3_theme"]
+[ext_resource type="FontFile" path="res://assets/fonts/CherryBombOne-Regular.ttf" id="4_font"]
+[ext_resource type="Texture2D" path="res://assets/player_identity/rounded_entry/continue.svg" id="5_green"]
+[ext_resource type="Texture2D" path="res://assets/player_identity/rounded_entry/back_arrow.svg" id="6_back"]
+[ext_resource type="Texture2D" path="res://assets/player_identity/rounded_entry/continue_arrow.svg" id="7_next"]
+
 [sub_resource type="StyleBoxTexture" id="Green"]
-texture = ExtResource("4_green")
-texture_margin_left = 32.0
-texture_margin_right = 32.0
-texture_margin_top = 16.0
-texture_margin_bottom = 16.0
-content_margin_left = 24.0
-content_margin_right = 24.0
-content_margin_top = 14.0
-content_margin_bottom = 14.0
+texture = ExtResource("5_green")
+texture_margin_left = 84.0
+texture_margin_right = 84.0
+texture_margin_top = 74.0
+texture_margin_bottom = 74.0
+content_margin_left = 28.0
+content_margin_right = 28.0
+content_margin_top = 16.0
+content_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="GreenHover"]
+texture = ExtResource("5_green")
+texture_margin_left = 84.0
+texture_margin_right = 84.0
+texture_margin_top = 74.0
+texture_margin_bottom = 74.0
+content_margin_left = 28.0
+content_margin_right = 28.0
+content_margin_top = 16.0
+content_margin_bottom = 16.0
+modulate_color = Color(1.08, 1.06, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="GreenPressed"]
+texture = ExtResource("5_green")
+texture_margin_left = 84.0
+texture_margin_right = 84.0
+texture_margin_top = 74.0
+texture_margin_bottom = 74.0
+content_margin_left = 28.0
+content_margin_right = 28.0
+content_margin_top = 16.0
+content_margin_bottom = 16.0
+modulate_color = Color(0.85, 0.85, 0.85, 1)
+
+[sub_resource type="StyleBoxFlat" id="Certificate"]
+bg_color = Color(1, 0.88, 0.61, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.64, 0.28, 0.045, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_left = 24
+corner_radius_bottom_right = 24
+content_margin_top = 10.0
+content_margin_bottom = 10.0
 
 [node name="PlayerNameEntry" type="Control"]
 layout_mode = 1
@@ -26,6 +66,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
 theme = ExtResource("3_theme")
+
 [node name="Backdrop" type="ColorRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
@@ -34,12 +75,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.15,0.055,0.02,1)
+color = Color(0.12, 0.035, 0.01, 1)
+
 [node name="Presentation" type="Control" parent="."]
 layout_mode = 0
 offset_right = 1024.0
 offset_bottom = 1536.0
 mouse_filter = 2
+
 [node name="Artwork" type="TextureRect" parent="Presentation"]
 layout_mode = 1
 anchors_preset = 15
@@ -50,106 +93,122 @@ grow_vertical = 2
 texture = ExtResource("2_art")
 mouse_filter = 2
 expand_mode = 1
+stretch_mode = 5
+
 [node name="Form" type="VBoxContainer" parent="Presentation"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 190.0
-offset_top = 545.0
-offset_right = 834.0
-offset_bottom = 1198.0
-theme_override_constants/separation = 20
-alignment = 1
+offset_left = 112.0
+offset_top = 170.0
+offset_right = 912.0
+offset_bottom = 1210.0
+theme_override_constants/separation = 22
+alignment = 0
+
 [node name="WelcomeHeading" type="Label" parent="Presentation/Form"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0,124)
-theme_override_font_sizes/font_size = 48
-text = "WELCOME,\nHISTORY EXPLORER!"
+custom_minimum_size = Vector2(0, 148)
+theme_override_font_sizes/font_size = 70
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_colors/font_color = Color(1, 0.95, 0.8, 1)
+theme_override_colors/font_outline_color = Color(0.20, 0.035, 0.005, 1)
+theme_override_colors/font_shadow_color = Color(0.3, 0.04, 0.005, 0.9)
+theme_override_constants/outline_size = 6
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 5
+text = "ENTER YOUR NAME"
 horizontal_alignment = 1
 vertical_alignment = 1
-autowrap_mode = 3
-max_lines_visible = 2
 mouse_filter = 2
-theme_override_fonts/font = ExtResource("heading_font")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
-theme_override_constants/outline_size = 0
-theme_override_constants/shadow_offset_y = 0
-texture_filter = 2
-script = ExtResource("heading_fit")
-maximum_font_size = 48
-
 
 [node name="Subtitle" type="Label" parent="Presentation/Form"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0,84)
-theme_override_font_sizes/font_size = 32
+custom_minimum_size = Vector2(704, 252)
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 54
 text = "Enter your name to begin your journey."
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 max_lines_visible = 2
 mouse_filter = 2
+
 [node name="NameInput" type="LineEdit" parent="Presentation/Form"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0,100)
+custom_minimum_size = Vector2(744, 150)
+size_flags_horizontal = 4
 placeholder_text = "Enter your name..."
 max_length = 30
 virtual_keyboard_enabled = true
 clear_button_enabled = true
 expand_to_text_length = false
 alignment = 1
-caret_blink = true
+caret_blink = false
+
 [node name="CharacterCount" type="Label" parent="Presentation/Form"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0,30)
-theme_override_font_sizes/font_size = 24
+custom_minimum_size = Vector2(0, 68)
+theme_override_font_sizes/font_size = 48
 text = "0 / 30"
 horizontal_alignment = 1
 vertical_alignment = 1
-autowrap_mode = 3
-max_lines_visible = 2
 mouse_filter = 2
+
 [node name="ValidationLabel" type="Label" parent="Presentation/Form"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0,64)
+custom_minimum_size = Vector2(0, 64)
 theme_override_font_sizes/font_size = 27
-text = "Use letters, spaces, hyphens or apostrophes."
+theme_override_colors/font_color = Color(0.55, 0.035, 0.01, 1)
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 max_lines_visible = 2
 mouse_filter = 2
+
 [node name="Buttons" type="HBoxContainer" parent="Presentation/Form"]
 layout_mode = 2
-custom_minimum_size = Vector2(0,92)
-theme_override_constants/separation = 18
+custom_minimum_size = Vector2(0, 168)
+theme_override_constants/separation = 24
+
 [node name="BackButton" type="Button" parent="Presentation/Form/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 0.8
-text = "← BACK"
+size_flags_stretch_ratio = 0.92
+text = "BACK"
+icon = ExtResource("6_back")
 mouse_default_cursor_shape = 2
+
 [node name="ContinueButton" type="Button" parent="Presentation/Form/Buttons"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_stretch_ratio = 1.2
-text = "CONTINUE ▶"
+size_flags_stretch_ratio = 1.08
+text = "CONTINUE"
+icon = ExtResource("7_next")
+icon_alignment = 2
 disabled = true
 theme_override_styles/normal = SubResource("Green")
-theme_override_styles/hover = SubResource("Green")
-theme_override_styles/pressed = SubResource("Green")
+theme_override_styles/hover = SubResource("GreenHover")
+theme_override_styles/pressed = SubResource("GreenPressed")
 mouse_default_cursor_shape = 2
+
 [node name="CertificateButton" type="Button" parent="Presentation/Form"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-custom_minimum_size = Vector2(0,76)
+custom_minimum_size = Vector2(0, 76)
+theme_override_font_sizes/font_size = 34
 text = "View Certificate"
 mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.3, 0.07, 0.005, 1)
+theme_override_colors/font_hover_color = Color(0.45, 0.12, 0.005, 1)
+theme_override_constants/outline_size = 0
+theme_override_styles/normal = SubResource("Certificate")
+theme_override_styles/hover = SubResource("Certificate")
+theme_override_styles/pressed = SubResource("Certificate")

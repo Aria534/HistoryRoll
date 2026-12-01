@@ -108,9 +108,9 @@ func _test_entry() -> void:
 	_check(not screen.certificate_button.visible, "fresh player cannot view an unearned certificate")
 	await _capture(viewport, "identity_entry_fresh_720x1280.png")
 	_check(screen.name_input.max_length == 30 and screen.name_input.virtual_keyboard_enabled, "input enables native Android keyboard and a 30-character limit")
-	_check(not screen.get_node("%WelcomeHeading").visible and screen.get_node("%Subtitle").text == "Enter your name to begin your journey.", "name entry displays only the journey prompt instead of Welcome")
-	_check(screen.get_node("Presentation/Artwork").texture.resource_path.ends_with("name_entry_background_no_leaves.png"), "name entry uses the background without logo laurel leaves")
-	_check(screen.name_input.size.x < screen.form.size.x * 0.9 and screen.name_input.get_global_rect().size.y >= 44.0, "name field is narrower while retaining a touch-friendly height")
+	_check(screen.get_node("%WelcomeHeading").visible and screen.get_node("%WelcomeHeading").text == "ENTER YOUR NAME" and screen.get_node("%Subtitle").text == "Enter your name to begin your journey.", "name entry shows the editable reference heading and journey prompt")
+	_check(screen.get_node("Presentation/Artwork").texture.resource_path.ends_with("rounded_entry/panel.png"), "name entry uses the rounded red-and-gold panel artwork")
+	_check(screen.name_input.size.x >= screen.form.size.x * 0.9 and screen.name_input.size.x <= screen.form.size.x and screen.name_input.get_global_rect().size.y >= 44.0, "wide name field remains inside the form with a touch-friendly height")
 	viewport.gui_release_focus()
 	_click(viewport, screen.name_input.get_global_rect().get_center())
 	await _frames()
@@ -250,7 +250,7 @@ func _test_layout(dimensions: Vector2i) -> void:
 	entry._keyboard_height = 0
 	entry._apply_layout()
 	await _frames()
-	_check(not entry.get_node("%WelcomeHeading").visible and entry.get_node("%Subtitle").visible and _inside(entry.form.get_global_rect(), dimensions), "closing the keyboard restores the journey prompt without bringing Welcome back")
+	_check(entry.get_node("%WelcomeHeading").visible and entry.get_node("%Subtitle").visible and _inside(entry.form.get_global_rect(), dimensions), "closing the keyboard restores the name-entry heading and journey prompt")
 	entry.queue_free()
 	await _frames()
 	var certificate = CertificateScene.instantiate()
@@ -306,7 +306,7 @@ func _test_editor() -> void:
 		await _frames()
 		_check(screen.size == Vector2(1024,1536), "editable scene fills the Editor preview")
 		if screen.has_node("%WelcomeHeading"):
-			_check(not screen.get_node("%WelcomeHeading").visible and screen.get_node("%Subtitle").visible and screen.get_node("%Subtitle").text == "Enter your name to begin your journey." and screen.name_input.placeholder_text == "Enter your name...", "Editor preview has only the journey prompt and an editable input")
+			_check(screen.get_node("%WelcomeHeading").visible and screen.get_node("%WelcomeHeading").text == "ENTER YOUR NAME" and screen.get_node("%Subtitle").visible and screen.get_node("%Subtitle").text == "Enter your name to begin your journey." and screen.name_input.placeholder_text == "Enter your name...", "Editor preview includes the name-entry heading, journey prompt and editable input")
 		else:
 			_check(screen.player_name_label.text == "Player Name", "Editor certificate keeps a labeled preview name")
 		await _capture(viewport, "identity_editor_%s.png" % screen.name)
