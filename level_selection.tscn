@@ -43,7 +43,7 @@ filter_clip = true
 resource_local_to_scene = true
 shader = ExtResource("22_curve_shader")
 shader_parameter/label_width = 840.0
-shader_parameter/curve_height = 18.0
+shader_parameter/curve_height = 36.0
 
 [sub_resource type="AtlasTexture" id="Atlas_level1"]
 atlas = ExtResource("6_lapulapu")
@@ -437,6 +437,7 @@ vertical_alignment = 1
 clip_text = true
 script = ExtResource("21_curve_label")
 maximum_font_size = 76
+curve_height = 36.0
 
 [node name="LevelButtonsArea" type="Control" parent="UIRoot" unique_id=1400040509]
 unique_name_in_owner = true
