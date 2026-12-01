@@ -88,6 +88,7 @@ func _test_viewport(viewport_size: Vector2i, capture_name: String) -> void:
 		_check(row_atlas != null and row_atlas.atlas.resource_path.ends_with("faithful_reference/rows.png"), "%s Level %d uses its independently assigned atlas row" % [size_label, level_id])
 		_check(row_atlas != null and is_equal_approx(row_atlas.region.position.x, 245.0), "%s Level %d excludes the baked chibi portrait" % [size_label, level_id])
 		_check(button.portrait_rect.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "%s Level %d keeps its pixel portrait crisp" % [size_label, level_id])
+		_check(button.lock_icon.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED and button.lock_icon.size.y <= button.size.y * 0.65, "%s Level %d lock keeps its proportions and fits comfortably" % [size_label, level_id])
 		_check(button.name_label.text == button.level_title, "%s Level %d retains its complete textual name" % [size_label, level_id])
 		_check(_rect_contains(button_rect, button.frame_rect.get_global_rect()), "%s Level %d artwork stays inside its button" % [size_label, level_id])
 		_check(is_equal_approx(button.lock_icon.position.x + button.lock_icon.size.x, button.size.x - 28.0), "%s Level %d padlock keeps its reference right margin" % [size_label, level_id])
