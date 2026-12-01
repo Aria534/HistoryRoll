@@ -200,7 +200,9 @@ func _update_layout() -> void:
 	var logo_texture_size := logo.texture.get_size()
 	var logo_fit := minf(logo_width / logo_texture_size.x, logo_height / logo_texture_size.y)
 	logo.size = logo_texture_size * logo_fit
-	logo.position = origin + Vector2((design.x * factor - logo.size.x) * 0.5, 10.0 * factor)
+	# Raise the hero group slightly, without crossing the device safe-area top.
+	logo.position = origin + Vector2((design.x * factor - logo.size.x) * 0.5, -30.0 * factor)
+	logo.position.y = maxf(logo.position.y, safe.position.y)
 	tagline.position = origin + Vector2(260.0, 578.0) * factor
 	tagline.size = Vector2(566.0, 56.0) * factor
 	_fit_caption(tagline, 45.0 * factor)
