@@ -37,6 +37,7 @@ func _ready() -> void:
 	_request_music("res://assets/audio/music/main_menu.ogg")
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	menu_logo.hide()
 
 	if not _validate_required_buttons():
 		return
@@ -56,13 +57,11 @@ func _apply_responsive_layout() -> void:
 	var ui_scale := minf(safe_rect.size.x / DESIGN_SIZE.x, safe_rect.size.y / DESIGN_SIZE.y)
 	var extra_height := maxf(0.0, safe_rect.size.y - DESIGN_SIZE.y * ui_scale)
 	var top := safe_rect.position.y + extra_height * 0.25
-	var logo_width := minf(safe_rect.size.x * 0.80, 760.0 * ui_scale)
-	var logo_aspect := menu_logo.texture.get_size().aspect()
-	menu_logo.size = Vector2(logo_width, logo_width / logo_aspect)
-	menu_logo.position = Vector2(safe_rect.get_center().x - logo_width * 0.5, top + 12.0 * ui_scale)
-	var button_size := Vector2(520.0, 104.0) * ui_scale
-	var button_top := menu_logo.position.y + menu_logo.size.y + 28.0 * ui_scale + extra_height * 0.08
-	var button_pitch := 124.0 * ui_scale + extra_height * 0.035
+	# With the title hidden, let larger signs occupy the upper-middle menu area.
+	var button_size := Vector2(624.0, 124.8) * ui_scale
+	button_size.y = maxf(button_size.y, 44.0)
+	var button_top := top + 250.0 * ui_scale + extra_height * 0.16
+	var button_pitch := 152.0 * ui_scale + extra_height * 0.035
 	var buttons: Array[TextureButton] = [start_button, hero_cards_button, settings_button, quit_button]
 	for index: int in buttons.size():
 		var button := buttons[index]
@@ -78,7 +77,7 @@ func _apply_responsive_layout() -> void:
 		button.pivot_offset = button_size * 0.5
 		var label := button.get_node("Caption") as Label
 		var font := label.get_theme_font("font")
-		var font_size := maxi(18, roundi(66.0 * ui_scale))
+		var font_size := maxi(18, roundi(80.0 * ui_scale))
 		while font_size > 18 and font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > button_size.x * 0.61:
 			font_size -= 1
 		label.add_theme_font_size_override("font_size", font_size)
