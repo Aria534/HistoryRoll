@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-01",
+  "purpose": "Enlarge the two existing loading captions and keep the upper snake entirely inside the decorative board.",
+  "generation": {
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "initial_prompt": "Use case: precise-object-edit.\nAsset type: existing transparent decorative stone-path board PNG for the HistoryRoll loading screen.\nEdit target: the provided 1536x1024 board artwork, NOT a new composition.\nPrimary request: move ONLY the UPPER green/yellow snake so its entire head, tongue, body and tail stay inside the winding board's outer outline. Its head currently sticks ABOVE the top stone row; remove this protrusion and restore the grass/transparent margin there.\nPrecise placement: top stone faces start around y=235. Place the upper snake's head entirely below that edge, approximately in x=730..830 and y=250..335, looking friendly. Keep the head compact enough for the blank number areas around (690,285) and (878,285) to remain clear. Its tiny tongue points slightly down into the grass gap, away from future numbers. Let its natural S-shaped green/yellow body curve down mainly in x=710..805, ending near (755,530), fully within the board. Keep the original smooth rounded body, brown outlines, friendly face style and natural tapered tail. NO arrowhead. No part of this snake above y=235.\nInvariants: preserve the exact 1536x1024 canvas and ALL stone positions, sizes, mortar seams, the winding perspective, 30 BLANK cream/terracotta top faces (five lanes, six tiles each), the grass foundation, START sign, castle/gate/flag, the LOWER-LEFT snake, lighting, palette and outlines. Do not shift/redraw the board or alter the gate or other snake. Do not add ladders; existing separate ladders are drawn later in Godot.\nThe tiles must stay completely BLANK: no numbers, labels or text except the unchanged START sign. All existing number positions are drawn live by game code, so preserve every tile and seam exactly.\nKeep the existing real transparent alpha outside the artwork. No opaque background, black rectangle, extra scenery, additional snakes, decoration or changes outside the upper snake's local region.\nProduce the corrected production PNG with the same dimensions and framing.",
+    "refinement_prompt": "Use case: precise-object-edit. Edit target: the provided corrected 1536x1024 transparent board. Make ONLY one tiny local refinement to the UPPER snake head and upper neck. Keep the entire board, grass, gate, flag, lower-left snake, all 30 blank stone surfaces and mortar seams exactly as they are. The current upper snake's head is too far left and would overlap a live number drawn at (690,285). Make its head about 18 percent narrower and shift it right so the ENTIRE head fits approximately within x=738..828, y=250..325. This narrow space is between the two live number areas, so leave a fully blank rectangle x=645..729,y=248..326 on the top cream stone, and a fully blank rectangle x=842..924,y=248..326 on the neighboring terracotta stone. DO NOT actually draw numbers or placeholder rectangles. Preserve the friendly eyes, smile and face style. Keep the tiny tongue directed down below y=325, away from the number areas. Smoothly reconnect the head to the same S-shaped body through the existing upper neck; keep all parts below the top road edge y=235 and inside the board. Keep its natural tapered tail and the same green/yellow palette. Do not move or resize any other artwork, tile or seam. No additional snakes, no ladders, no numbers, no text except unchanged START. Maintain the exact original 1536x1024 framing and transparent alpha; do not add an opaque background.",
+    "original_asset": "res://assets/splash_ui/hero_board/stone_path/board.png",
+    "selected_generated_file": "exec-6a58aa01-ffbc-47cc-b7b5-88ad3674c192.png",
+    "output_asset": "res://assets/splash_ui/hero_board/stone_path/board_snake_inside.png",
+    "raster_processing": "Selected output copied unchanged; PNG dimensions inspected without raster edits."
+  },
+  "integration": {
+    "files_modified": [
+      "res://splash_screen.gd",
+      "res://splash_screen.tscn",
+      "res://tests/splash_screen_test.gd"
+    ],
+    "caption_layout_design_space": [
+      1086,
+      1448
+    ],
+    "tagline": {
+      "old_size": [
+        566,
+        56
+      ],
+      "new_size": [
+        700,
+        68
+      ],
+      "position": [
+        193,
+        560
+      ],
+      "requested_font_size": 52
+    },
+    "subject": {
+      "old_size": [
+        622,
+        56
+      ],
+      "new_size": [
+        800,
+        68
+      ],
+      "position": [
+        143,
+        642
+      ],
+      "requested_font_size": 44
+    },
+    "numbering": "Existing live 1-30 lettering, usable-face polygons, font and separate ladder rendering are unchanged.",
+    "preserved": "Hero header position/size, board size/position, progress bar, nine-second minimum, music, Main Menu, playable boards and actual saves."
+  },
+  "asset": {
+    "width": 1536,
+    "height": 1024,
+    "sha256": "08595418a127582627ebc838b0938be8dd77a637ee57dc5537945760e55acb89",
+    "bytes": 2439116,
+    "original_preserved": true
+  },
+  "verification": {
+    "engine": "Godot 4.7.1 desktop, Compatibility renderer, Dummy audio",
+    "suite": "res://tests/splash_screen_test.gd",
+    "passed": 1139,
+    "failed": 0,
+    "viewport_sizes": [
+      [
+        1024,
+        1536
+      ],
+      [
+        720,
+        1280
+      ],
+      [
+        1086,
+        1448
+      ],
+      [
+        1065,
+        1477
+      ],
+      [
+        1080,
+        1920
+      ],
+      [
+        1080,
+        2340
+      ],
+      [
+        1080,
+        2400
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        442,
+        663
+      ]
+    ],
+    "visually_reviewed": [
+      "user://splash_hero_board_442x663.png",
+      "user://splash_hero_board_720x1280.png"
+    ],
+    "findings": [
+      "Both captions render larger with readable text.",
+      "The entire upper snake starts below the upper board edge; no protruding head above the road.",
+      "Live top-row numbers 27 and 28 remain clear; all thirty labels, tile seams and ladders reviewed in the game captures.",
+      "Existing startup timing, input guards and Main Menu transition pass."
+    ],
+    "protected_files_unchanged": 13,
+    "scene_nodes_before": 14,
+    "scene_nodes_after": 14,
+    "limitations": [
+      "Physical Android testing was not performed.",
+      "Existing test shutdown resource/ObjectDB warnings remain.",
+      "Import-only Editor retains the external-text-editor configuration warnings."
+    ]
+  }
+}

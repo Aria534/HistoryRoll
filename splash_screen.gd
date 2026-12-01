@@ -203,14 +203,14 @@ func _update_layout() -> void:
 	# Raise the hero group slightly, without crossing the device safe-area top.
 	logo.position = origin + Vector2((design.x * factor - logo.size.x) * 0.5, -30.0 * factor)
 	logo.position.y = maxf(logo.position.y, safe.position.y)
-	tagline.position = origin + Vector2(260.0, 578.0) * factor
-	tagline.size = Vector2(566.0, 56.0) * factor
-	_fit_caption(tagline, 45.0 * factor)
-	subject_banner.position = origin + Vector2(232.0, 646.0) * factor
-	subject_banner.size = Vector2(622.0, 56.0) * factor
+	tagline.position = origin + Vector2((design.x - 700.0) * 0.5, 560.0) * factor
+	tagline.size = Vector2(700.0, 68.0) * factor
+	_fit_caption(tagline, 52.0 * factor)
+	subject_banner.position = origin + Vector2((design.x - 800.0) * 0.5, 642.0) * factor
+	subject_banner.size = Vector2(800.0, 68.0) * factor
 	subject.position = subject_banner.position + Vector2(subject_banner.size.x * 0.03, 0.0)
 	subject.size = subject_banner.size * Vector2(0.94, 1.0)
-	_fit_caption(subject, 38.0 * factor)
+	_fit_caption(subject, 44.0 * factor)
 	# Keep this existing node name so scene/script references remain compatible.
 	# Its new texture is the decorative winding board, with live 1–30 lettering.
 	var board_width := 1000.0 * factor

@@ -6,7 +6,7 @@
 [ext_resource type="FontFile" path="res://assets/fonts/Roboto-Variable.ttf" id="4_body"]
 
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/stone_path/background.png" id="5_background"]
-[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/stone_path/board.png" id="6_explorers"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/stone_path/board_snake_inside.png" id="6_explorers"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/subject_banner.svg" id="7_subject"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/discovery/loading_banner.svg" id="8_loading"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/bar_track.svg" id="9_track"]
@@ -103,10 +103,10 @@ stretch_mode = 5
 
 [node name="Tagline" type="Label" parent="Presentation"]
 layout_mode = 1
-anchor_left = 0.24
-anchor_top = 0.43
-anchor_right = 0.76
-anchor_bottom = 0.467
+anchor_left = 0.191897
+anchor_top = 0.403754
+anchor_right = 0.808103
+anchor_bottom = 0.443661
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -114,7 +114,7 @@ theme_override_colors/font_color = Color(1, 0.95, 0.78, 1)
 theme_override_colors/font_outline_color = Color(0.27, 0.07, 0.015, 1)
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("3_title")
-theme_override_font_sizes/font_size = 43
+theme_override_font_sizes/font_size = 41
 text = "LEARN • PLAY • DISCOVER"
 horizontal_alignment = 1
 theme_override_styles/normal = SubResource("TaglinePlate")
@@ -124,10 +124,10 @@ vertical_alignment = 1
 [node name="SubjectBanner" type="TextureRect" parent="Presentation"]
 z_index = 1
 layout_mode = 1
-anchor_left = 0.204
-anchor_top = 0.476
-anchor_right = 0.796
-anchor_bottom = 0.513
+anchor_left = 0.147882
+anchor_top = 0.451877
+anchor_right = 0.852118
+anchor_bottom = 0.491784
 mouse_filter = 2
 texture = ExtResource("7_subject")
 expand_mode = 1
@@ -135,16 +135,16 @@ expand_mode = 1
 [node name="Subject" type="Label" parent="Presentation"]
 z_index = 2
 layout_mode = 1
-anchor_left = 0.222
-anchor_top = 0.476
-anchor_right = 0.778
-anchor_bottom = 0.513
+anchor_left = 0.169009
+anchor_top = 0.451877
+anchor_right = 0.830991
+anchor_bottom = 0.491784
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.26, 0.07, 0.02, 1)
 theme_override_fonts/font = ExtResource("3_title")
-theme_override_font_sizes/font_size = 30
+theme_override_font_sizes/font_size = 40
 text = "Discover Heroes. Learn Our History."
 horizontal_alignment = 1
 clip_text = true

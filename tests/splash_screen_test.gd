@@ -77,7 +77,7 @@ func _test_layout(viewport_size: Vector2i) -> void:
 		await _dispose(fixture)
 		return
 	_check(_texture_path(splash.logo.texture).ends_with("/splash_ui/hero_board/clean_heroes/hero_header.png"), "%s uses the six-hero HistoryRoll header" % label)
-	_check(_texture_path(splash.explorers.texture).ends_with("/splash_ui/hero_board/stone_path/board.png"), "%s uses the separate grounded stone-path artwork" % label)
+	_check(_texture_path(splash.explorers.texture).ends_with("/splash_ui/hero_board/stone_path/board_snake_inside.png"), "%s uses the separate grounded stone-path artwork" % label)
 	_check(splash.get_node("Background").texture.resource_path.ends_with("/splash_ui/hero_board/stone_path/background.png"), "%s uses the matching Philippine garden scenery" % label)
 	_check(not splash.get_node("GlowBottom").visible, "%s retired gradient decoration is hidden" % label)
 	_check(splash.loading_bar.value == 100.0 and not splash.loading_bar.show_percentage, "%s actual menu load fills the yellow bar without a percentage overlay" % label)
