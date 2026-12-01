@@ -29,7 +29,7 @@ func _run() -> void:
 		_test_save_compatibility()
 		await _test_entry()
 		await _test_certificate_gate()
-		for dimensions: Vector2i in [Vector2i(1024,1536), Vector2i(720,1280), Vector2i(1080,2400)]:
+		for dimensions: Vector2i in [Vector2i(1024,1536), Vector2i(720,1280), Vector2i(1080,2400), Vector2i(442,663), Vector2i(390,844)]:
 			await _test_layout(dimensions)
 		await _test_actual_navigation()
 	if audio != null:
