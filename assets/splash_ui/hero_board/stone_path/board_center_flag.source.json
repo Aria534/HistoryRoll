@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-01",
+  "purpose": "Center the Philippine flag over the loading-screen kingdom's main arch.",
+  "generation": {
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "Use case: precise-object-edit.\nAsset type: transparent 1536x1024 loading-screen decorative board PNG for HistoryRoll.\nInput image: edit target, the current board_castle_visible.png.\nPrimary request: relocate ONLY the Philippine flag and its pole from the far-right tower to the CENTER of the stone fort, directly over the middle of the large main arched doorway.\nThe central roof crest is approximately at (1238,40). Mount a small, elegant gold-tipped pole directly behind this central crest; its centerline should be x=1238. Let the Philippine flag fly to the right of this CENTRAL pole, approximately x=1245..1370. Fit the entire flag and finial inside the canvas; top margin at least 6 pixels. The flag should have blue above, red below, a white triangle at the hoist with a golden sun and stars. Keep its scale similar to the existing flag. The pole must visibly grow from the center roof, not a side turret. Remove the old flag AND old pole completely from the right tower and restore that tower's rounded stone roof cap naturally.\nPreserve the exact shape, size, color, arch opening, position, masonry, foundations, and all other details of the fort. Preserve EVERYTHING else exactly: the full original canvas/framing, both contained snakes, all thirty BLANK stone tile faces, mortar seams, winding road geometry, grass, ground, START sign, lighting and outlines.\nNo other edits. No numbers, no ladders, no captions, no new buildings, no extra flags. The road must still lead into the existing open arch at the end of the last top-right tile. Keep true transparent alpha outside the artwork. Do not crop, scale or recompose the image.",
+    "parent_asset": "res://assets/splash_ui/hero_board/stone_path/board_castle_visible.png",
+    "selected_generated_file": "exec-47f6e2df-f7a5-49fa-a0df-70e39d74e8ec.png",
+    "output_asset": "res://assets/splash_ui/hero_board/stone_path/board_center_flag.png",
+    "raster_processing": "Selected image-generation output copied unchanged; no programmatic raster edits."
+  },
+  "integration": {
+    "files_modified": [
+      "res://splash_screen.gd",
+      "res://splash_screen.tscn",
+      "res://tests/splash_screen_test.gd"
+    ],
+    "board_position_before": [
+      43,
+      692
+    ],
+    "board_position_after": [
+      43,
+      708
+    ],
+    "progress_bar_y_before": 1378,
+    "progress_bar_y_after": 1394,
+    "reason": "The centered flag shares the captions' horizontal span; a 16-design-pixel downward shift keeps it visible in the shortest supported portrait composition.",
+    "preserved": [
+      "Existing caption sizes and title-to-caption spacing",
+      "All thirty live tile numbers and two ladder placements",
+      "Existing nodes and hierarchy",
+      "Nine-second loading duration, menu navigation, music, gameplay and saved progress"
+    ]
+  },
+  "verification": {
+    "status": "Executed and visually reviewed",
+    "engine": "Godot 4.7.1 stable, desktop Compatibility renderer, Dummy audio",
+    "suite": "res://tests/splash_screen_test.gd",
+    "passed": 1139,
+    "failed": 0,
+    "viewport_sizes": [
+      [
+        1024,
+        1536
+      ],
+      [
+        720,
+        1280
+      ],
+      [
+        1086,
+        1448
+      ],
+      [
+        1065,
+        1477
+      ],
+      [
+        1080,
+        1920
+      ],
+      [
+        1080,
+        2340
+      ],
+      [
+        1080,
+        2400
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        442,
+        663
+      ]
+    ],
+    "visually_reviewed": [
+      "user://splash_hero_board_442x663.png",
+      "user://splash_hero_board_1086x1448.png"
+    ],
+    "findings": [
+      "The flagpole is centered over the main arch; the former right-tower flag is removed.",
+      "The centered flag and fort remain fully visible below the captions in both reviewed renders.",
+      "All thirty live tile numbers and both ladders remain in place.",
+      "The board and loading bar remain inside the viewport.",
+      "Existing nine-second minimum startup and actual Main Menu navigation pass."
+    ],
+    "protected_files_unchanged": 17,
+    "scene_nodes_before": 14,
+    "scene_nodes_after": 14,
+    "limitations": [
+      "Physical Android testing not performed.",
+      "Existing ObjectDB/resource test-shutdown warnings remain.",
+      "Import-only Editor reports existing external-text-editor configuration warnings."
+    ]
+  },
+  "asset": {
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2540385,
+    "sha256": "867e80ca5463ac69af720fc03ddeee8306076a36cc1d7f80d0ee36c1150ab7dd"
+  }
+}
