@@ -36,7 +36,7 @@ func _test_pixel_art_fresh_state() -> void:
 	_check(screen.level_buttons.size() == 6, "all six reusable level rows are cached")
 	_check(screen.get_node("Background").texture.resource_path.ends_with("heritage_courtyard/background.png"), "reference Philippine heritage courtyard background is active")
 	_check(screen.title_banner.get_node("TitleLabel").text == "CHOOSE YOUR LEVEL", "title banner text is exact")
-	_check(screen.title_banner.texture is AtlasTexture and screen.title_banner.texture.atlas.resource_path.ends_with("faithful_reference/title.png"), "title uses the complete reference crest and its illustrated lettering")
+	_check(screen.title_banner.texture is AtlasTexture and screen.title_banner.texture.atlas.resource_path.ends_with("fonts/storybook/level_banner_blank.png"), "title keeps the blank crest behind editable storybook lettering")
 	_check(screen.play_button.texture_normal is AtlasTexture and screen.play_button.texture_normal.atlas.resource_path.ends_with("faithful_reference/play.png"), "PLAY uses the leaf-free red and gold button")
 	_check(screen.help_button.pressed.get_connections().size() == 1, "Help icon is connected")
 	_check(screen.get_node_or_null("%SettingsButton") == null, "Settings icon is removed")

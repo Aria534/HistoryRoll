@@ -191,6 +191,8 @@ func _check(condition: bool, message: String) -> void:
 		push_error("FAIL: " + message)
 
 func _test_main_game_help() -> void:
+	var entry_progress = ProgressScript.new()
+	entry_progress.save_path = HELP_PROGRESS
 	var menu_scene := load("res://main_menu_tscn.tscn") as PackedScene
 	var menu := menu_scene.instantiate()
 	get_root().add_child(menu)
@@ -199,6 +201,15 @@ func _test_main_game_help() -> void:
 	for from_settings: bool in [true, false]:
 		var entry_button: BaseButton = current_scene.settings_button if from_settings else current_scene.start_button
 		_click(get_root(), entry_button.get_global_rect().get_center())
+		if not from_settings:
+			# Start Game now goes through Name Entry. Keep real player data intact.
+			if not await _wait_for_scene("res://player_name_entry.tscn"):
+				break
+			var entry = current_scene
+			entry.progress_manager = entry_progress
+			entry.name_input.text = "History Explorer"
+			entry.name_input.text_changed.emit(entry.name_input.text)
+			_click(get_root(), entry.continue_button.get_global_rect().get_center())
 		var destination := "res://settings.tscn" if from_settings else "res://level_selection.tscn"
 		if not await _wait_for_scene(destination):
 			break
@@ -225,6 +236,7 @@ func _test_main_game_help() -> void:
 		_click(get_root(), screen.back_button.get_global_rect().get_center())
 		if not await _wait_for_scene("res://main_menu_tscn.tscn"):
 			break
+	entry_progress.free()
 	if current_scene != null:
 		current_scene.queue_free()
 		current_scene = null

@@ -1,0 +1,163 @@
+{
+  "task": "HistoryRoll screen headings/banners only",
+  "date": "2026-12-01",
+  "tool": "Built-in image_gen",
+  "font_match": "Reference-inspired custom colored bitmap recreation. Original embedded typeface was not identified; this is not an exact recovered TTF.",
+  "reference": "User-supplied HISTORY ROLL logo typography; the existing Main Menu logo is preserved.",
+  "atlas_generation_prompt": "Use case: precise-object-edit. Asset type: production bitmap FONT GLYPH ATLAS for HistoryRoll screen headings, based on Image 1's exact HISTORY ROLL lettering style. Image 1 is the user's typography reference, NOT a layout to reproduce. Recreate its bold friendly storybook slab-serif letterforms: very thick rounded slab serifs, slightly playful irregular shapes, broad sturdy uppercase forms, golden-yellow upper highlights fading into warm ivory/cream lower faces, thick dark chocolate outline and a compact dark burgundy offset shadow. Keep all glyphs consistent in design, stroke weight, height, lighting and colors. No logos, scrolls, books, sun, quill, banners, scenery or other decoration. This is an isolated glyph sheet only. Transparent RGBA background, NOT black. Arrange exactly 8 columns by 6 rows in a perfectly regular invisible grid, centered one glyph per cell, with generous transparent padding between all glyphs. Entire canvas 1536 x 1152, each cell 192 x 192. Common baseline for uppercase and digits, similar cap height about 135 pixels within each cell, no touching or clipped glyphs. EXACT glyph order, read left to right: Row 1: A B C D E F G H. Row 2: I J K L M N O P. Row 3: Q R S T U V W X. Row 4: Y Z 0 1 2 3 4 5. Row 5: 6 7 8 9 & ! ? - . Row 6: : . ' ( ) / + [last cell empty]. Each row has exactly EIGHT cells: the period after the hyphen in the previous sentence is sentence punctuation, NOT a ninth cell. Row 5 cells are precisely 6,7,8,9,ampersand,exclamation,question,hyphen. Row 6 cells are colon,period,apostrophe,left-parenthesis,right-parenthesis,slash,plus,empty. No guides, grid lines, cell labels, glyph names, duplicate glyphs, extra text or watermark. Preserve the reference's dimensional dark-edged gold/cream storybook lettering rather than a geometric bubble/sans font. Use real transparent alpha around every individual glyph.",
+  "atlas_correction_prompt": "Use case: precise-object-edit. Edit the provided gold/cream bitmap font atlas. Keep exactly the existing lettering style, colors, dark chocolate outline, small burgundy shadow and transparent background. Correct ONLY the four missing characters by restoring them into the regular grid: add uppercase G between F and H in row 1; add uppercase O between N and P in row 2; add uppercase V between U and W in row 3; add digit 4 between 3 and 5 in row 4. Re-space the rows uniformly so there are EIGHT equal columns in ALL six rows, not seven. Every cell the same size, no overlap and no clipped letters. Required exact rows left to right: [A,B,C,D,E,F,G,H]; [I,J,K,L,M,N,O,P]; [Q,R,S,T,U,V,W,X]; [Y,Z,0,1,2,3,4,5]; [6,7,8,9,&,!,?,-]; [:,.,',(,),/,+,empty]. Preserve all other existing glyphs. Maintain consistent cap height and baseline. Whole transparent canvas 1536x1152, eight columns by six rows. No new decorative artwork, guides, captions, labels or other text. Genuine transparent alpha around every separate glyph. Verify G, O, V and 4 are present before finishing.",
+  "blank_banner_prompt": "Use case: precise-object-edit. Edit target: the provided transparent CHOOSE YOUR LEVEL banner. Remove ONLY the lettering CHOOSE YOUR LEVEL and its dark letter outlines/shadows. Reconstruct a smooth glossy dark-red empty inner plaque in exactly that area, suitable for live game text. Preserve the entire original gold border, curved banner silhouette, open book, Philippine sun rays, red ribbon tails, bottom gold diamond, colors, lighting, proportions and all positions. Keep the same wide canvas aspect and transparent alpha outside the artwork. Do not add leaves, letters, symbols, new decorations, background or extra borders. The result must be a BLANK existing banner, not a redesigned banner.",
+  "selected_generated_atlas": "exec-43fec66c-7e1b-42a2-9ff8-bf86723ceeaa.png",
+  "selected_generated_banner": "exec-6e4466c4-9a09-41c0-8f77-5d566c263a90.png",
+  "generated_directory": "C:/Users/user/.codex/generated_images/01a12b7b-b7b4-7872-9547-afcc7e838a11",
+  "raster_editing": "Selected generated PNGs copied unchanged. Alpha pixels were read only to prepare native BMFont glyph rectangles; no programmatic raster edits.",
+  "glyph_repertoire": "Uppercase A-Z, lowercase aliases to uppercase, 0-9, space, & ! ? - : . ' ( ) / +, en/em dash and curly apostrophe aliases.",
+  "heading_nodes": 14,
+  "files": {
+    "heading_atlas.png": {
+      "sha256": "3f30629b66865f154a64434a56eceff75b3711b16e9eae15eb6b07123c8a5538",
+      "bytes": 1513223
+    },
+    "heading.fnt": {
+      "sha256": "9d8c16370a1a9d6dfa5902b78130943437800bc98701ddc025ddf399d83ca574",
+      "bytes": 7559
+    },
+    "glyph_regions.json": {
+      "sha256": "208c949f364e15753922c4ce6dd818719b8c5793d735afe61ee94ed1be2b67cb",
+      "bytes": 2578
+    },
+    "level_banner_blank.png": {
+      "sha256": "499033235ec5f0a5e72eb67b8fd6223083fc3cc659821ed1c9780ac37f980785",
+      "bytes": 1320812
+    }
+  },
+  "verification": {
+    "engine": "Godot 4.7.1 stable a13da4feb",
+    "renderer": "desktop Compatibility / OpenGL, AMD Radeon",
+    "audio_driver": "Dummy",
+    "suites": {
+      "storybook_heading_test": {
+        "passed": 226,
+        "failed": 0
+      },
+      "level_selection_test": {
+        "passed": 97,
+        "failed": 0
+      },
+      "level_selection_layout_test": {
+        "passed": 973,
+        "failed": 0
+      },
+      "settings_design_test": {
+        "passed": 303,
+        "failed": 0
+      },
+      "how_to_play_design_test": {
+        "passed": 1375,
+        "failed": 0
+      },
+      "hero_cards_design_test": {
+        "passed": 453,
+        "failed": 0
+      },
+      "level_completion_test": {
+        "passed": 532,
+        "failed": 0
+      },
+      "answer_review_test": {
+        "passed": 223,
+        "failed": 0
+      },
+      "hero_story_video_player_test": {
+        "passed": 206,
+        "failed": 0
+      },
+      "story_mode_cinematic_test": {
+        "passed": 353,
+        "failed": 0
+      },
+      "player_identity_test": {
+        "passed": 145,
+        "failed": 0
+      },
+      "main_menu_redesign_test": {
+        "passed": 442,
+        "failed": 0
+      },
+      "how_to_play_editor_preview": {
+        "passed": 59,
+        "failed": 0,
+        "exit_code": 0
+      }
+    },
+    "runtime_checks": 5328,
+    "editor_checks": 59,
+    "total_checks": 5387,
+    "failed_checks": 0,
+    "source_audit": {
+      "protected_files_unchanged": 20,
+      "scene_nodes_and_connections_preserved": {
+        "level_selection.tscn": {
+          "nodes_before": 64,
+          "nodes_after": 64,
+          "changed_heading_nodes": 2
+        },
+        "settings.tscn": {
+          "nodes_before": 74,
+          "nodes_after": 74,
+          "changed_heading_nodes": 2
+        },
+        "hero_cards.tscn": {
+          "nodes_before": 12,
+          "nodes_after": 12,
+          "changed_heading_nodes": 1
+        },
+        "character_unlock.tscn": {
+          "nodes_before": 13,
+          "nodes_after": 13,
+          "changed_heading_nodes": 1
+        },
+        "story_mode.tscn": {
+          "nodes_before": 38,
+          "nodes_after": 38,
+          "changed_heading_nodes": 2
+        },
+        "hero_story_video_player.tscn": {
+          "nodes_before": 24,
+          "nodes_after": 24,
+          "changed_heading_nodes": 1
+        },
+        "player_name_entry.tscn": {
+          "nodes_before": 14,
+          "nodes_after": 14,
+          "changed_heading_nodes": 1
+        },
+        "certificate.tscn": {
+          "nodes_before": 14,
+          "nodes_after": 14,
+          "changed_heading_nodes": 2
+        },
+        "gameplay_placeholder.tscn": {
+          "nodes_before": 78,
+          "nodes_after": 78,
+          "changed_heading_nodes": 2
+        }
+      }
+    },
+    "limitations": [
+      "Physical Android testing not performed.",
+      "Exact original typeface is unknown.",
+      "Some desktop test processes report ObjectDB/resource cleanup warnings.",
+      "Initial Editor-preview harness quit during startup and crashed; rerun after a 4-second startup delay completed 59 checks and exited 0, with native cleanup warnings."
+    ],
+    "captures": [
+      "user://level_selection_442x663.png",
+      "user://level_selection_720x1280.png",
+      "user://settings_720x1280.png",
+      "user://hero_cards_720x1280.png",
+      "user://how_to_play_library_settings_720x1280.png",
+      "user://completion_level_1_720x1280.png",
+      "user://hero_story_1_720x1280.png"
+    ]
+  }
+}
