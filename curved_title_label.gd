@@ -15,6 +15,8 @@ func _ready() -> void:
 
 
 func _update_curve() -> void:
+	# Keep the wider title canvas centered when its letter width is condensed.
+	pivot_offset = size * 0.5
 	var curved_material := material as ShaderMaterial
 	if curved_material == null:
 		return

@@ -417,23 +417,24 @@ anchors_preset = -1
 anchor_top = 0.53
 anchor_right = 1.0
 anchor_bottom = 0.87
-offset_left = 64.0
-offset_right = -64.0
+offset_left = -40.0
+offset_right = 40.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.8, 1)
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
 theme_override_colors/font_outline_color = Color(0.18, 0.045, 0.005, 1)
 theme_override_constants/shadow_offset_y = 0
 theme_override_constants/outline_size = 0
 theme_override_fonts/font = ExtResource("heading_font")
-theme_override_font_sizes/font_size = 64
+theme_override_font_sizes/font_size = 76
 text = "CHOOSE YOUR LEVEL"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("21_curve_label")
 texture_filter = 2
-maximum_font_size = 64
+maximum_font_size = 76
 
 
 [node name="LevelButtonsArea" type="Control" parent="UIRoot" unique_id=1400040509]
