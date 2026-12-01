@@ -54,8 +54,8 @@ func _test_main_menu_viewport(viewport_size: Vector2i) -> void:
 	menu._request_music("res://assets/audio/music/main_menu.ogg")
 	_check(audio_manager._player.stream == music_stream, "%s the same music stream is retained" % label)
 	_check(menu.size.round() == Vector2(viewport_size), "%s menu fills the portrait viewport" % label)
-	_check(_rect_inside(menu.menu_logo.get_global_rect(), viewport_size), "%s independent logo stays on-screen" % label)
-	_check(is_equal_approx(menu.menu_logo.size.aspect(), menu.menu_logo.texture.get_size().aspect()), "%s logo keeps its source aspect ratio" % label)
+	_check(not menu.menu_logo.visible, "%s Main Menu title remains hidden" % label)
+	_check(menu.menu_logo.texture != null, "%s hidden title artwork is preserved" % label)
 	_check(not menu.get_node("AnimatedPlants").visible and not menu.get_node("BoardDecoration").visible, "%s retired decorations do not cover the approved scenery" % label)
 	var background: AnimatedSprite2D = menu.get_node("LiveBackground")
 	var texture := background.sprite_frames.get_frame_texture("default", 0)
@@ -93,7 +93,7 @@ func _test_main_menu_viewport(viewport_size: Vector2i) -> void:
 			_check(not rect.intersects(previous_rect) and current_gap >= 12.0, "%s button rows do not overlap" % label)
 			_check(is_equal_approx(gap, current_gap), "%s button rows have equal spacing" % label)
 		previous_rect = rect
-	_check(menu.menu_logo.get_global_rect().end.y < buttons[0].position.y, "%s logo and controls are separated" % label)
+	_check(buttons[0].position.y >= menu._get_safe_rect().position.y, "%s menu controls begin within the safe area" % label)
 	_check(buttons[3].get_global_rect().end.y < menu.menu_explorers.get_global_rect().position.y, "%s Quit remains above the explorer artwork" % label)
 	menu._on_button_mouse_entered(buttons[2])
 	await create_timer(menu.anim_time + 0.03).timeout
