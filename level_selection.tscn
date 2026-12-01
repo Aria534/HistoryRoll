@@ -1,8 +1,5 @@
 [gd_scene format=3 uid="uid://dqnvxi15q2xue"]
 
-[ext_resource type="FontFile" path="res://assets/fonts/storybook/heading.fnt" id="heading_font"]
-[ext_resource type="Script" path="res://storybook_heading.gd" id="heading_fit"]
-
 [ext_resource type="Script" uid="uid://bi0rgtrdac8qr" path="res://level_selection.gd" id="1_level"]
 [ext_resource type="Texture2D" uid="uid://bwd2oyjmy4ulx" path="res://assets/level_selection_pixel/heritage_courtyard/background.png" id="2_background"]
 [ext_resource type="Texture2D" uid="uid://dsed8h1y1rn4w" path="res://assets/level_selection_pixel/rounded_reference/back.svg" id="3_back"]
@@ -14,7 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://cw1x5l6irbcyv" path="res://assets/level_selection_pixel/parchment_forest/luna.png" id="9_luna"]
 [ext_resource type="Texture2D" uid="uid://ja7vw0klix6p" path="res://assets/level_selection_pixel/parchment_forest/aquino.png" id="10_aquino"]
 [ext_resource type="Texture2D" uid="uid://ce036u1vk5y6g" path="res://assets/level_selection_pixel/parchment_forest/mabini.png" id="11_mabini"]
-[ext_resource type="Texture2D" path="res://assets/fonts/storybook/level_banner_blank.png" id="12_title_frame"]
+[ext_resource type="Texture2D" uid="uid://vqxn85bluepf" path="res://assets/fonts/storybook/level_banner_blank.png" id="12_title_frame"]
 [ext_resource type="Texture2D" uid="uid://ct0dprddvfasb" path="res://assets/level_selection_pixel/faithful_reference/play.png" id="13_play_frame"]
 [ext_resource type="Texture2D" uid="uid://xmu4a7amehd5" path="res://assets/level_selection_pixel/rounded_reference/icon_base.svg" id="14_help"]
 [ext_resource type="Texture2D" uid="uid://dtnaulixudpv4" path="res://assets/level_selection_pixel/faithful_reference/rows.png" id="16_row_frame"]
@@ -26,6 +23,8 @@
 [ext_resource type="Script" uid="uid://1une6qq2i245" path="res://curved_title_label.gd" id="21_curve_label"]
 [ext_resource type="Shader" uid="uid://xkg7a4mrsawe" path="res://assets/level_selection_pixel/rounded_reference/curved_title.gdshader" id="22_curve_shader"]
 [ext_resource type="Texture2D" uid="uid://i0ofebakg1ap" path="res://assets/level_selection_pixel/parchment_forest/back.svg" id="23_i3sc1"]
+[ext_resource type="Script" uid="uid://657yc22t7gua" path="res://storybook_heading.gd" id="heading_fit"]
+[ext_resource type="FontFile" uid="uid://jsbmntew2g0p" path="res://assets/fonts/storybook/heading.fnt" id="heading_font"]
 
 [sub_resource type="AtlasTexture" id="SkyStrip"]
 atlas = ExtResource("2_background")
@@ -43,7 +42,7 @@ filter_clip = true
 [sub_resource type="ShaderMaterial" id="Material_curved_title"]
 resource_local_to_scene = true
 shader = ExtResource("22_curve_shader")
-shader_parameter/label_width = 675.0
+shader_parameter/label_width = 840.0
 shader_parameter/curve_height = 18.0
 
 [sub_resource type="AtlasTexture" id="Atlas_level1"]
@@ -411,6 +410,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="TitleLabel" type="Label" parent="UIRoot/TitleBanner" unique_id=271846468]
+texture_filter = 2
 material = SubResource("Material_curved_title")
 layout_mode = 1
 anchors_preset = -1
@@ -422,20 +422,21 @@ offset_right = 40.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.8, 1)
+pivot_offset = Vector2(420, 48.62001)
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 0)
 theme_override_colors/font_outline_color = Color(0.18, 0.045, 0.005, 1)
+theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 0
 theme_override_constants/outline_size = 0
 theme_override_fonts/font = ExtResource("heading_font")
-theme_override_font_sizes/font_size = 76
+theme_override_font_sizes/font_size = 58
 text = "CHOOSE YOUR LEVEL"
 horizontal_alignment = 1
 vertical_alignment = 1
+clip_text = true
 script = ExtResource("21_curve_label")
-texture_filter = 2
 maximum_font_size = 76
-
 
 [node name="LevelButtonsArea" type="Control" parent="UIRoot" unique_id=1400040509]
 unique_name_in_owner = true
@@ -491,6 +492,7 @@ anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
+offset_top = -4.0
 offset_bottom = 140.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -620,25 +622,25 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="Heading" type="Label" parent="UIRoot/HelpOverlay/Panel/Margin/Content" unique_id=1078158359]
+texture_filter = 2
 layout_mode = 1
 offset_left = 275.0
 offset_top = 154.0
 offset_right = 811.0
 offset_bottom = 264.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 0)
 theme_override_colors/font_outline_color = Color(0.3019608, 0.09019608, 0.019607844, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 0
 theme_override_constants/outline_size = 0
 theme_override_fonts/font = ExtResource("heading_font")
-theme_override_font_sizes/font_size = 64
+theme_override_font_sizes/font_size = 58
 text = "HOW TO PLAY"
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
-theme_override_constants/shadow_offset_y = 0
-texture_filter = 2
+clip_text = true
 script = ExtResource("heading_fit")
-maximum_font_size = 64
-
 
 [node name="Instructions" type="Label" parent="UIRoot/HelpOverlay/Panel/Margin/Content" unique_id=908964260]
 visible = false
