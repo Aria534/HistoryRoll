@@ -1,4 +1,7 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/storybook/heading.fnt" id="heading_font"]
+[ext_resource type="Script" path="res://storybook_heading.gd" id="heading_fit"]
 
 [ext_resource type="Script" path="res://hero_cards.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/hero_cards_ui/heritage_village/background.png" id="2_background"]
@@ -68,11 +71,19 @@ theme_override_constants/separation = 16
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 126)
 layout_mode = 2
-theme_override_fonts/font = ExtResource("3_title_font")
+theme_override_fonts/font = ExtResource("heading_font")
 theme_override_font_sizes/font_size = 54
 text = "FILIPINO HERO"
 horizontal_alignment = 1
 vertical_alignment = 1
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_constants/shadow_offset_y = 0
+texture_filter = 2
+script = ExtResource("heading_fit")
+maximum_font_size = 54
+
 
 [node name="StatusLabel" type="Label" parent="SafeArea/WoodFrame/FrameMargin/Content"]
 unique_name_in_owner = true

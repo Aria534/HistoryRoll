@@ -202,7 +202,7 @@ func _apply_layout() -> void:
 		return
 	_place(artwork, Rect2(0.0, 0.0, 1.0, 1.0))
 	canvas.pivot_offset = size * 0.5
-	_fit_label(great_job_label, Rect2(0.17, 0.128, 0.66, 0.113), 120.0, 7.0)
+	_fit_label(great_job_label, Rect2(0.17, 0.128, 0.66, 0.113), 120.0)
 	_fit_label(level_title, Rect2(0.225, 0.247, 0.55, 0.082), 72.0)
 	_fit_label(your_score_heading, Rect2(0.31, 0.380, 0.38, 0.057), 54.0, 2.0)
 	_fit_label(bonus_score_heading, Rect2(0.31, 0.535, 0.38, 0.057), 54.0, 2.0)

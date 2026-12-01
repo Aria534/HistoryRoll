@@ -80,11 +80,7 @@ func _apply_scene_theme() -> void:
 	title.content_margin_bottom = title_height * 0.10
 	title_label.custom_minimum_size.y = title_height
 	title_label.add_theme_stylebox_override("normal", title)
-	title_label.add_theme_font_override("font", TITLE_FONT)
-	title_label.add_theme_font_size_override("font_size", clampi(int(width * 0.078), 44, 76))
-	title_label.add_theme_color_override("font_color", Color("FFF3D2"))
-	title_label.add_theme_color_override("font_outline_color", WOOD_DARK)
-	title_label.add_theme_constant_override("outline_size", 4)
+	title_label.set("maximum_font_size", clampi(int(width * 0.078), 44, 76))
 
 	status_label.custom_minimum_size.y = 52.0 if compact else 56.0
 	status_label.add_theme_font_override("font", TITLE_FONT)

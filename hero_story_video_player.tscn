@@ -1,4 +1,7 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/storybook/heading.fnt" id="heading_font"]
+[ext_resource type="Script" path="res://storybook_heading.gd" id="heading_fit"]
 
 [ext_resource type="Script" path="res://hero_story_video_player.gd" id="1_script"]
 [ext_resource type="FontFile" path="res://assets/fonts/TitanOne-Regular.ttf" id="2_title"]
@@ -286,14 +289,22 @@ horizontal_alignment = 1
 autowrap_mode = 2
 
 [node name="HeroTitleLabel" type="Label" parent="EndingPanel/EndingMargin/EndingContent"]
+custom_minimum_size = Vector2(0, 28)
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.96, 0.69, 0.25, 1)
-theme_override_fonts/font = ExtResource("3_body")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("heading_font")
 theme_override_font_sizes/font_size = 23
 text = "HERO STORY"
 horizontal_alignment = 1
 autowrap_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/outline_size = 0
+theme_override_constants/shadow_offset_y = 0
+texture_filter = 2
+script = ExtResource("heading_fit")
+maximum_font_size = 23
+
 
 [node name="ContributionLabel" type="Label" parent="EndingPanel/EndingMargin/EndingContent"]
 unique_name_in_owner = true

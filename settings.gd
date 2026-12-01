@@ -66,8 +66,7 @@ func _apply_responsive_layout() -> void:
 	_place_in_frame($Title, frame_rect, Rect2(0.20, 0.15, 0.60, 0.09))
 	_place_in_frame($Controls, frame_rect, Rect2(0.145, 0.32, 0.71, 0.29))
 	_place_in_frame(back_button, frame_rect, Rect2(0.315, 0.81, 0.37, 0.075))
-	$Title.add_theme_font_size_override("font_size", maxi(24, roundi(92.0 * _settings_ui_scale)))
-	$Title.add_theme_constant_override("outline_size", maxi(2, roundi(6.0 * _settings_ui_scale)))
+	$Title.set("maximum_font_size", maxi(24, roundi(92.0 * _settings_ui_scale)))
 	$Controls.add_theme_constant_override("separation", roundi(29.0 * _settings_ui_scale))
 	for button: Button in [music_toggle, sfx_toggle]:
 		button.custom_minimum_size.y = frame_size.y * 0.078

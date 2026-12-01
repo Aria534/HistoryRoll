@@ -1,5 +1,5 @@
 @tool
-extends Label
+extends "res://storybook_heading.gd"
 
 @export_range(0.0, 40.0, 0.5) var curve_height: float = 18.0:
 	set(value):
@@ -9,6 +9,7 @@ extends Label
 
 
 func _ready() -> void:
+	super._ready()
 	resized.connect(_update_curve)
 	_update_curve()
 

@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://dqnvxi15q2xue"]
 
+[ext_resource type="FontFile" path="res://assets/fonts/storybook/heading.fnt" id="heading_font"]
+[ext_resource type="Script" path="res://storybook_heading.gd" id="heading_fit"]
+
 [ext_resource type="Script" uid="uid://bi0rgtrdac8qr" path="res://level_selection.gd" id="1_level"]
 [ext_resource type="Texture2D" uid="uid://bwd2oyjmy4ulx" path="res://assets/level_selection_pixel/heritage_courtyard/background.png" id="2_background"]
 [ext_resource type="Texture2D" uid="uid://dsed8h1y1rn4w" path="res://assets/level_selection_pixel/rounded_reference/back.svg" id="3_back"]
@@ -11,7 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://cw1x5l6irbcyv" path="res://assets/level_selection_pixel/parchment_forest/luna.png" id="9_luna"]
 [ext_resource type="Texture2D" uid="uid://ja7vw0klix6p" path="res://assets/level_selection_pixel/parchment_forest/aquino.png" id="10_aquino"]
 [ext_resource type="Texture2D" uid="uid://ce036u1vk5y6g" path="res://assets/level_selection_pixel/parchment_forest/mabini.png" id="11_mabini"]
-[ext_resource type="Texture2D" uid="uid://djpokt4ajbebv" path="res://assets/level_selection_pixel/faithful_reference/title.png" id="12_title_frame"]
+[ext_resource type="Texture2D" path="res://assets/fonts/storybook/level_banner_blank.png" id="12_title_frame"]
 [ext_resource type="Texture2D" uid="uid://ct0dprddvfasb" path="res://assets/level_selection_pixel/faithful_reference/play.png" id="13_play_frame"]
 [ext_resource type="Texture2D" uid="uid://xmu4a7amehd5" path="res://assets/level_selection_pixel/rounded_reference/icon_base.svg" id="14_help"]
 [ext_resource type="Texture2D" uid="uid://dtnaulixudpv4" path="res://assets/level_selection_pixel/faithful_reference/rows.png" id="16_row_frame"]
@@ -408,28 +411,30 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="TitleLabel" type="Label" parent="UIRoot/TitleBanner" unique_id=271846468]
-visible = false
 material = SubResource("Material_curved_title")
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.5
+anchor_top = 0.53
 anchor_right = 1.0
-anchor_bottom = 0.86
+anchor_bottom = 0.87
 offset_left = 64.0
 offset_right = -64.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(1, 0.95, 0.79, 1)
-theme_override_colors/font_shadow_color = Color(0.18, 0.045, 0.005, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
 theme_override_colors/font_outline_color = Color(0.18, 0.045, 0.005, 1)
-theme_override_constants/shadow_offset_y = 4
-theme_override_constants/outline_size = 8
-theme_override_fonts/font = ExtResource("20_round_font")
+theme_override_constants/shadow_offset_y = 0
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("heading_font")
 theme_override_font_sizes/font_size = 64
 text = "CHOOSE YOUR LEVEL"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("21_curve_label")
+texture_filter = 2
+maximum_font_size = 64
+
 
 [node name="LevelButtonsArea" type="Control" parent="UIRoot" unique_id=1400040509]
 unique_name_in_owner = true
@@ -619,14 +624,20 @@ offset_left = 275.0
 offset_top = 154.0
 offset_right = 811.0
 offset_bottom = 264.0
-theme_override_colors/font_color = Color(1, 0.9411765, 0.77254903, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.3019608, 0.09019608, 0.019607844, 1)
-theme_override_constants/outline_size = 5
-theme_override_fonts/font = ExtResource("4_font")
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("heading_font")
 theme_override_font_sizes/font_size = 64
 text = "HOW TO PLAY"
 horizontal_alignment = 1
 vertical_alignment = 1
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
+theme_override_constants/shadow_offset_y = 0
+texture_filter = 2
+script = ExtResource("heading_fit")
+maximum_font_size = 64
+
 
 [node name="Instructions" type="Label" parent="UIRoot/HelpOverlay/Panel/Margin/Content" unique_id=908964260]
 visible = false

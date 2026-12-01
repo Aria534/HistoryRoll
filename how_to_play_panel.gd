@@ -115,11 +115,7 @@ func _update_layout() -> void:
 	_place(rows, art_rect, Rect2(235, 325, 615, 675), ui_scale)
 	_place(instructions, art_rect, Rect2(235, 325, 615, 675), ui_scale)
 	_place(close_button, art_rect, Rect2(340, 1035, 406, 136), ui_scale)
-	heading.add_theme_font_override("font", TITLE_FONT)
-	heading.add_theme_font_size_override("font_size", maxi(22, roundi(64.0 * ui_scale)))
-	heading.add_theme_color_override("font_color", Color("FFF0C5"))
-	heading.add_theme_color_override("font_outline_color", Color("4D1705"))
-	heading.add_theme_constant_override("outline_size", maxi(2, roundi(5.0 * ui_scale)))
+	heading.set("maximum_font_size", maxi(22, roundi(64.0 * ui_scale)))
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	heading.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	rows.add_theme_constant_override("separation", maxi(1, roundi(5.0 * ui_scale)))
