@@ -53,8 +53,8 @@ func _test_pixel_art_fresh_state() -> void:
 		_check(row.level_title == expected_names[level_id], "Level %d title is exact" % level_id)
 		_check(row.get_node_or_null("Row/Text/Subtitle") == null, "Level %d has no subtitle" % level_id)
 		_check(row.row_texture is AtlasTexture and row.row_texture.atlas.resource_path.ends_with("faithful_reference/rows.png"), "Level %d uses the shared parchment artwork" % level_id)
-		_check(row.portrait is AtlasTexture and row.portrait.atlas.resource_path.ends_with("parchment_forest/%s.png" % expected_portraits[level_id]), "Level %d uses the matching framed chibi portrait" % level_id)
-		_check(row.use_embedded_artwork and not row.name_label.visible and row.name_label.text == expected_names[level_id], "Level %d keeps its complete name and draws the reference lettering once" % level_id)
+		_check(row.portrait is AtlasTexture and row.portrait.atlas.resource_path.ends_with("level_selection_pixel/%s.png" % expected_portraits[level_id]), "Level %d uses the existing pixel-art hero portrait" % level_id)
+		_check(row.use_embedded_artwork and row.use_separate_portrait and row.portrait_rect.visible and not row.name_label.visible and row.name_label.text == expected_names[level_id], "Level %d keeps its complete name and draws the reference lettering once" % level_id)
 		_check(not row.level_title.contains("★"), "Level %d contains no star rating" % level_id)
 		if row.is_lock_visible():
 			lock_count += 1

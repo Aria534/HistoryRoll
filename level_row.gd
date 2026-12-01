@@ -19,6 +19,12 @@ const LOCKED_FRAME := preload("res://assets/level_selection_pixel/level_row_lock
 			portrait_rect.texture = value
 @export var row_texture: Texture2D
 @export var use_embedded_artwork: bool = true
+# The original row lettering stays baked; its cropped portrait is drawn separately.
+@export var use_separate_portrait: bool = false:
+	set(value):
+		use_separate_portrait = value
+		if is_node_ready():
+			_fit_name()
 @export_range(24, 56, 1) var name_font_size: int = 44
 
 @onready var frame_rect: TextureRect = $Frame
@@ -33,9 +39,8 @@ func _ready() -> void:
 	name_label.add_theme_font_size_override("font_size", name_font_size)
 	portrait_rect.texture = portrait
 	if row_texture != null and use_embedded_artwork:
-		# The approved row contains its portrait and lettering. Keep the legacy
-		# fields/nodes available without drawing duplicate faces or captions.
-		portrait_rect.hide()
+		# Keep the approved lettering while optionally replacing its portrait.
+		portrait_rect.visible = use_separate_portrait
 		name_label.hide()
 	else:
 		portrait_rect.show()
@@ -57,8 +62,27 @@ func set_locked(locked: bool) -> void:
 	_fit_name()
 
 
+func _update_portrait_layout() -> void:
+	var separate := use_separate_portrait and use_embedded_artwork and row_texture != null
+	var embedded := use_embedded_artwork and row_texture != null
+	portrait_rect.visible = separate or not embedded
+	# The first 200 pixels of the 1168-pixel source row contain the old portrait.
+	# Keep the remaining lettering at exactly its original scale and position.
+	frame_rect.offset_left = size.x * (200.0 / 1168.0) if separate else 0.0
+	portrait_rect.position = Vector2.ZERO
+	portrait_rect.size = Vector2(frame_rect.offset_left + 12.0, size.y) if separate else Vector2(180.0, 148.0)
+	portrait_rect.stretch_mode = TextureRect.STRETCH_SCALE if separate else TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	var framed_material := portrait_rect.material as ShaderMaterial
+	if framed_material != null:
+		framed_material.set_shader_parameter("framed", separate)
+		framed_material.set_shader_parameter("portrait_aspect", portrait_rect.size.x / maxf(portrait_rect.size.y, 1.0))
+
+
 func _fit_name() -> void:
-	if not is_node_ready() or use_embedded_artwork or not name_label.visible:
+	if not is_node_ready():
+		return
+	_update_portrait_layout()
+	if use_embedded_artwork or not name_label.visible:
 		return
 	var font := name_label.get_theme_font("font")
 	var font_size := name_font_size

@@ -82,10 +82,12 @@ func _test_viewport(viewport_size: Vector2i, capture_name: String) -> void:
 		var button: LevelSelectionRow = screen.level_buttons[level_id]
 		var button_rect := button.get_global_rect()
 		_check(_rect_is_inside(button_rect, viewport_size), "%s Level %d stays on-screen" % [size_label, level_id])
-		_check(button.use_embedded_artwork and not button.name_label.visible and not button.portrait_rect.visible, "%s Level %d draws the reference artwork once without duplicate faces or names" % [size_label, level_id])
+		_check(button.use_embedded_artwork and button.use_separate_portrait and not button.name_label.visible and button.portrait_rect.visible, "%s Level %d draws a separate pixel portrait and the original lettering once" % [size_label, level_id])
 		_check(button.frame_rect.texture == button.row_texture, "%s Level %d preserves its full-color reference artwork in both states" % [size_label, level_id])
 		var row_atlas := button.row_texture as AtlasTexture
 		_check(row_atlas != null and row_atlas.atlas.resource_path.ends_with("faithful_reference/rows.png"), "%s Level %d uses its independently assigned atlas row" % [size_label, level_id])
+		_check(row_atlas != null and is_equal_approx(row_atlas.region.position.x, 245.0), "%s Level %d excludes the baked chibi portrait" % [size_label, level_id])
+		_check(button.portrait_rect.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "%s Level %d keeps its pixel portrait crisp" % [size_label, level_id])
 		_check(button.name_label.text == button.level_title, "%s Level %d retains its complete textual name" % [size_label, level_id])
 		_check(_rect_contains(button_rect, button.frame_rect.get_global_rect()), "%s Level %d artwork stays inside its button" % [size_label, level_id])
 		_check(is_equal_approx(button.lock_icon.position.x + button.lock_icon.size.x, button.size.x - 28.0), "%s Level %d padlock keeps its reference right margin" % [size_label, level_id])
@@ -255,12 +257,8 @@ func _test_main_menu_entry() -> void:
 
 
 func _rect_contains(outer: Rect2, inner: Rect2) -> bool:
-	return (
-		inner.position.x >= outer.position.x
-		and inner.position.y >= outer.position.y
-		and inner.end.x <= outer.end.x
-		and inner.end.y <= outer.end.y
-	)
+	# Canvas transforms can differ by 0.000061 px at shared edges.
+	return outer.grow(0.001).encloses(inner)
 
 
 func _cleanup_save() -> void:
