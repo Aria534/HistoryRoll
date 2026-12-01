@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-01",
+  "purpose": "Apply the supplied rounded cream, red and gold player-name entry design using the existing Godot controls.",
+  "generation": {
+    "mode": "built-in image_gen",
+    "prompt": "Use case: ui-mockup.\nAsset type: transparent PNG UI panel frame for the existing HistoryRoll player-name entry screen.\nReference images: Image 1, the user-provided cream panel with a red \"ENTER YOUR NAME\" banner, is the ONLY visual design reference. Image 2, the old parchment HistoryRoll screen, is supplied for context only; do NOT copy its logo, historical portraits or ornate scenery.\nGenerate ONLY the decorative blank frame, with no text and no interactive controls baked into it. Exact canvas 1024x1536 portrait, genuine transparent alpha outside the silhouette.\nMatch Image 1's cheerful polished cartoon game UI: warm ivory/cream parchment body, very thick rounded glossy yellow-gold double border, dark burgundy outer outline, soft orange bevel/shadow. Smooth, clean illustrated surfaces, not pixel art.\nComposition in pixel coordinates: large rounded cream panel body x40..984, y190..1410, with a gently stepped/notched center at the bottom, matching Image 1. Overlay a broad glossy red gently arched banner x105..919, y130..325, with a thick bright gold border and small red ribbon tails behind both ends extending to x85 and x939, y380. The red plaque must contain a clean EMPTY text area x165..859, y180..285, without glyphs or symbols.\nKeep the cream inner body completely blank and flat enough for live game controls and text: especially x110..914, y390..1235. Add only two small restrained orange spiral flourishes near the lower-left and lower-right corners, around x105..235 and x790..920, y1270..1360. No other decorative objects.\nNo title lettering, no logo, no prompt sentence, no name, no \"Eyy\", no character counter, no input field, no buttons, no arrows, no leaves, no flowers, no portraits, no scene background, no stars. Those controls and text will be drawn by Godot so the user can type names. Do not fill the transparent exterior with black, white, checkerboard or scenery.\nPreserve the reference's gold/cream/red material look and rounded friendly proportions. Deliver one complete uncut frame with consistent illumination.",
+    "reference": "User-provided ENTER YOUR NAME panel, latest request",
+    "transparent_background": true,
+    "selected_generated_file": "exec-978b6881-f96c-464d-b243-0501d22182fa.png",
+    "output_asset": "res://assets/player_identity/rounded_entry/panel.png",
+    "raster_processing": "Generated PNG copied unchanged. Input fields, counters, buttons and all text remain native editable Godot controls."
+  },
+  "typography": {
+    "family": "Cherry Bomb One",
+    "path": "res://assets/fonts/CherryBombOne-Regular.ttf",
+    "license": "Bundled SIL Open Font License 1.1",
+    "match": "A consistent rounded recreation; the exact reference typeface is unidentified."
+  },
+  "integration": {
+    "preserved": [
+      "All fourteen existing nodes, names and hierarchy",
+      "Existing 30-character name validation and saved-name handling",
+      "Back, Continue and earned-certificate navigation",
+      "Native Android keyboard and keyboard-avoidance behavior",
+      "Music setting and shared BGM",
+      "Existing actual player progress and settings"
+    ],
+    "files_modified": [
+      "player_name_entry.gd",
+      "player_name_entry.tscn",
+      "tests/player_identity_test.gd",
+      "tests/storybook_heading_test.gd"
+    ],
+    "native_assets": [
+      "entry_theme.tres",
+      "input.svg",
+      "back.svg",
+      "continue.svg",
+      "back_arrow.svg",
+      "continue_arrow.svg"
+    ],
+    "ui_behavior": [
+      "The native LineEdit displays the actual saved/typed name, with no hardcoded sample name.",
+      "The counter updates from 0 / 30 to the native 30-character limit.",
+      "Continue remains disabled for an empty/invalid name and saves a valid name through the existing ProgressManager.",
+      "Back keeps its existing navigation and unsaved-edit behavior.",
+      "View Certificate remains available only when already earned.",
+      "The placeholder uses a smaller size than entered names so it fits comfortably."
+    ]
+  },
+  "verification": {
+    "status": "Executed and visually reviewed",
+    "engine": "Godot 4.7.1 stable, desktop Compatibility renderer, Dummy audio",
+    "suites": {
+      "name_entry_runtime": {
+        "passed": 189,
+        "failed": 0,
+        "exit_code": 0
+      },
+      "heading_regression": {
+        "passed": 226,
+        "failed": 0,
+        "exit_code": 0
+      },
+      "editor_preview": {
+        "passed": 6,
+        "failed": 0,
+        "exit_code": 0
+      }
+    },
+    "runtime_checks_passed": 415,
+    "editor_checks_passed": 6,
+    "failed": 0,
+    "viewport_sizes": [
+      [
+        1024,
+        1536
+      ],
+      [
+        720,
+        1280
+      ],
+      [
+        1080,
+        2400
+      ],
+      [
+        442,
+        663
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "visually_reviewed": [
+      "user://identity_entry_fresh_720x1280.png",
+      "user://identity_entry_focused_720x1280.png",
+      "user://identity_entry_442x663.png",
+      "user://identity_editor_PlayerNameEntry.png"
+    ],
+    "verified_features": [
+      "Mouse/touch focus and real keyboard typing",
+      "Live character count, input length and validation",
+      "Save/load and old/corrupt fixture recovery",
+      "Back, Continue and keyboard submission, including actual Main Menu navigation",
+      "Earned certificate eligibility",
+      "Portrait and simulated keyboard-obstruction geometry",
+      "Visible serialized content in Godot Editor"
+    ],
+    "protected_files_unchanged": 19,
+    "existing_nodes_preserved": 14,
+    "limitations": [
+      "Physical Android device and native virtual keyboard were not tested.",
+      "The save-failure/corrupt-save warnings are intentional regression fixtures.",
+      "The first direct Editor automation exited during startup; rerunning after a five-second startup delay passed all six Editor checks with exit code zero.",
+      "Editor automation retains external-editor configuration and native RID/ObjectDB shutdown cleanup messages."
+    ]
+  },
+  "asset": {
+    "width": 1024,
+    "height": 1536,
+    "bytes": 1433207,
+    "sha256": "244f507130bf072be8542a99d000cffbc565cbaeabee9468d3077ff408654e8f"
+  }
+}

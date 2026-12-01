@@ -1,0 +1,137 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://assets/fonts/CherryBombOne-Regular.ttf" id="1_font"]
+[ext_resource type="Texture2D" path="res://assets/player_identity/rounded_entry/back.svg" id="2_red"]
+[ext_resource type="Texture2D" path="res://assets/player_identity/rounded_entry/continue.svg" id="3_green"]
+[ext_resource type="Texture2D" path="res://assets/player_identity/rounded_entry/input.svg" id="4_input"]
+
+[sub_resource type="StyleBoxTexture" id="Red"]
+texture = ExtResource("2_red")
+texture_margin_left = 84.0
+texture_margin_right = 84.0
+texture_margin_top = 74.0
+texture_margin_bottom = 74.0
+content_margin_left = 28.0
+content_margin_right = 28.0
+content_margin_top = 16.0
+content_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="RedHover"]
+texture = ExtResource("2_red")
+texture_margin_left = 84.0
+texture_margin_right = 84.0
+texture_margin_top = 74.0
+texture_margin_bottom = 74.0
+content_margin_left = 28.0
+content_margin_right = 28.0
+content_margin_top = 16.0
+content_margin_bottom = 16.0
+modulate_color = Color(1.08, 1.06, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="RedPressed"]
+texture = ExtResource("2_red")
+texture_margin_left = 84.0
+texture_margin_right = 84.0
+texture_margin_top = 74.0
+texture_margin_bottom = 74.0
+content_margin_left = 28.0
+content_margin_right = 28.0
+content_margin_top = 16.0
+content_margin_bottom = 16.0
+modulate_color = Color(0.85, 0.85, 0.85, 1)
+
+[sub_resource type="StyleBoxTexture" id="Green"]
+texture = ExtResource("3_green")
+texture_margin_left = 84.0
+texture_margin_right = 84.0
+texture_margin_top = 74.0
+texture_margin_bottom = 74.0
+content_margin_left = 28.0
+content_margin_right = 28.0
+content_margin_top = 16.0
+content_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxTexture" id="GreenHover"]
+texture = ExtResource("3_green")
+texture_margin_left = 84.0
+texture_margin_right = 84.0
+texture_margin_top = 74.0
+texture_margin_bottom = 74.0
+content_margin_left = 28.0
+content_margin_right = 28.0
+content_margin_top = 16.0
+content_margin_bottom = 16.0
+modulate_color = Color(1.08, 1.06, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="GreenPressed"]
+texture = ExtResource("3_green")
+texture_margin_left = 84.0
+texture_margin_right = 84.0
+texture_margin_top = 74.0
+texture_margin_bottom = 74.0
+content_margin_left = 28.0
+content_margin_right = 28.0
+content_margin_top = 16.0
+content_margin_bottom = 16.0
+modulate_color = Color(0.85, 0.85, 0.85, 1)
+
+[sub_resource type="StyleBoxTexture" id="Disabled"]
+texture = ExtResource("3_green")
+texture_margin_left = 84.0
+texture_margin_right = 84.0
+texture_margin_top = 74.0
+texture_margin_bottom = 74.0
+content_margin_left = 28.0
+content_margin_right = 28.0
+content_margin_top = 16.0
+content_margin_bottom = 16.0
+modulate_color = Color(0.65, 0.67, 0.60, 1)
+
+[sub_resource type="StyleBoxTexture" id="Input"]
+texture = ExtResource("4_input")
+texture_margin_left = 60.0
+texture_margin_right = 60.0
+texture_margin_top = 60.0
+texture_margin_bottom = 60.0
+content_margin_left = 30.0
+content_margin_right = 30.0
+content_margin_top = 16.0
+content_margin_bottom = 16.0
+
+[sub_resource type="StyleBoxFlat" id="Focus"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 3
+border_width_right = 3
+border_width_top = 3
+border_width_bottom = 3
+border_color = Color(1, 0.95, 0.55, 1)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_left = 50
+corner_radius_bottom_right = 50
+
+[resource]
+default_font = ExtResource("1_font")
+default_font_size = 48
+Label/colors/font_color = Color(0.19, 0.025, 0.005, 1)
+Button/colors/font_color = Color(1, 0.95, 0.78, 1)
+Button/colors/font_hover_color = Color(1, 0.98, 0.9, 1)
+Button/colors/font_pressed_color = Color(1, 0.9, 0.68, 1)
+Button/colors/font_disabled_color = Color(0.84, 0.82, 0.68, 1)
+Button/colors/font_outline_color = Color(0.20, 0.045, 0.005, 1)
+Button/constants/outline_size = 5
+Button/constants/h_separation = 10
+Button/styles/normal = SubResource("Red")
+Button/styles/hover = SubResource("RedHover")
+Button/styles/pressed = SubResource("RedPressed")
+Button/styles/disabled = SubResource("Disabled")
+Button/styles/focus = SubResource("Focus")
+LineEdit/font_sizes/font_size = 84
+LineEdit/colors/font_color = Color(0.19, 0.025, 0.005, 1)
+LineEdit/colors/font_placeholder_color = Color(0.42, 0.16, 0.055, 0.7)
+LineEdit/colors/clear_button_color = Color(0.42, 0.12, 0.025, 1)
+LineEdit/colors/clear_button_color_pressed = Color(0.20, 0.035, 0.005, 1)
+LineEdit/colors/caret_color = Color(0.28, 0.05, 0.005, 1)
+LineEdit/colors/selection_color = Color(0.96, 0.58, 0.13, 0.35)
+LineEdit/styles/normal = SubResource("Input")
+LineEdit/styles/focus = SubResource("Input")
