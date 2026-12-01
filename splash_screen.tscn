@@ -1,7 +1,7 @@
 [gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://splash_screen.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/hero_header.png" id="2_logo"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/clean_heroes/hero_header.png" id="2_logo"]
 [ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="3_title"]
 [ext_resource type="FontFile" path="res://assets/fonts/Roboto-Variable.ttf" id="4_body"]
 
@@ -17,7 +17,7 @@
 
 [sub_resource type="AtlasTexture" id="IntroLogoAtlas"]
 atlas = ExtResource("2_logo")
-region = Rect2(0, 0, 1536, 1024)
+region = Rect2(0, 0, 1398, 1125)
 
 [sub_resource type="AtlasTexture" id="IntroExplorersAtlas"]
 atlas = ExtResource("6_explorers")

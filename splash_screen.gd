@@ -194,9 +194,13 @@ func _update_layout() -> void:
 	var design := Vector2(1086.0, 1448.0)
 	var factor := minf(safe.size.x / design.x, safe.size.y / design.y)
 	var origin := safe.get_center() - design * factor * 0.5
+	# Fit the new hero group inside the existing header area without distorting faces.
 	var logo_width := 840.0 * factor
-	logo.size = Vector2(logo_width, logo_width / logo.texture.get_size().aspect())
-	logo.position = origin + Vector2((design.x - 840.0) * 0.5, 10.0) * factor
+	var logo_height := 560.0 * factor
+	var logo_texture_size := logo.texture.get_size()
+	var logo_fit := minf(logo_width / logo_texture_size.x, logo_height / logo_texture_size.y)
+	logo.size = logo_texture_size * logo_fit
+	logo.position = origin + Vector2((design.x * factor - logo.size.x) * 0.5, 10.0 * factor)
 	tagline.position = origin + Vector2(260.0, 578.0) * factor
 	tagline.size = Vector2(566.0, 56.0) * factor
 	_fit_caption(tagline, 45.0 * factor)

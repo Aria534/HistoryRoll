@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-01",
+  "purpose": "Replace only the existing loading-screen hero/logo artwork using the user's new six-hero reference.",
+  "generation": {
+    "mode": "built-in imagegen",
+    "prompt": "Use case: background-extraction. Asset type: transparent six-hero-and-logo header for the existing Godot game HistoryRoll loading screen. Image 1 is the user's NEW hero reference and is the exact edit/extraction target. Image 2 is the OLD project header for comparison only, do not copy its leaves or sunburst. Image 3 is the existing loading-screen layout, context only; do not reproduce its background or board. Faithfully extract/recreate ONLY the six illustrated Filipino heroes plus the golden HistoryRoll scroll from Image 1. Keep their exact arrangement, warm illustrated style, recognizable faces, proportions, clothes and expressions: Lapu-Lapu back-left with long black hair, red headband, gold ornaments and a spear; Andres Bonifacio back-center in white with red scarf, open mouth and raised fist; Jose Rizal back-right in a dark suit looking right; Apolinario Mabini front-left in a brown/dark suit; Melchora Aquino front-center with gray bun and cream shawl; Antonio Luna front-right with curled black moustache and blue-and-gold military cap/uniform. Exactly SIX heroes, no duplicate people, no chibi styling. Preserve the reference's clean polished dark outlines, warm skin colors and natural faces. Their torsos terminate naturally behind the same large curved gold parchment scroll. On the scroll preserve the exact text 'HistoryRoll' in dark brown with a cream outline and the exact subtitle 'Snake & Ladder', with one white die on each side of the subtitle. Include all scroll curls, side ribbon ends and lower gold diamond. Remove the black background completely: actual transparent alpha around the entire silhouette, including between raised arm/spear/heads, with NO black panel or dark halo. REMOVE the separate bottom 'LEARN PLAY DISCOVER' pill and 'Discover Heroes. Learn Our History.' pill, because the game already draws those separately. No extra text, no leaves, no laurels, no yellow rays/sunburst/glow behind the heroes, no scenery, no board, no progress bar, no watermark. Keep the full fist, spear tip, all faces and entire scroll visible; do not crop. Tight transparent framing around the complete header. Do not flatten, stretch or shorten the heroes' faces. Produce one transparent PNG asset closely matching Image 1's hero group and gold logo scroll.",
+    "transparent_background": true,
+    "input_roles": [
+      "User's new hero reference: extraction/style target",
+      "Existing project header: comparison only",
+      "Existing loading-screen capture: layout context only"
+    ]
+  },
+  "integration": {
+    "asset": "res://assets/splash_ui/hero_board/clean_heroes/hero_header.png",
+    "scene": "res://splash_screen.tscn",
+    "script": "res://splash_screen.gd",
+    "header_area": [
+      840,
+      560
+    ],
+    "fit": "Uniform aspect-preserving fit in the existing header area; centered horizontally",
+    "scene_nodes_before": 14,
+    "scene_nodes_after": 14,
+    "captions_board_progress_bar_positions_changed": false
+  },
+  "verification": {
+    "godot": "4.7.1 desktop, Compatibility renderer, Dummy audio driver",
+    "passed": 1139,
+    "failed": 0,
+    "measured_startup_seconds": 9.498,
+    "viewport_sizes": [
+      "1024x1536",
+      "720x1280",
+      "1086x1448",
+      "1065x1477",
+      "1080x1920",
+      "1080x2340",
+      "1080x2400",
+      "390x844",
+      "442x663"
+    ],
+    "visually_reviewed": [
+      "user://splash_hero_board_442x663.png",
+      "user://splash_hero_board_1second_720x1280.png"
+    ],
+    "protected_file_changes": 0,
+    "existing_level_selection_edit_preserved": true,
+    "physical_android_tested": false,
+    "audible_music_reviewed": false
+  },
+  "remaining_messages": [
+    "Two ObjectDB instances reported at test shutdown; suite exits 0.",
+    "Editor import logs the workstation's external text editor configuration issue; no runtime script/parse errors."
+  ],
+  "asset_metadata": {
+    "width": 1398,
+    "height": 1125,
+    "bytes": 1909038,
+    "sha256": "49d3b23eec211ff9adf1144378b9a4771cb2b077c79ab1f15f1d51e6d00da0f7",
+    "copied_unchanged": true
+  }
+}
