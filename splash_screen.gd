@@ -216,9 +216,10 @@ func _update_layout() -> void:
 	# Its new texture is the decorative winding board, with live 1–30 lettering.
 	var board_width := 1000.0 * factor
 	explorers.size = Vector2(board_width, board_width / explorers.texture.get_size().aspect())
-	explorers.position = origin + Vector2(43.0, 592.0) * factor
+	# Give the enlarged gate its own space below the caption boxes.
+	explorers.position = origin + Vector2(43.0, 692.0) * factor
 	bar_frame.size = Vector2(810.0 * factor, maxf(18.0, 46.0 * factor))
-	bar_frame.position = origin + Vector2((design.x - 810.0) * 0.5, 1338.0) * factor
+	bar_frame.position = origin + Vector2((design.x - 810.0) * 0.5, 1378.0) * factor
 	# Keep fill minimums proportional; fixed 10 px borders overflow phone bars.
 	var fill_style := loading_bar.get_theme_stylebox("fill") as StyleBoxTexture
 	fill_style.texture_margin_left = 20.0 * factor

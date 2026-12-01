@@ -6,7 +6,7 @@
 [ext_resource type="FontFile" path="res://assets/fonts/Roboto-Variable.ttf" id="4_body"]
 
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/stone_path/background.png" id="5_background"]
-[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/stone_path/board_snake_inside.png" id="6_explorers"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/stone_path/board_castle_visible.png" id="6_explorers"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/subject_banner.svg" id="7_subject"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/discovery/loading_banner.svg" id="8_loading"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/bar_track.svg" id="9_track"]
@@ -152,10 +152,10 @@ vertical_alignment = 1
 
 [node name="Explorers" type="TextureRect" parent="Presentation"]
 layout_mode = 1
-anchor_left = 0.075117
-anchor_top = 0.492854
-anchor_right = 0.967136
-anchor_bottom = 0.92165
+anchor_left = 0.059853
+anchor_top = 0.481220
+anchor_right = 0.940147
+anchor_bottom = 0.872462
 mouse_filter = 2
 texture = SubResource("IntroExplorersAtlas")
 expand_mode = 1
@@ -164,10 +164,10 @@ script = ExtResource("11_board")
 
 [node name="LoadingBarFrame" type="TextureRect" parent="Presentation"]
 layout_mode = 1
-anchor_left = 0.172
-anchor_top = 0.899
-anchor_right = 0.828
-anchor_bottom = 0.922
+anchor_left = 0.143481
+anchor_top = 0.883808
+anchor_right = 0.856519
+anchor_bottom = 0.910804
 mouse_filter = 2
 texture = ExtResource("9_track")
 expand_mode = 1
@@ -175,10 +175,10 @@ expand_mode = 1
 [node name="LoadingBar" type="ProgressBar" parent="Presentation"]
 unique_name_in_owner = true
 layout_mode = 1
-anchor_left = 0.172
-anchor_top = 0.899
-anchor_right = 0.828
-anchor_bottom = 0.922
+anchor_left = 0.150365
+anchor_top = 0.888398
+anchor_right = 0.849635
+anchor_bottom = 0.906215
 mouse_filter = 2
 theme_override_styles/background = SubResource("LoadingTrack")
 theme_override_styles/fill = SubResource("LoadingFill")

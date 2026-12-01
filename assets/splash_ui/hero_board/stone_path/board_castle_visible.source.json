@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-01",
+  "purpose": "Make the loading-screen kingdom/fort visibly larger and prevent the caption boxes from hiding it.",
+  "generation": {
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "Use case: precise-object-edit.\nAsset type: transparent 1536x1024 decorative board PNG for the HistoryRoll loading screen.\nEdit target: the provided current board, with both snakes already contained inside the board.\nPrimary request: make ONLY the stone kingdom/fort gate at the UPPER RIGHT substantially larger and clearer. Replace the small gate with a wider, more substantial warm cream/pink stone fort entrance: two strong side towers, a clear large open arch, stepped decorative cornice and Philippine flag. Match the existing friendly illustrated style, dark brown outlines and warm lighting.\nPrecise composition for the existing game layout: the main building should occupy approximately x=930..1530, y=45..345 (about 30 percent wider than the current gate). Keep all main roof/tower tops at or below y=45. Its doorway floor/threshold must still meet the END of the final top-right stone around (1295,315), so the road visibly leads into the open arch. Plant the stone foundations firmly on the same ground; no floating building.\nMove the small flag and its pole to the FAR-RIGHT tower: every flag/pole pixel must be in x=1410..1530, y=0..110. This keeps it visible beside the game's caption boxes. Flag blue on top, red below, white hoist triangle with gold sun/stars. Keep the entire flag and gate inside the 1536x1024 canvas.\nPreserve the exact winding stone-road geometry, all THIRTY BLANK stone faces and every mortar seam, their colors, START sign, grass foundation, and BOTH snakes EXACTLY. Do not move, resize or redraw any snake. Keep the upper snake's head below the top road edge and keep the existing clear spaces for live numbers 27 and 28. The road/blank top faces remain in FRONT of the gate foundation wherever they meet, and must not be covered by walls. Preserve all blank tile areas used for later code-rendered numbers, especially the final two top-right tiles.\nNo numbers, no ladders, no additional tiles, no extra words except unchanged START. No logo, caption boxes, progress bar, extra buildings or scenery. Keep the exact full-canvas framing, resolution and true transparent alpha outside the artwork. Change only the upper-right gate/flag local region; leave everything else unchanged.",
+    "parent_asset": "res://assets/splash_ui/hero_board/stone_path/board_snake_inside.png",
+    "selected_generated_file": "exec-bdf177a4-58cb-4005-8de0-394c860fd849.png",
+    "output_asset": "res://assets/splash_ui/hero_board/stone_path/board_castle_visible.png",
+    "raster_processing": "Selected image-generation output copied unchanged, with no programmatic raster edits."
+  },
+  "integration": {
+    "files_modified": [
+      "res://splash_screen.gd",
+      "res://splash_screen.tscn",
+      "res://tests/splash_screen_test.gd"
+    ],
+    "design_size": [
+      1086,
+      1448
+    ],
+    "board_position_before": [
+      43,
+      592
+    ],
+    "board_position_after": [
+      43,
+      692
+    ],
+    "board_width": 1000,
+    "progress_bar_y_before": 1338,
+    "progress_bar_y_after": 1378,
+    "layout_reason": "Keep the full wider gate below the caption boxes, with its right-side flag beside them. Keep all board tiles above the progress bar.",
+    "preserved": "Caption sizes and their small gap below the title, raised hero header, decorative board scale, all 30 live number positions and ladders, contained snakes, nine-second startup sequence, music and gameplay."
+  },
+  "asset": {
+    "width": 1536,
+    "height": 1024,
+    "bytes": 2495866,
+    "sha256": "98ee0738ea83e287c8e7e81daf3737f1d068c075b86f9c58e8c378ac0ba895a4",
+    "parent_artwork_preserved": true
+  },
+  "verification": {
+    "engine": "Godot 4.7.1 desktop Compatibility renderer, Dummy audio",
+    "suite": "res://tests/splash_screen_test.gd",
+    "passed": 1139,
+    "failed": 0,
+    "viewport_sizes": [
+      [
+        1024,
+        1536
+      ],
+      [
+        720,
+        1280
+      ],
+      [
+        1086,
+        1448
+      ],
+      [
+        1065,
+        1477
+      ],
+      [
+        1080,
+        1920
+      ],
+      [
+        1080,
+        2340
+      ],
+      [
+        1080,
+        2400
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        442,
+        663
+      ]
+    ],
+    "visually_reviewed": [
+      "user://splash_hero_board_442x663.png",
+      "user://splash_hero_board_1086x1448.png"
+    ],
+    "findings": [
+      "The larger gate, open arch and right-side Philippine flag remain visible below/beside the captions.",
+      "The final top-row stone still leads into the gate.",
+      "All thirty live number labels and both snakes remain clear.",
+      "The decorative board remains above the loading bar and inside the viewport.",
+      "The existing nine-second startup, skip guards and actual Main Menu transition pass."
+    ],
+    "protected_files_unchanged": 15,
+    "scene_nodes_before": 14,
+    "scene_nodes_after": 14,
+    "limitations": [
+      "Physical Android testing not performed.",
+      "Existing resource/ObjectDB test-shutdown warnings remain.",
+      "Import-only Editor retains external-text-editor configuration warnings."
+    ]
+  }
+}
