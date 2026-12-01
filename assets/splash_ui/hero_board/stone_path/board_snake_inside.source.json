@@ -30,11 +30,12 @@
         700,
         68
       ],
-      "position": [
+      "requested_font_size": 52,
+      "initial_position": [
         193,
         560
       ],
-      "requested_font_size": 52
+      "position_rule": "Horizontally centered; top follows the Logo rectangle bottom with a 4-design-pixel gap."
     },
     "subject": {
       "old_size": [
@@ -45,14 +46,17 @@
         800,
         68
       ],
-      "position": [
+      "requested_font_size": 44,
+      "initial_position": [
         143,
         642
       ],
-      "requested_font_size": 44
+      "position_rule": "Horizontally centered; top follows the Tagline rectangle bottom with a 14-design-pixel gap."
     },
     "numbering": "Existing live 1-30 lettering, usable-face polygons, font and separate ladder rendering are unchanged.",
-    "preserved": "Hero header position/size, board size/position, progress bar, nine-second minimum, music, Main Menu, playable boards and actual saves."
+    "preserved": "Hero header position/size, board size/position, progress bar, nine-second minimum, music, Main Menu, playable boards and actual saves.",
+    "caption_gap_design_px": 4,
+    "caption_box_gap_design_px": 14
   },
   "asset": {
     "width": 1536,
