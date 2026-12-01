@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://jsbmntew2g0p"
+path="res://.godot/imported/heading.fnt-297ec5d64e015f5521452ad1554bcc34.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/storybook/heading.fnt"
+dest_files=["res://.godot/imported/heading.fnt-297ec5d64e015f5521452ad1554bcc34.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

@@ -1,0 +1,62 @@
+@tool
+extends Label
+
+# A colored bitmap font shared only by screen headings, never by body/button text.
+const HEADING_FONT: FontFile = preload("res://assets/fonts/storybook/heading.fnt")
+
+@export_range(8, 180, 1) var maximum_font_size: int = 64:
+	set(value):
+		maximum_font_size = value
+		_queue_fit()
+
+var _fit_queued := false
+var _applying := false
+var _last_text := ""
+
+
+func _ready() -> void:
+	# Keep long titles from widening their parent containers.
+	clip_text = true
+	resized.connect(_queue_fit)
+	theme_changed.connect(_queue_fit)
+	_queue_fit()
+
+
+func _process(_delta: float) -> void:
+	# Label has no text_changed signal; dynamic story/unlock titles need refitting.
+	if text != _last_text:
+		_last_text = text
+		_queue_fit()
+
+
+func _queue_fit() -> void:
+	if not is_node_ready() or _applying or _fit_queued:
+		return
+	_fit_queued = true
+	_fit_heading.call_deferred()
+
+
+func _fit_heading() -> void:
+	_fit_queued = false
+	if size.x <= 0.0 or size.y <= 0.0:
+		return
+	_applying = true
+	add_theme_font_override("font", HEADING_FONT)
+	# The atlas already contains the highlight, outline and drop shadow.
+	add_theme_color_override("font_color", Color.WHITE)
+	add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
+	add_theme_constant_override("outline_size", 0)
+	add_theme_constant_override("shadow_offset_x", 0)
+	add_theme_constant_override("shadow_offset_y", 0)
+	var available := size - get_theme_stylebox("normal").get_minimum_size()
+	available = available.max(Vector2.ONE)
+	var fitted := maximum_font_size
+	while fitted > 8:
+		var measured := HEADING_FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fitted)
+		if autowrap_mode != TextServer.AUTOWRAP_OFF:
+			measured = HEADING_FONT.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, available.x, fitted)
+		if measured.x <= available.x and measured.y <= available.y:
+			break
+		fitted -= 1
+	add_theme_font_size_override("font_size", fitted)
+	_applying = false
