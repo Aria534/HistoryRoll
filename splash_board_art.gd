@@ -10,11 +10,11 @@ const LADDER_TEXTURE := preload("res://assets/splash_ui/hero_board/natural_ladde
 const LADDER_REGION := Rect2(48, 74, 628, 2031)
 # Reuse the Castle node for the reference's waterfront building and reflection.
 const CASTLE_RECT := Rect2(0, -110, 1000, 333.333333)
-const DICE_RECT := Rect2(1370, 840, 152, 152)
+const DICE_RECT := Rect2(1410, 920, 132, 132)
 # Both ends rest within numbered road faces, away from the centered lettering.
 const LADDER_PLACEMENTS := [
 	{"bottom": Vector2(510, 850), "top": Vector2(570, 620), "width": 86.0},
-	{"bottom": Vector2(1105, 620), "top": Vector2(1140, 310), "width": 82.0},
+	{"bottom": Vector2(925, 850), "top": Vector2(995, 620), "width": 86.0},
 ]
 # Usable stone-top outlines in START-to-gate order. Keep lettering clear
 # of the snake and START sign; both right bends have visible divider seams.

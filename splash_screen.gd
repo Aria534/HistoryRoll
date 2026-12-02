@@ -1,6 +1,7 @@
 extends Control
 
 const MAIN_MENU_SCENE := "res://main_menu_tscn.tscn"
+const BoardArtwork = preload("res://splash_board_art.gd")
 
 @export_range(0.0, 5.0, 0.05) var fade_in_duration := 0.45
 @export_range(0.0, 30.0, 0.05) var hold_duration := 8.1
@@ -191,36 +192,39 @@ func _update_layout() -> void:
 	# Lower the old font minimum before assigning smaller portrait rectangles.
 	for caption: Label in [tagline, subject, loading_label]:
 		caption.add_theme_font_size_override("font_size", 12)
-	var design := Vector2(1086.0, 1448.0)
-	var factor := minf(safe.size.x / design.x, safe.size.y / design.y)
-	var origin := safe.get_center() - design * factor * 0.5
-	# Fit the new hero group inside the existing header area without distorting faces.
-	var logo_width := 840.0 * factor
-	# Reserve headroom for the taller standing fort below the captions.
-	var logo_height := 460.0 * factor
+	# Fit the reference from the available portrait height, preserving each asset's
+	# aspect ratio while reserving room for the complete road and loading controls.
+	var factor := safe.size.x / 1086.0
+	var board_width := 960.0 * factor
+	var board_scale := board_width / BoardArtwork.ART_SIZE.x
+	var palace_to_road := (BoardArtwork.ROAD_TOP - BoardArtwork.CASTLE_RECT.position.y) * board_scale
+	var road_height := (BoardArtwork.ART_SIZE.y - BoardArtwork.ROAD_TOP) * board_scale
+	var bar_height := maxf(18.0, 46.0 * factor)
+	var other_height := 220.0 * factor + palace_to_road + road_height + bar_height
 	var logo_texture_size := logo.texture.get_size()
-	var logo_fit := minf(logo_width / logo_texture_size.x, logo_height / logo_texture_size.y)
+	var logo_fit := minf(950.0 * factor / logo_texture_size.x,
+		maxf(1.0, safe.size.y - other_height) / logo_texture_size.y)
 	logo.size = logo_texture_size * logo_fit
-	# Raise the hero group slightly, without crossing the device safe-area top.
-	logo.position = origin + Vector2((design.x * factor - logo.size.x) * 0.5, -30.0 * factor)
-	logo.position.y = maxf(logo.position.y, safe.position.y)
-	# Keep the captions close to the logo at every portrait size.
-	tagline.position = Vector2(origin.x + (design.x - 700.0) * 0.5 * factor, logo.position.y + logo.size.y + 4.0 * factor)
-	tagline.size = Vector2(700.0, 68.0) * factor
-	_fit_caption(tagline, 52.0 * factor)
-	subject_banner.position = Vector2(origin.x + (design.x - 800.0) * 0.5 * factor, tagline.position.y + tagline.size.y + 14.0 * factor)
-	subject_banner.size = Vector2(800.0, 68.0) * factor
+	var free_height := maxf(0.0, safe.size.y - logo.size.y - other_height)
+	var top := safe.position.y + free_height * 0.25
+	var center_x := safe.get_center().x
+	logo.position = Vector2(center_x - logo.size.x * 0.5, top)
+	tagline.position = Vector2(center_x - 700.0 * factor * 0.5, logo.position.y + logo.size.y + 6.0 * factor)
+	tagline.size = Vector2(700.0, 58.0) * factor
+	_fit_caption(tagline, 46.0 * factor)
+	subject_banner.position = Vector2(center_x - 800.0 * factor * 0.5, tagline.position.y + tagline.size.y + 10.0 * factor)
+	subject_banner.size = Vector2(800.0, 60.0) * factor
 	subject.position = subject_banner.position + Vector2(subject_banner.size.x * 0.03, 0.0)
 	subject.size = subject_banner.size * Vector2(0.94, 1.0)
-	_fit_caption(subject, 44.0 * factor)
-	# Keep this existing node name so scene/script references remain compatible.
-	# Its new texture is the decorative winding board, with live 1–30 lettering.
-	var board_width := 1000.0 * factor
-	explorers.size = Vector2(board_width, board_width / explorers.texture.get_size().aspect())
-	# Keep the centered flag clear of the captions, including shorter portraits.
-	explorers.position = origin + Vector2(43.0, 708.0) * factor
-	bar_frame.size = Vector2(810.0 * factor, maxf(18.0, 46.0 * factor))
-	bar_frame.position = origin + Vector2((design.x - 810.0) * 0.5, 1394.0) * factor
+	_fit_caption(subject, 40.0 * factor)
+	# Keep the existing Explorers and Castle names for scene/script compatibility.
+	var palace_top := subject_banner.position.y + subject_banner.size.y + 14.0 * factor
+	explorers.size = Vector2(board_width, BoardArtwork.ART_SIZE.y * board_scale)
+	explorers.position = Vector2(center_x - board_width * 0.5,
+		palace_top - BoardArtwork.CASTLE_RECT.position.y * board_scale)
+	bar_frame.size = Vector2(810.0 * factor, bar_height)
+	bar_frame.position = Vector2(center_x - bar_frame.size.x * 0.5,
+		explorers.position.y + explorers.size.y + 28.0 * factor)
 	# Keep fill minimums proportional; fixed 10 px borders overflow phone bars.
 	var fill_style := loading_bar.get_theme_stylebox("fill") as StyleBoxTexture
 	fill_style.texture_margin_left = 20.0 * factor
@@ -237,7 +241,7 @@ func _update_layout() -> void:
 	loading_bar.position = bar_frame.position + Vector2.ONE * inset
 	# Error/retry feedback stays usable, while the normal loading caption is hidden.
 	loading_banner.size = Vector2(740.0, 68.0) * factor
-	loading_banner.position = origin + Vector2((design.x - 740.0) * 0.5, 1050.0) * factor
+	loading_banner.position = safe.get_center() - loading_banner.size * 0.5
 	loading_label.position = loading_banner.position + Vector2(loading_banner.size.x * 0.04, 0.0)
 	loading_label.size = loading_banner.size * Vector2(0.92, 1.0)
 	_fit_caption(loading_label, 38.0 * factor)
