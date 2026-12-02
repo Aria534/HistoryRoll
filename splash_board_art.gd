@@ -8,6 +8,8 @@ const ROAD_TOP := 235.0
 const NUMBER_FONT := preload("res://assets/splash_ui/hero_board/tile_font.tres")
 const LADDER_TEXTURE := preload("res://assets/splash_ui/hero_board/natural_ladder.png")
 const LADDER_REGION := Rect2(48, 74, 628, 2031)
+# Keep the upright gate grounded behind the final road tiles.
+const CASTLE_RECT := Rect2(1066, -128, 470, 470)
 # Both ends rest within numbered road faces, away from the centered lettering.
 const LADDER_PLACEMENTS := [
 	{"bottom": Vector2(510, 850), "top": Vector2(570, 620), "width": 86.0},
@@ -55,8 +57,21 @@ var _ladder_texture: AtlasTexture
 
 func _ready() -> void:
 	_prepare_number_font()
-	if not resized.is_connected(queue_redraw):
-		resized.connect(queue_redraw)
+	if not resized.is_connected(_update_decoration_layout):
+		resized.connect(_update_decoration_layout)
+	# Editor instances can finish their initial anchor pass after _ready.
+	_update_decoration_layout.call_deferred()
+
+
+func _update_decoration_layout() -> void:
+	if not is_node_ready() or size.x <= 0.0 or size.y <= 0.0:
+		return
+	var factor := minf(size.x / ART_SIZE.x, size.y / ART_SIZE.y)
+	var origin := (size - ART_SIZE * factor) * 0.5
+	var castle := get_node_or_null("Castle") as TextureRect
+	if castle != null:
+		castle.position = origin + CASTLE_RECT.position * factor
+		castle.size = CASTLE_RECT.size * factor
 	queue_redraw()
 
 

@@ -77,7 +77,7 @@ func _test_layout(viewport_size: Vector2i) -> void:
 		await _dispose(fixture)
 		return
 	_check(_texture_path(splash.logo.texture).ends_with("/splash_ui/hero_board/loading_refinement/hero_header.png"), "%s uses the six-hero HistoryRoll header" % label)
-	_check(_texture_path(splash.explorers.texture).ends_with("/splash_ui/hero_board/stone_path/board_center_flag.png"), "%s uses the separate grounded stone-path artwork" % label)
+	_check(_texture_path(splash.explorers.texture).ends_with("/splash_ui/hero_board/loading_refinement/board.png"), "%s uses the separate grounded stone-path artwork" % label)
 	_check(splash.get_node("Background").texture.resource_path.ends_with("/splash_ui/hero_board/stone_path/background.png"), "%s uses the matching Philippine garden scenery" % label)
 	_check(not splash.get_node("GlowBottom").visible, "%s retired gradient decoration is hidden" % label)
 	_check(splash.loading_bar.value == 100.0 and not splash.loading_bar.show_percentage, "%s actual menu load fills the yellow bar without a percentage overlay" % label)
@@ -98,6 +98,11 @@ func _test_layout(viewport_size: Vector2i) -> void:
 	_check(splash.tagline.get_global_rect().end.y < splash.subject.position.y, "%s tagline does not overlap the subject banner" % label)
 	var road_top: float = splash.explorers.position.y + splash.explorers.ROAD_TOP * splash.explorers.size.x / splash.explorers.ART_SIZE.x
 	_check(splash.subject.get_global_rect().end.y < road_top, "%s numbered road stays below the captions" % label)
+	var castle := splash.explorers.get_node("Castle") as TextureRect
+	_check(_visible_inside(castle, viewport_size), "%s upright castle fits inside the portrait viewport" % label)
+	_check(castle.show_behind_parent and is_equal_approx(castle.size.aspect(), castle.texture.get_size().aspect()), "%s castle stands behind the road without stretching" % label)
+	_check(castle.get_global_rect().position.y > splash.subject.get_global_rect().end.y, "%s full castle and flag clear the caption banners" % label)
+	_check(castle.mouse_filter == Control.MOUSE_FILTER_IGNORE, "%s castle preserves touch and mouse input" % label)
 	_test_board_numbers(splash.explorers, label)
 	_check(splash.explorers.get_global_rect().end.y < splash.loading_bar.position.y, "%s winding board remains above the progress bar" % label)
 	_check(splash.loading_bar.is_visible_in_tree(), "%s progress bar remains visible without the caption banner" % label)

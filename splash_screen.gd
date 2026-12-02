@@ -196,7 +196,8 @@ func _update_layout() -> void:
 	var origin := safe.get_center() - design * factor * 0.5
 	# Fit the new hero group inside the existing header area without distorting faces.
 	var logo_width := 840.0 * factor
-	var logo_height := 560.0 * factor
+	# Reserve headroom for the taller standing fort below the captions.
+	var logo_height := 460.0 * factor
 	var logo_texture_size := logo.texture.get_size()
 	var logo_fit := minf(logo_width / logo_texture_size.x, logo_height / logo_texture_size.y)
 	logo.size = logo_texture_size * logo_fit

@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://splash_screen.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/loading_refinement/hero_header.png" id="2_logo"]
@@ -6,7 +6,7 @@
 [ext_resource type="FontFile" path="res://assets/fonts/Roboto-Variable.ttf" id="4_body"]
 
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/stone_path/background.png" id="5_background"]
-[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/stone_path/board_center_flag.png" id="6_explorers"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/loading_refinement/board.png" id="6_explorers"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/subject_banner.svg" id="7_subject"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/discovery/loading_banner.svg" id="8_loading"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/bar_track.svg" id="9_track"]
@@ -14,6 +14,7 @@
 
 [ext_resource type="Script" path="res://splash_board_art.gd" id="11_board"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/tagline_plate.svg" id="12_tagline"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/loading_refinement/castle.png" id="13_castle"]
 
 [sub_resource type="AtlasTexture" id="IntroLogoAtlas"]
 atlas = ExtResource("2_logo")
@@ -93,7 +94,7 @@ layout_mode = 1
 anchor_left = 0.096
 anchor_top = 0.0405
 anchor_right = 0.904
-anchor_bottom = 0.3995
+anchor_bottom = 0.3195
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -104,9 +105,9 @@ stretch_mode = 5
 [node name="Tagline" type="Label" parent="Presentation"]
 layout_mode = 1
 anchor_left = 0.191897
-anchor_top = 0.401847
+anchor_top = 0.327847
 anchor_right = 0.808103
-anchor_bottom = 0.441754
+anchor_bottom = 0.367754
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -125,9 +126,9 @@ vertical_alignment = 1
 z_index = 1
 layout_mode = 1
 anchor_left = 0.147882
-anchor_top = 0.449970
+anchor_top = 0.379970
 anchor_right = 0.852118
-anchor_bottom = 0.489877
+anchor_bottom = 0.419877
 mouse_filter = 2
 texture = ExtResource("7_subject")
 expand_mode = 1
@@ -136,9 +137,9 @@ expand_mode = 1
 z_index = 2
 layout_mode = 1
 anchor_left = 0.169009
-anchor_top = 0.449970
+anchor_top = 0.379970
 anchor_right = 0.830991
-anchor_bottom = 0.489877
+anchor_bottom = 0.419877
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -161,6 +162,18 @@ texture = SubResource("IntroExplorersAtlas")
 expand_mode = 1
 stretch_mode = 5
 script = ExtResource("11_board")
+
+[node name="Castle" type="TextureRect" parent="Presentation/Explorers"]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 626.0
+offset_top = -76.0
+offset_right = 902.0
+offset_bottom = 200.0
+mouse_filter = 2
+texture = ExtResource("13_castle")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="LoadingBarFrame" type="TextureRect" parent="Presentation"]
 layout_mode = 1
