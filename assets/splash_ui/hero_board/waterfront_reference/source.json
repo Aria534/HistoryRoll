@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-02",
+  "scope": "Reference-based waterfront loading-screen presentation only.",
+  "generation": {
+    "mode": "built-in image_gen",
+    "prompts": {
+      "header": "Use case: background-extraction / ui game asset. The most recent uploaded image is the exact user's new HistoryRoll loading-screen reference. Extract/recreate ONLY its prominent upper six-hero group together with the complete ornate gold parchment HISTORYROLL logo and the exact subtitle 'Snake & Ladder' plus the two small white dice flanking that subtitle. Closely follow this reference's composition, warm saturated illustrated rendering, confident expressive faces, thick dark contours, large antique dark-red serif HISTORYROLL lettering with gold bevel/outline and decorative scroll curls. Preserve the exact six-person arrangement, all visible faces, the raised fist and spear, the scroll shape and ornamental upper/lower flourishes. No cropping of spear, fist, scroll curls or heads. Make the complete asset wide and prominent, tightly framed, approximately 1440x1080. Remove ALL sky, clouds, trees, buildings, water, board, captions below the scroll, loading bar and background. No LEARN PLAY DISCOVER pill, no Discover Heroes sentence because the game draws these separately. Actual transparent alpha around and between the hero silhouettes, no dark panel, no rectangular backdrop, no added leaves, no other people or text. This is the header asset for the existing Godot loading screen; closely match the uploaded reference rather than the previous header.",
+      "background": "Use case: game-background extraction. Use the most recent uploaded HistoryRoll loading-screen reference as the principal visual reference. Recreate its bright, polished Philippine-inspired illustrated portrait scenery as a background asset, 1024x1536. Preserve its sunny azure blue sky, soft white clouds, lush broadleaf trees framing both upper corners, warm green garden, edge foliage, rocks and hibiscus flowers, lower-left hourglass and rolled parchment, lower-right stack of red and blue books, foreground leaves. Provide open uncluttered sky through the upper 48 percent for a separate hero/title overlay. Across the middle around 48-57 percent include a quiet horizontal blue-green lake with subtle reflections and soft distant trees, surrounded by greenery. Leave the left/center lake bank open for the large white colonial building that is a SEPARATE asset. Below the lake, leave uninterrupted natural green grass occupying the broad center from 57 to 87 percent for a SEPARATE winding board overlay. Keep corner foliage and bottom framing broadly in the reference's positions. Remove all heroes, logos, texts, caption pills, the large white building itself, board path, numbered tiles, snakes, ladders, START sign, ALL dice, and progress/loading bar. No nipa hut, no sandstone gate or castle, no new objects. Do not leave rectangular holes or obvious removed areas; naturally complete the sky, water, grass beneath the omitted interface. Full opaque illustrated background; no typography. Keep the composition clean and warmly colorful, very close to the uploaded reference scenery.",
+      "palace": "Use case: background-extraction, isolated scenery asset. Exact visual reference: the large white colonial Philippine building and its pond reflection at the middle-left of the most recent uploaded HistoryRoll loading-screen reference. Extract/recreate only that graceful wide white two-storey colonial waterfront building: balanced central neoclassical pediment with a small decorative medallion, long open shaded verandas and dark green balcony railings, rows of rectangular windows and doors, terracotta red roof, two small end pavilions, warm cream masonry. Frontal view, straight and naturally upright, physically standing on the far bank of a quiet blue-green pond. Include its softly rippled reflection directly below it, a narrow mossy waterfront foundation, and very small supporting greenery beside the corners. Overall asset is a wide panorama around 3.2:1 aspect ratio, intended 1536x480, tightly framing the complete building and its shallow reflection. Transparent alpha surrounding its silhouette, not a rectangular postcard; the reflection/water edge should blend softly into the background lake. Match the reference's clean hand-illustrated mobile game rendering, warm sunlight, saturated garden palette and fine architectural details. NO trees or sky background above, no characters, no logo, no text, no board, no steps or path, no snakes, no dice, no ladders, no flag, no European fairy-tale spires, no nipa hut, no short stone castle gate. Keep the roof and both wings complete and the building clearly standing upright."
+    },
+    "raster_processing": "Selected generated PNGs copied unchanged; no programmatic raster editing."
+  },
+  "assets": {
+    "hero_header.png": {
+      "width": 1448,
+      "height": 1086,
+      "sha256": "0b504c333e4d33394553bf9ace888a70cc8212ad4acb66a23417aa27b2110ea0",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a12b7b-b7b4-7872-9547-afcc7e838a11\\exec-862b718c-bd4f-45e4-923b-fa181eec0351.png",
+      "copied_unchanged": true
+    },
+    "background.png": {
+      "width": 1024,
+      "height": 1536,
+      "sha256": "738b853247b9fb40f72b393161bdce470bff242263cff97c427c711eb5b385f5",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a12b7b-b7b4-7872-9547-afcc7e838a11\\exec-c3bc69f9-50d0-47e5-a7a2-9538bc79d2e4.png",
+      "copied_unchanged": true
+    },
+    "palace.png": {
+      "width": 2172,
+      "height": 724,
+      "sha256": "f572e3601b151148036d55b3de307cecf71f6ae5e903f19ee6fad1a1c8b4a775",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a12b7b-b7b4-7872-9547-afcc7e838a11\\exec-2c216980-9c62-4552-985a-aaa4bb66e1f2.png",
+      "copied_unchanged": true
+    }
+  },
+  "integration": {
+    "existing_nodes_reused": true,
+    "new_nodes": 0,
+    "castle_node": "Reused for the waterfront building and reflection.",
+    "title": "HISTORYROLL antique red-and-gold scroll lettering",
+    "board": "Existing blank stone board and all thirty native tile numbers retained.",
+    "layout": "Portrait fit reserves height for the complete board, captions, waterfront building and live loading bar.",
+    "tagline": "Existing native SVG styling reused with red/gold palette.",
+    "preserved": [
+      "Nine-second intro minimum",
+      "Threaded Main Menu loading and input guards",
+      "Global Music preference",
+      "All gameplay, progression and saved data",
+      "Existing user edits to level_selection.tscn"
+    ],
+    "background_fit": "The scenery fills the portrait viewport without cropping the hourglass, books or edge foliage; hero, palace and board keep their own aspect ratios.",
+    "castle_rect": [
+      0,
+      -110,
+      1000,
+      333.333333
+    ],
+    "dice_rect": [
+      1410,
+      920,
+      132,
+      132
+    ],
+    "ladder_placements": [
+      {
+        "bottom": [
+          510,
+          850
+        ],
+        "top": [
+          570,
+          620
+        ],
+        "width": 86
+      },
+      {
+        "bottom": [
+          925,
+          850
+        ],
+        "top": [
+          995,
+          620
+        ],
+        "width": 86
+      }
+    ]
+  },
+  "verification": {
+    "status": "Executed and visually reviewed",
+    "engine": "Godot 4.7.1 stable, desktop Compatibility renderer, Dummy audio",
+    "runtime_suite": "res://tests/splash_screen_test.gd",
+    "runtime_passed": 1184,
+    "runtime_failed": 0,
+    "editor_preview_passed": 6,
+    "editor_preview_failed": 0,
+    "total_final_checks": 1190,
+    "viewport_sizes": [
+      "1024x1536",
+      "720x1280",
+      "1086x1448",
+      "1065x1477",
+      "1080x1920",
+      "1080x2340",
+      "1080x2400",
+      "390x844",
+      "442x663"
+    ],
+    "measured_startup_seconds": 9.531,
+    "visually_reviewed": [
+      "user://splash_hero_board_442x663.png",
+      "user://splash_hero_board_1024x1536.png",
+      "user://splash_hero_board_720x1280.png",
+      "user://splash_waterfront_editor_1024x1536.png"
+    ],
+    "protected_files_unchanged": 22,
+    "pending_level_selection_edit_preserved": true,
+    "new_scene_nodes": 0,
+    "physical_android_tested": false,
+    "limitations": [
+      "The scene follows the supplied illustrated reference; it is not a pixel-identical reproduction.",
+      "Existing external-text-editor configuration and RID/ObjectDB test-shutdown warnings remain; final runs have no script or parse errors."
+    ]
+  }
+}
