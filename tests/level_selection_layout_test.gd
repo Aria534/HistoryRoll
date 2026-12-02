@@ -91,7 +91,7 @@ func _test_viewport(viewport_size: Vector2i, capture_name: String) -> void:
 		_check(button.lock_icon.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED and button.lock_icon.size.y <= button.size.y * 0.65, "%s Level %d lock keeps its proportions and fits comfortably" % [size_label, level_id])
 		_check(button.name_label.text == button.level_title, "%s Level %d retains its complete textual name" % [size_label, level_id])
 		_check(_rect_contains(button_rect, button.frame_rect.get_global_rect()), "%s Level %d artwork stays inside its button" % [size_label, level_id])
-		_check(is_equal_approx(button.lock_icon.position.x + button.lock_icon.size.x, button.size.x - 28.0), "%s Level %d padlock keeps its reference right margin" % [size_label, level_id])
+		_check(is_equal_approx(button.lock_icon.position.x + button.lock_icon.size.x, button.size.x - 10.0), "%s Level %d padlock sits beside the beveled right edge" % [size_label, level_id])
 		_check(is_equal_approx(button.lock_icon.position.y + button.lock_icon.size.y * 0.5, button.size.y * 0.5), "%s Level %d padlock stays vertically centered" % [size_label, level_id])
 		_check(_rect_contains(button.frame_rect.get_global_rect(), button.lock_icon.get_global_rect()), "%s Level %d padlock fits fully inside its parchment frame" % [size_label, level_id])
 		if level_id == 1:
