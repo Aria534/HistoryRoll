@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-02",
+  "scope": "Loading-screen castle, decorative die, staggered ladders and antique title lettering only.",
+  "generation": {
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "raster_processing": "Generated PNGs copied unchanged; no programmatic raster editing.",
+    "prompts": {
+      "board.png": "Use case: precise-object-edit. Edit target: the attached existing HistoryRoll decorative loading board PNG, 1536 by 1024. Remove ONLY the castle gate, turrets, flag, pole, bushes immediately attached to the castle, and castle shadow from the upper right. In that small area restore transparent alpha above the road, and a narrow natural green grass edge where the castle foundation used to touch the road. Preserve the road's final curved stone exactly; the road must still end at its current upper-right position. The game will draw a larger upright castle separately at the same destination. Preserve everything else at its exact original coordinates: the thirty BLANK tile faces, all seams, five winding rows, both friendly green snakes, START sign, outer grass, lighting, color and canvas dimensions. No numbers, no ladders, no dice, no new objects. Do not recompose, rotate, crop, resize, or change the winding road geometry. Output the same full 1536x1024 canvas with actual transparent alpha.",
+      "castle.png": "Use case: precise-object-edit / isolated game asset. Supporting style reference: the existing warm illustrated HistoryRoll stone path board. Extract and redesign ONLY its upper-right Philippine stone castle/fort gate into a taller upright building, isolated on actual transparent alpha. No road, no board tiles, no snakes, no lettering, no numbers. A proud upright light warm peach sandstone Spanish-era Philippine fort entrance with TWO tall narrow side towers, decorative rounded stone finials and crenellated central parapet, solid vertical masonry courses, one tall open dark arched gateway at center. Show a second upper row of masonry above the arch so the building looks tall and standing, NOT a low wide wall or a flattened gate. Overall silhouette approximately as tall as wide, including the flag; frontal view with slight depth on the side walls, level grounded foundation, clear contact shadow and small grass tufts at the feet. Fit the entire complete tall castle inside a square transparent canvas with only 3 percent outer padding. Center a gold-tipped flagpole above the central arch; one Philippine flag flies to the right, blue above red with white triangle and yellow sun/stars. Keep flag modest relative to the substantial masonry building. Warm sunlight from upper left, clean dark-brown illustrated outlines, soft shading, polished colorful mobile educational game style matching the supporting board. Avoid a nipa hut, European fairy-tale spires, excessive foliage, separate background, floating foundations, crooked walls, wide horizontal proportions, extra flags, text or watermark. This asset will stand on grass at the end of the existing board path.",
+      "hero_header.png": "Use case: precise-object-edit / lettering style. Edit target: the existing HistoryRoll six-hero transparent header. Change ONLY the large 'HistoryRoll' lettering on the gold parchment to the exact word 'HISTORYROLL' in an antique ornamental display serif style: stout sculpted serif capitals, elegant curled/flared serif terminals, slightly irregular medieval storybook proportions, subtle engraved old-gold ochre texture, dark brown edges and shadow. Closely resemble a vintage decorative alphabet with ornamental capitals A B C D, NOT rounded bubble or modern slab serif letters. Make the uppercase word large and legible on a mobile screen, with clean separation between letters and a gentle arch matching the scroll. No other title changes. Preserve exactly the six hero identities, all faces, expressions, positions, clothing, raised fist, spear, clean illustrated style, and original gold scroll shape, complete curls, ribbon, lower diamond and both subtitle dice. Keep the exact subtitle 'Snake & Ladder' unchanged. Preserve the complete original composition and proportions, approximately 1398x1125 canvas. No extra people, no leaves, no sunburst, no background, no extra text. Keep actual transparent alpha and full uncropped artwork.",
+      "background.png": "Use case: precise-object-edit. Edit target: this exact existing HistoryRoll loading backdrop, full 1024 by 1536 portrait canvas. Remove ONLY the single white die immediately to the LEFT of the stack of red and blue books in the lower-right corner (approximately x=780..865, y=1325..1400). Inpaint its small footprint with the same natural green grass and soft ground shadow. Keep both books, their complete spines, trim, angle and location UNCHANGED. The game will now show a separate visible die higher up, so the buried old background die must disappear entirely. Preserve absolutely everything else: every sky cloud, both framing treetops, sky gradient, the nipa hut with its exact scale/position, middle grass, horizon plants, rocks, the hourglass, scroll, compass, foreground flowers and leaves. Same exact original canvas size 1024x1536, same composition, warm illustrated style, colors and full opaque backdrop. No new objects, no other edits, no board, no text, no logos. Do not crop, zoom, reframe, resize, or reposition anything."
+    },
+    "font_note": "Reference-inspired antique lettering baked into the header PNG; original reference typeface was not identified. No proprietary font file is redistributed.",
+    "input_roles": {
+      "board.png": "Edit target: existing board_center_flag.png; erase old short castle only.",
+      "castle.png": "Style reference: existing board_center_flag.png; isolate taller upright castle.",
+      "hero_header.png": "Edit target: existing clean_heroes/hero_header.png; replace title lettering only, user antique alphabet is style guidance.",
+      "background.png": "Edit target: existing stone_path/background.png; remove the old die only."
+    }
+  },
+  "assets": {
+    "board.png": {
+      "width": 1536,
+      "height": 1024,
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a12b7b-b7b4-7872-9547-afcc7e838a11\\exec-53096086-2931-4b97-8a7c-943e90074324.png",
+      "sha256": "ce5b6e97d82ab640d60b42fc4dc2fe7222419d6f2ebbb454ab9e97d5a91440bb",
+      "copied_unchanged": true
+    },
+    "hero_header.png": {
+      "width": 1398,
+      "height": 1125,
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a12b7b-b7b4-7872-9547-afcc7e838a11\\exec-d20d71ab-b0e4-43ed-8b0b-ed05e73a7e4b.png",
+      "sha256": "ad07235e4271c5ba58813dd6f0b682f5c1845abd0e47221d82e842b4f9a926f2",
+      "copied_unchanged": true
+    },
+    "castle.png": {
+      "width": 1254,
+      "height": 1254,
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a12b7b-b7b4-7872-9547-afcc7e838a11\\exec-d3caa9a1-9c07-40b2-b4f8-e6ab73a67eb0.png",
+      "sha256": "2d6a15edb6a83359d23045e5092a680c5bb358b424aa3ed57ec0bdd6266ecb2a",
+      "copied_unchanged": true
+    },
+    "background.png": {
+      "width": 1024,
+      "height": 1536,
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a12b7b-b7b4-7872-9547-afcc7e838a11\\exec-e7a4d664-1804-49bf-9455-c3310c9c00ed.png",
+      "sha256": "f73d5e1a118e85693119493c8a588219d68575029f06b1c5dac3d6fe683b182d",
+      "copied_unchanged": true
+    }
+  },
+  "integration": {
+    "new_nodes": [
+      "Presentation/Explorers/Castle",
+      "Presentation/Explorers/Dice"
+    ],
+    "castle_rect": [
+      1066,
+      -128,
+      470,
+      470
+    ],
+    "dice_rect": [
+      1370,
+      840,
+      152,
+      152
+    ],
+    "hero_header_max_height": 460,
+    "preserved": [
+      "Thirty live sequential tile numbers",
+      "Existing tile polygons and all road coordinates",
+      "Nine-second startup minimum and threaded loading",
+      "Saved Music preference, progress and gameplay"
+    ],
+    "initial_layout": "The @tool board defers its initial decoration layout until after the anchor pass, so Editor previews and runtime both scale the castle and die.",
+    "ladder_placements": [
+      {
+        "bottom": [
+          510,
+          850
+        ],
+        "top": [
+          570,
+          620
+        ],
+        "width": 86
+      },
+      {
+        "bottom": [
+          1105,
+          620
+        ],
+        "top": [
+          1140,
+          310
+        ],
+        "width": 82
+      }
+    ],
+    "new_native_asset": "dice.svg: a small code-native SVG cube matching the existing warm outlined UI; not a generated raster."
+  },
+  "verification": {
+    "status": "Executed and visually reviewed",
+    "engine": "Godot 4.7.1 stable, desktop Compatibility renderer, Dummy audio",
+    "runtime_suite": "res://tests/splash_screen_test.gd",
+    "runtime_passed": 1184,
+    "runtime_failed": 0,
+    "editor_preview_passed": 6,
+    "editor_preview_failed": 0,
+    "total_final_checks": 1190,
+    "viewport_sizes": [
+      "1024x1536",
+      "720x1280",
+      "1086x1448",
+      "1065x1477",
+      "1080x1920",
+      "1080x2340",
+      "1080x2400",
+      "390x844",
+      "442x663"
+    ],
+    "measured_startup_seconds": 9.496,
+    "visually_reviewed": [
+      "user://splash_hero_board_442x663.png",
+      "user://splash_hero_board_1024x1536.png",
+      "user://splash_hero_board_1second_720x1280.png",
+      "user://splash_loading_editor_1024x1536.png"
+    ],
+    "protected_files_unchanged": 22,
+    "physical_android_tested": false,
+    "limitations": [
+      "Antique title lettering is a visual recreation; the reference typeface was not identified.",
+      "Existing Editor external-text-editor configuration and test shutdown RID/ObjectDB warnings remain; final checks have no script or parse errors."
+    ]
+  }
+}
