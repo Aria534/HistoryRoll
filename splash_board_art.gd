@@ -8,8 +8,9 @@ const ROAD_TOP := 235.0
 const NUMBER_FONT := preload("res://assets/splash_ui/hero_board/tile_font.tres")
 const LADDER_TEXTURE := preload("res://assets/splash_ui/hero_board/natural_ladder.png")
 const LADDER_REGION := Rect2(48, 74, 628, 2031)
-# Keep the upright gate grounded behind the final road tiles.
+# The upright gate sits behind the road; the die stays clear of the loading bar.
 const CASTLE_RECT := Rect2(1066, -128, 470, 470)
+const DICE_RECT := Rect2(1370, 840, 152, 152)
 # Both ends rest within numbered road faces, away from the centered lettering.
 const LADDER_PLACEMENTS := [
 	{"bottom": Vector2(510, 850), "top": Vector2(570, 620), "width": 86.0},
@@ -69,9 +70,13 @@ func _update_decoration_layout() -> void:
 	var factor := minf(size.x / ART_SIZE.x, size.y / ART_SIZE.y)
 	var origin := (size - ART_SIZE * factor) * 0.5
 	var castle := get_node_or_null("Castle") as TextureRect
+	var dice := get_node_or_null("Dice") as TextureRect
 	if castle != null:
 		castle.position = origin + CASTLE_RECT.position * factor
 		castle.size = CASTLE_RECT.size * factor
+	if dice != null:
+		dice.position = origin + DICE_RECT.position * factor
+		dice.size = DICE_RECT.size * factor
 	queue_redraw()
 
 

@@ -1,11 +1,11 @@
-[gd_scene load_steps=19 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://splash_screen.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/loading_refinement/hero_header.png" id="2_logo"]
 [ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="3_title"]
 [ext_resource type="FontFile" path="res://assets/fonts/Roboto-Variable.ttf" id="4_body"]
 
-[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/stone_path/background.png" id="5_background"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/loading_refinement/background.png" id="5_background"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/loading_refinement/board.png" id="6_explorers"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/subject_banner.svg" id="7_subject"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/discovery/loading_banner.svg" id="8_loading"]
@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://splash_board_art.gd" id="11_board"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/tagline_plate.svg" id="12_tagline"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/loading_refinement/castle.png" id="13_castle"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/loading_refinement/dice.svg" id="14_dice"]
 
 [sub_resource type="AtlasTexture" id="IntroLogoAtlas"]
 atlas = ExtResource("2_logo")
@@ -172,6 +173,17 @@ offset_right = 902.0
 offset_bottom = 200.0
 mouse_filter = 2
 texture = ExtResource("13_castle")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Dice" type="TextureRect" parent="Presentation/Explorers"]
+layout_mode = 0
+offset_left = 804.0
+offset_top = 493.0
+offset_right = 893.0
+offset_bottom = 582.0
+mouse_filter = 2
+texture = ExtResource("14_dice")
 expand_mode = 1
 stretch_mode = 5
 
