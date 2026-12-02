@@ -5,7 +5,7 @@
 [ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="3_title"]
 [ext_resource type="FontFile" path="res://assets/fonts/Roboto-Variable.ttf" id="4_body"]
 
-[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/loading_refinement/background.png" id="5_background"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/waterfront_reference/background.png" id="5_background"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/loading_refinement/board.png" id="6_explorers"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/subject_banner.svg" id="7_subject"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/discovery/loading_banner.svg" id="8_loading"]
@@ -14,7 +14,7 @@
 
 [ext_resource type="Script" path="res://splash_board_art.gd" id="11_board"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/waterfront_reference/tagline_plate.svg" id="12_tagline"]
-[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/loading_refinement/castle.png" id="13_castle"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/waterfront_reference/palace.png" id="13_castle"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/loading_refinement/dice.svg" id="14_dice"]
 
 [sub_resource type="AtlasTexture" id="IntroLogoAtlas"]
@@ -65,7 +65,7 @@ grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("5_background")
 expand_mode = 1
-stretch_mode = 6
+stretch_mode = 0
 
 [node name="GlowBottom" type="ColorRect" parent="."]
 visible = false
@@ -167,10 +167,10 @@ script = ExtResource("11_board")
 [node name="Castle" type="TextureRect" parent="Presentation/Explorers"]
 show_behind_parent = true
 layout_mode = 0
-offset_left = 626.0
-offset_top = -76.0
-offset_right = 902.0
-offset_bottom = 200.0
+offset_left = 0.0
+offset_top = -62.0
+offset_right = 562.0
+offset_bottom = 125.3
 mouse_filter = 2
 texture = ExtResource("13_castle")
 expand_mode = 1

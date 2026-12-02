@@ -2,14 +2,14 @@
 extends TextureRect
 
 # Decorative loading artwork only; playable level boards use their own rules.
-# Full-image coordinates include the gate, keeping its doorway attached on resize.
+# Keep the existing road coordinates; scenery and die scale with this artwork.
 const ART_SIZE := Vector2(1536.0, 1024.0)
 const ROAD_TOP := 235.0
 const NUMBER_FONT := preload("res://assets/splash_ui/hero_board/tile_font.tres")
 const LADDER_TEXTURE := preload("res://assets/splash_ui/hero_board/natural_ladder.png")
 const LADDER_REGION := Rect2(48, 74, 628, 2031)
-# The upright gate sits behind the road; the die stays clear of the loading bar.
-const CASTLE_RECT := Rect2(1066, -128, 470, 470)
+# Reuse the Castle node for the reference's waterfront building and reflection.
+const CASTLE_RECT := Rect2(0, -110, 1000, 333.333333)
 const DICE_RECT := Rect2(1370, 840, 152, 152)
 # Both ends rest within numbered road faces, away from the centered lettering.
 const LADDER_PLACEMENTS := [
@@ -73,7 +73,8 @@ func _update_decoration_layout() -> void:
 	var dice := get_node_or_null("Dice") as TextureRect
 	if castle != null:
 		castle.position = origin + CASTLE_RECT.position * factor
-		castle.size = CASTLE_RECT.size * factor
+		var castle_height := CASTLE_RECT.size.x / castle.texture.get_size().aspect()
+		castle.size = Vector2(CASTLE_RECT.size.x, castle_height) * factor
 	if dice != null:
 		dice.position = origin + DICE_RECT.position * factor
 		dice.size = DICE_RECT.size * factor
