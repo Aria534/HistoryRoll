@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-02",
+  "scope": "Reference-based Main Menu scenery, wooden signs, explorers and read-only progress HUD.",
+  "generation": {
+    "mode": "built-in image_gen",
+    "prompts": {
+      "background": "Use case: game background extraction. Primary reference is the user's most recent Main Menu illustration showing Score 430 and 3/6 Heroes above four wooden signs, two smiling child explorers, sky and a green mountain path. The other supplied pictures show OLD pixel-art project assets for comparison only: do NOT copy their pixel rendering. Recreate ONLY the new reference's bright hand-illustrated portrait environment, full opaque 1024x1536. Clean polished cartoon rendering, smooth rich colors, warm sunlight and confident dark outlines. Match its lush broadleaf treetops framing both upper corners, sunny blue sky with soft white clouds, layered blue/green mountain valley, bushes and flowers along both sides, winding stepping-stone path continuing down the center to the bottom. Keep a small warm gold lantern atop stacked red/blue books on a low stone wall at lower left around 64 percent height. Keep a white six-sided die and rolled parchment with a seal on the lower-right rock around 82 percent height. White hibiscus flowers frame the very bottom corners. Include the pair of small golden shooting stars and sparkle trails in the upper left and right around 12 percent height, and a few drifting leaves, just as the reference. Leave clear sky through the center from 20 to 55 percent height for SEPARATE menu sign buttons. Leave the path area from 59 to 88 percent height clear for SEPARATE explorer character sprites. REMOVE all interface panels, score/hero counters, progress segments, four wooden buttons and their ropes, all words and icons, and both explorer characters. Fill behind them naturally; no empty rectangular cutouts. No title/logo, no board game, no numbered tiles. Preserve the new reference's overall composition and cheerful Philippine-inspired adventure atmosphere. NOT pixel art, no watercolor haze, no text or watermark.",
+      "explorers": "Use case: isolated game character extraction. Primary reference is the NEW uploaded Main Menu with score/hero counters, wooden signs and two expressive full-body child explorers on a stone path. OLD pixel project character assets are comparison only, not the target style. Faithfully recreate ONLY the exact pair of cheerful chibi explorer children from the NEW reference, tightly framed together on actual transparent alpha, approximately 1536x1152 wide. Boy on LEFT wears a straw explorer hat, white shirt, red neckerchief, brown shorts, brown boots and tan backpack; he holds an unfolded parchment map at waist level and points happily UP toward the menu with his free hand, open delighted mouth and sparkling eyes. Include the small cream/yellow excitement strokes near his raised hand. Girl on RIGHT has long flowing brown hair with a white flower, a white blouse, red skirt, brown boots and tan backpack; she winks and smiles happily while hugging a brown-and-gold book. Both stand naturally upright with their complete shoes visible at the same ground level. Preserve recognizable faces, warm skin tones, exact outfits, pose, relative heights and generous space between them for the path. Match the reference's polished smooth colorful hand-illustrated cartoon rendering and soft shading, not pixel art. No scenery, no floor, no trees, no stones, no lantern, no books outside the held book, no logo, no menu buttons, no counters, no text. Actual transparent background around and between their silhouettes, no black/white rectangular panel and no glow or dark halo. Do not crop fingers, hat, map, hair, backpacks or boots.",
+      "wooden_button": "Use case: isolated UI asset. Primary reference is the user's NEW colorful Main Menu with four hanging orange wooden sign buttons. Recreate ONE completely BLANK reusable horizontal wooden sign, tightly framed on transparent alpha, target canvas 2160x720 (3:1). Match the NEW reference's smooth polished illustrated cartoon style, not the old pixel-art sign included for comparison. Warm orange-brown planks with rounded organic ends, a thin bright gold highlight along the top, dark-brown edge shadow, subtle attractive wood grain. Two short gold rope loops attach at the upper-left and upper-right of the plank, and two small matching rope loops hang from its lower-left and lower-right corners. Small bright green leaves protrude naturally from BOTH short ends of the plank, matching the reference's leafy signs. Maintain the same approximate geometry as the comparison old sign so it fits the existing TextureButtons: wood body spans about x=205..1965, y=154..550 of the 2160x720 canvas; complete ropes and leaves fit within x=30..2130, y=75..630. Keep the center of the wood uncluttered with uniform coloring for overlaid cream text and an icon. NO words, no lettering, no symbols, no play triangle, no cards, no gear, no X, no other icons, no other buttons. One sign only. Actual transparent alpha outside the complete sign, no background or rectangular matte, no watermark."
+    },
+    "raster_processing": "Generated PNGs copied unchanged; icons/panels use native SVG assets."
+  },
+  "assets": {
+    "background.png": {
+      "width": 1024,
+      "height": 1536,
+      "sha256": "9967e8a5523b5e14f3f313cf650b18cdede8f9ca9a3122da56be09895be00a26",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a12b7b-b7b4-7872-9547-afcc7e838a11\\exec-77c00714-8c6a-42d1-89ca-73a85361a8f8.png",
+      "copied_unchanged": true
+    },
+    "explorers.png": {
+      "width": 1448,
+      "height": 1086,
+      "sha256": "1f8902bc2b1d86b74d8772c04fb85a91f652bc9a5a68f000666d03cd5627ee95",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a12b7b-b7b4-7872-9547-afcc7e838a11\\exec-f98f476a-019f-46d9-8605-5e40934a91e8.png",
+      "copied_unchanged": true
+    },
+    "wooden_button.png": {
+      "width": 2172,
+      "height": 724,
+      "sha256": "2bad05b30c41e26553db7573a83450ccdc3685919dc83bd4c173d8c04d617894",
+      "source": "C:\\Users\\user\\.codex\\generated_images\\01a12b7b-b7b4-7872-9547-afcc7e838a11\\exec-572a5ee1-2276-4dd9-aabf-7cb2fcddb28c.png",
+      "copied_unchanged": true
+    }
+  },
+  "progress_rules": {
+    "score": "Sum of nonnegative numeric best_scores for the six supported levels; no new rewards or score changes.",
+    "heroes": "One star per distinct supported level in ProgressManager.completed_levels; character ownership, highest unlocked level, duplicate and unsupported records never add stars.",
+    "updates": "Existing ProgressManager.progress_changed signal; existing save schema unchanged."
+  },
+  "integration": {
+    "existing_buttons_reused": true,
+    "new_nodes": "ProgressHUD with two noninteractive counter panels and six hero segments.",
+    "preserved": [
+      "All four button routes and single-transition guard",
+      "Hover and press tweens, mouse/touch input",
+      "Saved Music/SFX preferences",
+      "Gameplay, level unlocks and save schema"
+    ]
+  },
+  "verification": {
+    "status": "Score and completed-hero-level integration executed in Godot 4.7.1.",
+    "checks": {
+      "main_menu": {
+        "passed": 629,
+        "failed": 0,
+        "log": "C:\\Users\\user\\AppData\\Local\\Temp\\historyroll-score-stars-20261202\\main-menu-final.log"
+      },
+      "level_completion": {
+        "passed": 558,
+        "failed": 0,
+        "log": "C:\\Users\\user\\AppData\\Local\\Temp\\historyroll-score-stars-20261202\\completion-final.log"
+      },
+      "question_first": {
+        "passed": 115,
+        "failed": 0,
+        "log": "C:\\Users\\user\\AppData\\Local\\Temp\\historyroll-score-stars-20261202\\question-first-final.log"
+      },
+      "separate_process_restart": {
+        "passed": 26,
+        "failed": 0,
+        "log": "C:\\Users\\user\\AppData\\Local\\Temp\\historyroll-score-stars-20261202\\restart-first.log"
+      }
+    },
+    "total_passed": 1328,
+    "total_failed": 0,
+    "runtime_viewports": [
+      [
+        720,
+        1280
+      ],
+      [
+        1080,
+        1920
+      ],
+      [
+        1080,
+        2340
+      ],
+      [
+        1080,
+        2400
+      ],
+      [
+        1024,
+        1536
+      ],
+      [
+        1086,
+        1448
+      ],
+      [
+        442,
+        663
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "visually_reviewed": [
+      "user://main_menu_reference_1024x1536.png"
+    ],
+    "reference_counter_fixture": "Score 430 and three completion stars rendered from isolated test best_scores and completed_levels records, not character ownership.",
+    "score_definition": "Sum of existing nonnegative saved best scores for supported levels. The current attempt remains level-specific and is saved by existing legitimate-completion handling; lower replays do not replace a best score.",
+    "completion_definition": "Exactly one segment per supported completed level; replay, character ownership, unlocked level access, unsupported records and overshoots grant no extra stars.",
+    "restart_verification": "Separate headless writer and reader Godot processes; 22 child assertions plus four parent checks included in the 26-check restart suite.",
+    "save_compatibility": "Existing version-three save schema retained; missing completion records yield zero stars, and existing corrupted-save recovery was exercised using an isolated fixture.",
+    "protected_files_unchanged": 18,
+    "saved_progress_and_settings": "Actual save and audio-settings byte hashes unchanged.",
+    "scene_or_autoload_changes_for_score_integration": false,
+    "import_check": "Executed headless Editor import; no script, parse or resource-loading errors detected.",
+    "audio": "Dummy audio driver used during automated tests.",
+    "known_environment_messages": "Existing external text editor configuration messages during Editor import and resource-cleanup warnings at test shutdown. The corrupted test-save fixture intentionally triggers the existing recovery warning.",
+    "physical_android_tested": false
+  }
+}
