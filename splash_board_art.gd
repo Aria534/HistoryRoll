@@ -14,7 +14,7 @@ const DICE_RECT := Rect2(1370, 840, 152, 152)
 # Both ends rest within numbered road faces, away from the centered lettering.
 const LADDER_PLACEMENTS := [
 	{"bottom": Vector2(510, 850), "top": Vector2(570, 620), "width": 86.0},
-	{"bottom": Vector2(925, 850), "top": Vector2(995, 620), "width": 86.0},
+	{"bottom": Vector2(1105, 620), "top": Vector2(1140, 310), "width": 82.0},
 ]
 # Usable stone-top outlines in START-to-gate order. Keep lettering clear
 # of the snake and START sign; both right bends have visible divider seams.
