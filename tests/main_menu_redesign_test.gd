@@ -2,6 +2,8 @@ extends SceneTree
 
 const MainMenuScene = preload("res://main_menu_tscn.tscn")
 const SettingsScene = preload("res://settings.tscn")
+const ProgressManagerScript = preload("res://progress_manager.gd")
+const TEST_PROGRESS_PATH := "user://historyroll_main_menu_progress_test.json"
 const TEST_SETTINGS_PATH := "user://historyroll_main_menu_settings_test.cfg"
 
 var _passed := 0
@@ -26,6 +28,7 @@ func _run() -> void:
 	await _test_main_menu_viewport(Vector2i(1086, 1448))
 	await _test_main_menu_viewport(Vector2i(442, 663))
 	await _test_main_menu_viewport(Vector2i(390, 844))
+	await _test_progress_counters()
 	await _test_touch_entry()
 	await _test_settings()
 	audio_manager.set_music_enabled(saved_music, false)
@@ -70,6 +73,10 @@ func _test_main_menu_viewport(viewport_size: Vector2i) -> void:
 	_check(menu.menu_explorers.visible and _rect_inside(menu.menu_explorers.get_global_rect(), viewport_size), "%s both full-body explorers stay inside the screen" % label)
 	_check(menu.menu_explorers.mouse_filter == Control.MOUSE_FILTER_IGNORE, "%s explorer art cannot consume menu input" % label)
 	_check(menu.texture_filter == CanvasItem.TEXTURE_FILTER_LINEAR, "%s illustrated menu uses smooth filtering" % label)
+	_check(_rect_inside(menu.score_panel.get_global_rect(), viewport_size) and _rect_inside(menu.heroes_panel.get_global_rect(), viewport_size), "%s progress panels remain fully visible" % label)
+	_check(not menu.score_panel.get_global_rect().intersects(menu.heroes_panel.get_global_rect()), "%s progress panels do not overlap" % label)
+	_check(menu.score_panel.get_global_rect().end.y < menu.start_button.position.y, "%s progress panels stay above the buttons" % label)
+	_check(menu.hero_segments.get_child_count() == 6, "%s hero indicator has six progress segments" % label)
 	var buttons: Array[TextureButton] = [menu.start_button, menu.hero_cards_button, menu.settings_button, menu.quit_button]
 	var previous_rect := Rect2()
 	var gap := -1.0
@@ -157,6 +164,65 @@ func _test_main_menu_viewport(viewport_size: Vector2i) -> void:
 	menu.queue_free()
 	viewport.queue_free()
 	await process_frame
+
+
+func _test_progress_counters() -> void:
+	var viewport := SubViewport.new()
+	viewport.size = Vector2i(1024, 1536)
+	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	get_root().add_child(viewport)
+	var progress = ProgressManagerScript.new()
+	progress.save_path = TEST_PROGRESS_PATH
+	var menu = MainMenuScene.instantiate()
+	menu.progress_manager = progress
+	viewport.add_child(menu)
+	await process_frame
+	_check(menu.score_label.text == "Score: 0", "fresh menu starts with zero saved score")
+	_check(menu.heroes_label.text == "0 / 6 Heroes", "fresh progress has no completed hero levels")
+	progress.best_scores = {"1": 100, "2": 330, "3": -50, "4": "invalid", "99": 5000}
+	progress.unlocked_characters.append("lapulapu")
+	progress.unlocked_characters.append("andres_bonifacio")
+	progress.unlocked_characters.append("andres_bonifacio")
+	progress.progress_changed.emit()
+	_check(menu.heroes_label.text == "0 / 6 Heroes", "unlocked characters and saved scores alone never grant completion stars")
+	progress.completed_levels.assign([1, 2, 2, 99])
+	progress.progress_changed.emit()
+	_check(menu.score_label.text == "Score: 430", "menu totals supported nonnegative saved best scores and ignores invalid values")
+	_check(menu.heroes_label.text == "2 / 6 Heroes", "menu counts each completed catalog level once and ignores unsupported records")
+	var filled := 0
+	for segment: Panel in menu.hero_segments.get_children():
+		if segment.self_modulate == Color("FFD737"):
+			filled += 1
+	_check(filled == 2, "hero progress fills exactly the completed-level count")
+	progress.completed_levels.append(3)
+	progress.unlocked_characters.assign([progress.DEFAULT_HERO_ID])
+	progress.progress_changed.emit()
+	_check(menu.heroes_label.text == "3 / 6 Heroes", "new completion updates immediately even when a legacy save lacks character records")
+	await RenderingServer.frame_post_draw
+	var capture := viewport.get_texture().get_image()
+	_check(capture != null and capture.save_png("user://main_menu_reference_1024x1536.png") == OK, "nonzero score and three-hero menu preview is saved")
+	progress.best_scores["1"] = 120
+	progress.progress_changed.emit()
+	_check(menu.score_label.text == "Score: 450", "progress_changed refreshes the score without another scene instance")
+	_check(progress.save_progress(), "menu HUD fixture saves through the existing progress system")
+	menu.queue_free()
+	await process_frame
+	progress.free()
+	var reloaded = ProgressManagerScript.new()
+	reloaded.save_path = TEST_PROGRESS_PATH
+	reloaded.load_progress()
+	var reopened = MainMenuScene.instantiate()
+	reopened.progress_manager = reloaded
+	viewport.add_child(reopened)
+	await process_frame
+	_check(reopened.score_label.text == "Score: 450" and reopened.heroes_label.text == "3 / 6 Heroes", "menu HUD restores the same saved progress after reload")
+	reopened.queue_free()
+	await process_frame
+	reloaded.free()
+	viewport.queue_free()
+	await process_frame
+	if FileAccess.file_exists(TEST_PROGRESS_PATH):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_PROGRESS_PATH))
 
 
 func _test_touch_entry() -> void:

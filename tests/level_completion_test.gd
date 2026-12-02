@@ -3,6 +3,7 @@ extends SceneTree
 const GameplayScene = preload("res://gameplay_placeholder.tscn")
 const GameplayScript = preload("res://gameplay_placeholder.gd")
 const ProgressScript = preload("res://progress_manager.gd")
+const MainMenuScene = preload("res://main_menu_tscn.tscn")
 const TEST_SAVE := "user://historyroll_completion_card_test.json"
 
 var passed := 0
@@ -189,11 +190,50 @@ func _test_zero_and_large_scores() -> void:
 func _test_saved_progression() -> void:
 	var progress = ProgressScript.new()
 	progress.save_path = TEST_SAVE
+	var menu_viewport := SubViewport.new()
+	menu_viewport.size = Vector2i(720, 1280)
+	get_root().add_child(menu_viewport)
+	var menu = MainMenuScene.instantiate()
+	menu.progress_manager = progress
+	menu_viewport.add_child(menu)
+	await process_frame
+	_check(menu.score_label.text == "Score: 0" and menu.heroes_label.text == "0 / 6 Heroes", "fresh Main Menu uses zero saved points and completions")
+	var unfinished := await _fixture(1, Vector2i(720, 1280), progress)
+	var unfinished_game = unfinished.game
+	var correct_index: int = int(unfinished_game.current_question.correct_index)
+	unfinished_game.answer_buttons[correct_index].pressed.emit()
+	unfinished_game.answer_buttons[correct_index].pressed.emit()
+	_check(unfinished_game.score == 10, "a duplicate correct answer still earns only ten points")
+	unfinished_game.player_position = unfinished_game.tile_count - 1
+	unfinished_game.board_view.set_player_position_immediate(unfinished_game.player_position)
+	var overshoot: Array[int] = [2]
+	unfinished_game.set_controlled_dice_results(overshoot)
+	unfinished_game.roll_button.pressed.emit()
+	unfinished_game.roll_button.pressed.emit()
+	for frame_index in 600:
+		if unfinished_game.state == GameplayScript.GameplayState.QUESTION:
+			break
+		await process_frame
+	_check(unfinished_game.state == GameplayScript.GameplayState.QUESTION and unfinished_game.player_position == unfinished_game.tile_count - 1, "overshooting the finish stays on the same tile and begins the next question")
+	_check(progress.completed_levels.is_empty() and progress.best_scores.is_empty() and unfinished.progress.completion_calls == 0, "an overshoot never saves a completed level or score")
+	_check(menu.heroes_label.text == "0 / 6 Heroes" and menu.score_label.text == "Score: 0", "unfinished gameplay never grants a Main Menu completion star or replaces saved best scores")
+	var wrong_index: int = (int(unfinished_game.current_question.correct_index) + 1) % unfinished_game.current_question.choices.size()
+	unfinished_game.answer_buttons[wrong_index].pressed.emit()
+	unfinished_game.answer_buttons[wrong_index].pressed.emit()
+	_check(unfinished_game.score == 8, "a wrong answer deducts two points exactly once")
+	_check(unfinished_game.state == GameplayScript.GameplayState.READY_TO_ROLL and not unfinished_game.roll_button.disabled, "incorrect answer still permits the next dice roll")
+	await _dispose(unfinished)
 	for level_id: int in range(1, 7):
 		_check(progress.select_level(level_id), "saved progression permits Level %d" % level_id)
 		var fixture := await _fixture(level_id, Vector2i(720, 1280), progress)
 		await _finish_valid(fixture.game)
 		_check(progress.is_level_completed(level_id) and int(progress.best_scores[str(level_id)]) == 10, "Level %d completion preserves saved progress and score" % level_id)
+		_check(menu.heroes_label.text == "%d / 6 Heroes" % level_id and menu.score_label.text == "Score: %d" % (level_id * 10), "Level %d exact-roll gameplay updates Main Menu stars and saved score through the real signal" % level_id)
+		var filled := 0
+		for segment: Panel in menu.hero_segments.get_children():
+			if segment.self_modulate == Color("FFD737"):
+				filled += 1
+		_check(filled == level_id, "Level %d fills exactly one segment per completed hero" % level_id)
 		if level_id < 6:
 			_check(progress.is_level_unlocked(level_id + 1), "Level %d still unlocks the next level" % level_id)
 		_click(fixture.viewport, fixture.game.return_button.get_global_rect().get_center())
@@ -204,15 +244,35 @@ func _test_saved_progression() -> void:
 	var hero_count: int = progress.unlocked_characters.size()
 	progress.select_level(1)
 	var replay := await _fixture(1, Vector2i(720, 1280), progress)
-	await _finish_valid(replay.game)
+	await _finish_valid(replay.game, false)
 	_check(replay.game.results_panel.visible and replay.game.results_panel.level_title.text == "Level 1 Completed", "replaying a completed level shows the card again")
 	_check(progress.claimed_character_rewards.size() == reward_count and progress.unlocked_characters.size() == hero_count, "replay cannot duplicate one-time hero rewards")
+	_check(replay.game.score == 0 and int(progress.best_scores["1"]) == 10 and menu.score_label.text == "Score: 60", "a lower-scoring replay preserves the existing saved best-score total")
+	_check(menu.heroes_label.text == "6 / 6 Heroes" and progress.completed_levels.size() == 6, "replaying a completed level never awards another completion star")
 	await _dispose(replay)
+	var improved := await _fixture(1, Vector2i(720, 1280), progress)
+	var improved_game = improved.game
+	improved_game.answer_buttons[int(improved_game.current_question.correct_index)].pressed.emit()
+	var normal_roll: Array[int] = [1]
+	improved_game.set_controlled_dice_results(normal_roll)
+	improved_game.roll_button.pressed.emit()
+	for frame_index in 600:
+		if improved_game.state == GameplayScript.GameplayState.QUESTION:
+			break
+		await process_frame
+	_check(improved_game.player_position == 2 and improved_game.score == 10, "replay earns its first ten points through an accepted answer and normal roll")
+	await _finish_valid(improved_game)
+	_check(improved_game.score == 20 and int(progress.best_scores["1"]) == 20 and menu.score_label.text == "Score: 70", "an improved replay replaces its saved best without adding both attempts")
+	_check(menu.heroes_label.text == "6 / 6 Heroes" and progress.claimed_character_rewards.size() == reward_count, "improved replay preserves six stars and unique rewards")
+	await _dispose(improved)
 	var reloaded = ProgressScript.new()
 	reloaded.save_path = TEST_SAVE
 	reloaded.load_progress()
 	_check(reloaded.completed_levels.size() == 6 and reloaded.game_completed, "all six completions survive save reload")
 	_check(reloaded.claimed_character_rewards.size() == 6, "character rewards remain unique across the six completions")
+	_check(int(reloaded.best_scores["1"]) == 20, "improved best score survives save reload")
+	menu_viewport.queue_free()
+	await process_frame
 	progress.free()
 	reloaded.free()
 

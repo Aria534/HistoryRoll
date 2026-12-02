@@ -1,6 +1,7 @@
 extends Control
 
 const DESIGN_SIZE := Vector2(1086, 1448)
+const LevelCatalog = preload("res://level_catalog.gd")
 const BUTTON_LABELS := ["Start Game", "Hero Cards", "Settings", "Quit"]
 
 @export_file("*.tscn") var start_game_scene: String = "res://player_name_entry.tscn"
@@ -24,6 +25,13 @@ const BUTTON_LABELS := ["Start Game", "Hero Cards", "Settings", "Quit"]
 @onready var live_background: AnimatedSprite2D = $LiveBackground
 @onready var menu_explorers: TextureRect = %MenuExplorers
 
+@onready var score_panel: Panel = $ProgressHUD/ScorePanel
+@onready var heroes_panel: Panel = $ProgressHUD/HeroesPanel
+@onready var score_label: Label = $ProgressHUD/ScorePanel/ScoreLabel
+@onready var heroes_label: Label = $ProgressHUD/HeroesPanel/HeroesLabel
+@onready var hero_segments: HBoxContainer = $ProgressHUD/HeroesPanel/HeroSegments
+
+var progress_manager: Node
 var _button_tweens: Dictionary = {}
 var _hovered_buttons: Dictionary = {}
 var _button_rest_positions: Dictionary = {}
@@ -38,6 +46,11 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	menu_logo.hide()
+	if progress_manager == null:
+		progress_manager = get_node_or_null("/root/ProgressManager")
+	if progress_manager != null and not progress_manager.progress_changed.is_connected(_refresh_progress):
+		progress_manager.progress_changed.connect(_refresh_progress)
+	_refresh_progress()
 
 	if not _validate_required_buttons():
 		return
@@ -57,6 +70,16 @@ func _apply_responsive_layout() -> void:
 	var ui_scale := minf(safe_rect.size.x / DESIGN_SIZE.x, safe_rect.size.y / DESIGN_SIZE.y)
 	var extra_height := maxf(0.0, safe_rect.size.y - DESIGN_SIZE.y * ui_scale)
 	var top := safe_rect.position.y + extra_height * 0.25
+	# Top counters reflect existing saved best scores and featured hero unlocks.
+	var panel_size := Vector2(400.0, 110.0) * ui_scale
+	var panel_top := safe_rect.position.y + 12.0 * ui_scale
+	score_panel.position = Vector2(safe_rect.position.x, panel_top)
+	heroes_panel.position = Vector2(safe_rect.end.x - panel_size.x, panel_top)
+	score_panel.size = panel_size
+	heroes_panel.size = panel_size
+	_fit_progress_label(score_label, 43.0 * ui_scale)
+	_fit_progress_label(heroes_label, 39.0 * ui_scale)
+	hero_segments.add_theme_constant_override("separation", maxi(1, roundi(3.0 * ui_scale)))
 	# With the title hidden, let larger signs occupy the upper-middle menu area.
 	var button_size := Vector2(624.0, 124.8) * ui_scale
 	button_size.y = maxf(button_size.y, 44.0)
@@ -97,6 +120,41 @@ func _apply_responsive_layout() -> void:
 	var foreground_bottom := safe_rect.end.y - 140.0 * ui_scale
 	var foreground_top := maxf(quit_button.position.y + button_size.y + 36.0 * ui_scale, foreground_bottom - foreground_height)
 	menu_explorers.position = Vector2(safe_rect.get_center().x + 36.0 * ui_scale - foreground_width * 0.5, foreground_top)
+
+
+func _refresh_progress() -> void:
+	var total_score := 0
+	var unlocked_heroes := 0
+	var characters := LevelCatalog.get_all_characters()
+	if progress_manager != null:
+		# Sum each supported level's saved best once, so replays are not double-counted.
+		for level: Dictionary in LevelCatalog.get_levels():
+			# One star per completed catalog level, independent of character ownership.
+			if progress_manager.is_level_completed(int(level.get("id", 0))):
+				unlocked_heroes += 1
+			var saved_score: Variant = progress_manager.best_scores.get(str(level.get("id", 0)), 0)
+			if saved_score is int:
+				total_score += maxi(0, saved_score)
+			elif saved_score is float and is_finite(saved_score):
+				total_score += maxi(0, int(saved_score))
+	score_label.text = "Score: %d" % total_score
+	heroes_label.text = "%d / %d Heroes" % [unlocked_heroes, characters.size()]
+	for index: int in hero_segments.get_child_count():
+		var segment := hero_segments.get_child(index) as Panel
+		segment.self_modulate = Color("FFD737") if index < unlocked_heroes else Color("85888D")
+	# Refitting also handles a larger score arriving through progress_changed.
+	if score_panel.size.x > 0.0:
+		_fit_progress_label(score_label, score_panel.size.x * 43.0 / 400.0)
+		_fit_progress_label(heroes_label, heroes_panel.size.x * 39.0 / 400.0)
+
+
+func _fit_progress_label(label: Label, requested_size: float) -> void:
+	var font_size := maxi(10, roundi(requested_size))
+	var font := label.get_theme_font("font")
+	while font_size > 10 and font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > label.size.x - 2.0:
+		font_size -= 1
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_constant_override("outline_size", maxi(1, roundi(font_size * 0.06)))
 
 
 func _get_safe_rect() -> Rect2:

@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://couyhgwqwj2h4"]
+[gd_scene load_steps=27 format=3 uid="uid://couyhgwqwj2h4"]
 
 [ext_resource type="Script" path="res://main_menu_tscn.gd" id="1_menu"]
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/celebration/background.png" id="2_background"]
@@ -13,6 +13,9 @@
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/forest_story/quit.svg" id="11_quit"]
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/celebration/explorers.png" id="12_explorers"]
 [ext_resource type="Shader" path="res://assets/main_menu_pixel/forest_story/pixel_cutout.gdshader" id="13_cutout"]
+[ext_resource type="Texture2D" path="res://assets/main_menu_pixel/celebration/progress_panel.svg" id="14_progress"]
+[ext_resource type="Texture2D" path="res://assets/gameplay_ui/forest_parchment/trophy.svg" id="15_trophy"]
+[ext_resource type="Texture2D" path="res://assets/main_menu_pixel/celebration/star.svg" id="16_star"]
 
 [sub_resource type="FontVariation" id="Font_pixel_bold"]
 base_font = ExtResource("6_font")
@@ -52,6 +55,25 @@ animations = [{
 "name": &"default",
 "speed": 1.0
 }]
+
+[sub_resource type="StyleBoxTexture" id="Style_progress_panel"]
+texture = ExtResource("14_progress")
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+
+[sub_resource type="StyleBoxFlat" id="Style_progress_segment"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.20, 0.085, 0.025, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
 
 [node name="main_menu_tscn" type="Control"]
 layout_mode = 3
@@ -361,3 +383,134 @@ layout_mode = 0
 mouse_filter = 2
 process_mode = 4
 script = ExtResource("7_board")
+
+[node name="ProgressHUD" type="Control" parent="."]
+z_index = 4
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="ScorePanel" type="Panel" parent="ProgressHUD"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 26.96133
+offset_right = 381.37756
+offset_bottom = 127.44015
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_progress_panel")
+
+[node name="Icon" type="TextureRect" parent="ProgressHUD/ScorePanel"]
+layout_mode = 1
+anchor_left = 0.015
+anchor_top = 0.05
+anchor_right = 0.25
+anchor_bottom = 0.95
+mouse_filter = 2
+texture = ExtResource("15_trophy")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ScoreLabel" type="Label" parent="ProgressHUD/ScorePanel"]
+layout_mode = 1
+anchor_left = 0.27
+anchor_top = 0.06
+anchor_right = 0.94
+anchor_bottom = 0.93
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.18, 0.055, 0.015, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = SubResource("Font_pixel_bold")
+theme_override_font_sizes/font_size = 39
+text = "Score: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HeroesPanel" type="Panel" parent="ProgressHUD"]
+layout_mode = 0
+offset_left = 642.62244
+offset_top = 26.96133
+offset_right = 1008.0
+offset_bottom = 127.44015
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_progress_panel")
+
+[node name="Icon" type="TextureRect" parent="ProgressHUD/HeroesPanel"]
+layout_mode = 1
+anchor_left = 0.025
+anchor_top = 0.05
+anchor_right = 0.26
+anchor_bottom = 0.95
+mouse_filter = 2
+texture = ExtResource("16_star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HeroesLabel" type="Label" parent="ProgressHUD/HeroesPanel"]
+layout_mode = 1
+anchor_left = 0.28
+anchor_top = 0.06
+anchor_right = 0.93
+anchor_bottom = 0.60
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.18, 0.055, 0.015, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = SubResource("Font_pixel_bold")
+theme_override_font_sizes/font_size = 35
+text = "0 / 6 Heroes"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HeroSegments" type="HBoxContainer" parent="ProgressHUD/HeroesPanel"]
+layout_mode = 1
+anchor_left = 0.28
+anchor_top = 0.62
+anchor_right = 0.93
+anchor_bottom = 0.86
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Segment1" type="Panel" parent="ProgressHUD/HeroesPanel/HeroSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+self_modulate = Color(0.52, 0.53, 0.55, 1)
+theme_override_styles/panel = SubResource("Style_progress_segment")
+
+[node name="Segment2" type="Panel" parent="ProgressHUD/HeroesPanel/HeroSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+self_modulate = Color(0.52, 0.53, 0.55, 1)
+theme_override_styles/panel = SubResource("Style_progress_segment")
+
+[node name="Segment3" type="Panel" parent="ProgressHUD/HeroesPanel/HeroSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+self_modulate = Color(0.52, 0.53, 0.55, 1)
+theme_override_styles/panel = SubResource("Style_progress_segment")
+
+[node name="Segment4" type="Panel" parent="ProgressHUD/HeroesPanel/HeroSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+self_modulate = Color(0.52, 0.53, 0.55, 1)
+theme_override_styles/panel = SubResource("Style_progress_segment")
+
+[node name="Segment5" type="Panel" parent="ProgressHUD/HeroesPanel/HeroSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+self_modulate = Color(0.52, 0.53, 0.55, 1)
+theme_override_styles/panel = SubResource("Style_progress_segment")
+
+[node name="Segment6" type="Panel" parent="ProgressHUD/HeroesPanel/HeroSegments"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+self_modulate = Color(0.52, 0.53, 0.55, 1)
+theme_override_styles/panel = SubResource("Style_progress_segment")
