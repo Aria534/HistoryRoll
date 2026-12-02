@@ -1,7 +1,7 @@
 [gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://splash_screen.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/loading_refinement/hero_header.png" id="2_logo"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/waterfront_reference/hero_header.png" id="2_logo"]
 [ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="3_title"]
 [ext_resource type="FontFile" path="res://assets/fonts/Roboto-Variable.ttf" id="4_body"]
 
@@ -13,13 +13,13 @@
 [ext_resource type="Texture2D" path="res://assets/splash_ui/discovery/bar_fill.svg" id="10_fill"]
 
 [ext_resource type="Script" path="res://splash_board_art.gd" id="11_board"]
-[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/tagline_plate.svg" id="12_tagline"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/waterfront_reference/tagline_plate.svg" id="12_tagline"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/loading_refinement/castle.png" id="13_castle"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/loading_refinement/dice.svg" id="14_dice"]
 
 [sub_resource type="AtlasTexture" id="IntroLogoAtlas"]
 atlas = ExtResource("2_logo")
-region = Rect2(0, 0, 1398, 1125)
+region = Rect2(0, 0, 1448, 1086)
 
 [sub_resource type="AtlasTexture" id="IntroExplorersAtlas"]
 atlas = ExtResource("6_explorers")
