@@ -24,6 +24,8 @@ func _run() -> void:
 	await _test_main_menu_viewport(Vector2i(1080, 2400))
 	await _test_main_menu_viewport(Vector2i(1024, 1536))
 	await _test_main_menu_viewport(Vector2i(1086, 1448))
+	await _test_main_menu_viewport(Vector2i(442, 663))
+	await _test_main_menu_viewport(Vector2i(390, 844))
 	await _test_touch_entry()
 	await _test_settings()
 	audio_manager.set_music_enabled(saved_music, false)
@@ -59,7 +61,7 @@ func _test_main_menu_viewport(viewport_size: Vector2i) -> void:
 	_check(not menu.get_node("AnimatedPlants").visible and not menu.get_node("BoardDecoration").visible, "%s retired decorations do not cover the approved scenery" % label)
 	var background: AnimatedSprite2D = menu.get_node("LiveBackground")
 	var texture := background.sprite_frames.get_frame_texture("default", 0)
-	_check(texture.resource_path.ends_with("forest_daylight/background.png"), "%s uses the separated forest scenery" % label)
+	_check(texture.resource_path.ends_with("celebration/background.png"), "%s uses the separated forest scenery" % label)
 	_check(is_equal_approx(background.scale.x, background.scale.y), "%s scenery is not stretched" % label)
 	var background_size := texture.get_size() * background.scale
 	_check(background_size.x >= viewport_size.x and background_size.y >= viewport_size.y, "%s scenery covers the viewport without black bars" % label)
@@ -67,7 +69,7 @@ func _test_main_menu_viewport(viewport_size: Vector2i) -> void:
 	_check(not menu.get_node("SkyFill").visible, "%s retired blue sky strip is hidden" % label)
 	_check(menu.menu_explorers.visible and _rect_inside(menu.menu_explorers.get_global_rect(), viewport_size), "%s both full-body explorers stay inside the screen" % label)
 	_check(menu.menu_explorers.mouse_filter == Control.MOUSE_FILTER_IGNORE, "%s explorer art cannot consume menu input" % label)
-	_check(menu.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "%s menu uses nearest filtering" % label)
+	_check(menu.texture_filter == CanvasItem.TEXTURE_FILTER_LINEAR, "%s illustrated menu uses smooth filtering" % label)
 	var buttons: Array[TextureButton] = [menu.start_button, menu.hero_cards_button, menu.settings_button, menu.quit_button]
 	var previous_rect := Rect2()
 	var gap := -1.0
@@ -76,7 +78,7 @@ func _test_main_menu_viewport(viewport_size: Vector2i) -> void:
 		var rect := button.get_global_rect()
 		var caption := button.get_node("Caption") as Label
 		var text_size := caption.get_theme_font("font").get_string_size(caption.text, HORIZONTAL_ALIGNMENT_LEFT, -1, caption.get_theme_font_size("font_size"))
-		_check(_rect_inside(rect, viewport_size) and rect.size.y >= 64.0, "%s button %d stays visible and touch-friendly" % [label, index + 1])
+		_check(_rect_inside(rect, viewport_size) and rect.size.y + 0.01 >= (44.0 if viewport_size.x < 720 else 64.0), "%s button %d stays visible and touch-friendly" % [label, index + 1])
 		_check(rect.size.is_equal_approx(buttons[0].size), "%s button %d has the same dimensions" % [label, index + 1])
 		_check(caption.text == menu.BUTTON_LABELS[index], "%s button %d has the approved wording" % [label, index + 1])
 		_check(text_size.x <= caption.size.x and text_size.y < rect.size.y, "%s button %d lettering fits its wooden sign" % [label, index + 1])
@@ -84,7 +86,7 @@ func _test_main_menu_viewport(viewport_size: Vector2i) -> void:
 		_check(icon.texture != null and icon.mouse_filter == Control.MOUSE_FILTER_IGNORE, "%s button %d icon preserves pointer input" % [label, index + 1])
 		_check(icon.texture.get_width() >= 128 and icon.texture.get_height() >= 128, "%s button %d icon uses a high-resolution vector import" % [label, index + 1])
 		_check(icon.texture_filter == CanvasItem.TEXTURE_FILTER_LINEAR, "%s button %d icon keeps smooth readable outlines" % [label, index + 1])
-		_check(icon.get_global_rect().size.x >= 48.0 and icon.get_global_rect().size.y >= 48.0, "%s button %d icon has a clearly visible display area" % [label, index + 1])
+		_check(icon.get_global_rect().size.x >= (24.0 if viewport_size.x < 720 else 48.0) and icon.get_global_rect().size.y >= (24.0 if viewport_size.x < 720 else 48.0), "%s button %d icon has a clearly visible display area" % [label, index + 1])
 		_check(icon.get_global_rect().end.x < caption.get_global_rect().position.x, "%s button %d icon and lettering do not overlap" % [label, index + 1])
 		if index > 0:
 			var current_gap := rect.position.y - previous_rect.end.y

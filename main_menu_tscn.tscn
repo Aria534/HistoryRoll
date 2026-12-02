@@ -1,9 +1,9 @@
 [gd_scene load_steps=22 format=3 uid="uid://couyhgwqwj2h4"]
 
 [ext_resource type="Script" path="res://main_menu_tscn.gd" id="1_menu"]
-[ext_resource type="Texture2D" path="res://assets/main_menu_pixel/forest_daylight/background.png" id="2_background"]
+[ext_resource type="Texture2D" path="res://assets/main_menu_pixel/celebration/background.png" id="2_background"]
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/forest_daylight/logo.png" id="3_logo"]
-[ext_resource type="Texture2D" path="res://assets/main_menu_pixel/forest_story/wooden_button.png" id="4_button"]
+[ext_resource type="Texture2D" path="res://assets/main_menu_pixel/celebration/wooden_button.png" id="4_button"]
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/responsive/selection_arrow.svg" id="5_arrow"]
 [ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="6_font"]
 [ext_resource type="Script" path="res://main_menu_board.gd" id="7_board"]
@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/forest_story/cards.svg" id="9_cards"]
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/forest_story/settings.svg" id="10_settings"]
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/forest_story/quit.svg" id="11_quit"]
-[ext_resource type="Texture2D" path="res://assets/main_menu_pixel/forest_daylight/explorers.png" id="12_explorers"]
+[ext_resource type="Texture2D" path="res://assets/main_menu_pixel/celebration/explorers.png" id="12_explorers"]
 [ext_resource type="Shader" path="res://assets/main_menu_pixel/forest_story/pixel_cutout.gdshader" id="13_cutout"]
 
 [sub_resource type="FontVariation" id="Font_pixel_bold"]
@@ -25,17 +25,17 @@ filter_clip = true
 
 [sub_resource type="AtlasTexture" id="PlankCrop"]
 atlas = ExtResource("4_button")
-region = Rect2(34, 76, 2102, 552)
+region = Rect2(34.00000, 76.00000, 2102.00000, 552.00000)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="ExplorersCrop"]
 atlas = ExtResource("12_explorers")
-region = Rect2(193, 176, 1294, 692)
+region = Rect2(0, 0, 1448, 1086)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="PlankBodyCrop"]
 atlas = ExtResource("4_button")
-region = Rect2(205, 154, 1760, 396)
+region = Rect2(205.00000, 154.00000, 1760.00000, 396.00000)
 filter_clip = true
 
 [sub_resource type="ShaderMaterial" id="Material_pixel_cutout"]
@@ -60,7 +60,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture_filter = 1
+texture_filter = 2
 script = ExtResource("1_menu")
 
 [node name="SkyFill" type="TextureRect" parent="."]
@@ -77,7 +77,7 @@ expand_mode = 1
 
 [node name="LiveBackground" type="AnimatedSprite2D" parent="."]
 position = Vector2(512, 768)
-scale = Vector2(1.06077, 1.06077)
+scale = Vector2(1, 1)
 sprite_frames = SubResource("Frames_background")
 metadata/_edit_lock_ = true
 
@@ -89,7 +89,6 @@ offset_top = 72.29
 offset_right = 859.11
 offset_bottom = 431.42
 mouse_filter = 2
-material = SubResource("Material_pixel_cutout")
 texture = SubResource("LogoCrop")
 expand_mode = 1
 stretch_mode = 5
@@ -99,12 +98,11 @@ visible = false
 [node name="MenuExplorers" type="TextureRect" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 207.05
-offset_top = 1030.78
-offset_right = 882.72
-offset_bottom = 1392.12
+offset_left = 206.97754
+offset_top = 901.15979
+offset_right = 882.79041
+offset_bottom = 1408.01941
 mouse_filter = 2
-material = SubResource("Material_pixel_cutout")
 texture = SubResource("ExplorersCrop")
 expand_mode = 1
 stretch_mode = 5
@@ -127,7 +125,6 @@ offset_top = 318.7076
 offset_right = 796.9945
 offset_bottom = 432.7054
 mouse_default_cursor_shape = 2
-material = SubResource("Material_pixel_cutout")
 texture_normal = SubResource("PlankBodyCrop")
 ignore_texture_size = true
 stretch_mode = 0
@@ -140,7 +137,6 @@ anchor_top = -0.19697
 anchor_right = 1.097159
 anchor_bottom = 1.19697
 mouse_filter = 2
-material = SubResource("Material_pixel_cutout")
 texture = SubResource("PlankCrop")
 expand_mode = 1
 
@@ -185,7 +181,6 @@ offset_top = 463.8978
 offset_right = 796.9945
 offset_bottom = 577.8955
 mouse_default_cursor_shape = 2
-material = SubResource("Material_pixel_cutout")
 texture_normal = SubResource("PlankBodyCrop")
 ignore_texture_size = true
 stretch_mode = 0
@@ -198,7 +193,6 @@ anchor_top = -0.19697
 anchor_right = 1.097159
 anchor_bottom = 1.19697
 mouse_filter = 2
-material = SubResource("Material_pixel_cutout")
 texture = SubResource("PlankCrop")
 expand_mode = 1
 
@@ -243,7 +237,6 @@ offset_top = 609.0879
 offset_right = 796.9945
 offset_bottom = 723.0857
 mouse_default_cursor_shape = 2
-material = SubResource("Material_pixel_cutout")
 texture_normal = SubResource("PlankBodyCrop")
 ignore_texture_size = true
 stretch_mode = 0
@@ -256,7 +249,6 @@ anchor_top = -0.19697
 anchor_right = 1.097159
 anchor_bottom = 1.19697
 mouse_filter = 2
-material = SubResource("Material_pixel_cutout")
 texture = SubResource("PlankCrop")
 expand_mode = 1
 
@@ -301,7 +293,6 @@ offset_top = 754.2780
 offset_right = 796.9945
 offset_bottom = 868.2758
 mouse_default_cursor_shape = 2
-material = SubResource("Material_pixel_cutout")
 texture_normal = SubResource("PlankBodyCrop")
 ignore_texture_size = true
 stretch_mode = 0
@@ -314,7 +305,6 @@ anchor_top = -0.19697
 anchor_right = 1.097159
 anchor_bottom = 1.19697
 mouse_filter = 2
-material = SubResource("Material_pixel_cutout")
 texture = SubResource("PlankCrop")
 expand_mode = 1
 

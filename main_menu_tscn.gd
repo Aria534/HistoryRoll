@@ -91,7 +91,7 @@ func _apply_responsive_layout() -> void:
 	var fit_scale := maxf(size.x / texture.get_width(), size.y / texture.get_height())
 	live_background.scale = Vector2.ONE * fit_scale
 	live_background.position = size * 0.5
-	var foreground_width := minf(safe_rect.size.x * 0.80, 700.0 * ui_scale + minf(extra_height * 0.20, 100.0 * ui_scale))
+	var foreground_width := minf(safe_rect.size.x * 0.80, 720.0 * ui_scale + minf(extra_height * 0.10, 80.0 * ui_scale))
 	var foreground_height := foreground_width / menu_explorers.texture.get_size().aspect()
 	menu_explorers.size = Vector2(foreground_width, foreground_height)
 	var foreground_bottom := safe_rect.end.y - 140.0 * ui_scale
