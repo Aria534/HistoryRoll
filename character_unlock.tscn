@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3]
 
-[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="heading_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/vintage_headings/IMFeENsc28P.ttf" id="heading_font"]
 [ext_resource type="Script" path="res://storybook_heading.gd" id="heading_fit"]
 
 [ext_resource type="Script" path="res://character_unlock.gd" id="1_script"]
@@ -132,6 +132,8 @@ theme_override_font_sizes/font_size = 38
 text = "Hero Placeholder"
 horizontal_alignment = 1
 autowrap_mode = 2
+
+theme_override_fonts/font = ExtResource("heading_font")
 
 [node name="DescriptionLabel" type="Label" parent="MarginContainer/Panel/Content"]
 unique_name_in_owner = true

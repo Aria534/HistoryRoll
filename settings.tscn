@@ -1,6 +1,6 @@
 [gd_scene load_steps=29 format=3]
 
-[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="heading_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/vintage_headings/IMFeENsc28P.ttf" id="heading_font"]
 [ext_resource type="Script" path="res://storybook_heading.gd" id="heading_fit"]
 
 [ext_resource type="Script" path="res://settings.gd" id="1_settings"]

@@ -24,7 +24,7 @@
 [ext_resource type="Shader" uid="uid://xkg7a4mrsawe" path="res://assets/level_selection_pixel/rounded_reference/curved_title.gdshader" id="22_curve_shader"]
 [ext_resource type="Texture2D" uid="uid://i0ofebakg1ap" path="res://assets/level_selection_pixel/parchment_forest/back.svg" id="23_i3sc1"]
 [ext_resource type="Script" uid="uid://657yc22t7gua" path="res://storybook_heading.gd" id="heading_fit"]
-[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="heading_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/vintage_headings/IMFeENsc28P.ttf" id="heading_font"]
 
 [ext_resource type="Theme" path="res://assets/fonts/antique/theme.tres" id="antique_theme"]
 
@@ -591,6 +591,7 @@ vertical_alignment = 1
 mouse_filter = 2
 script = ExtResource("heading_fit")
 maximum_font_size = 82
+heading_font = ExtResource("20_round_font")
 
 [node name="HelpOverlay" type="Control" parent="UIRoot" unique_id=1676897280]
 unique_name_in_owner = true

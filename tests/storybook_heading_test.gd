@@ -2,7 +2,7 @@ extends SceneTree
 
 const Heading = preload("res://storybook_heading.gd")
 const FONT: FontFile = preload("res://assets/fonts/storybook/heading.fnt")
-const ACTIVE_FONT: FontFile = preload("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
+const ACTIVE_FONT: FontFile = preload("res://assets/fonts/vintage_headings/IMFeENsc28P.ttf")
 const TARGETS := {
 	"level_selection.tscn": ["UIRoot/TitleBanner/TitleLabel", "UIRoot/HelpOverlay/Panel/Margin/Content/Heading"],
 	"settings.tscn": ["Title", "HowToPlayOverlay/HelpAspect/Canvas/Heading"],
@@ -65,6 +65,18 @@ func _run() -> void:
 		await process_frame
 	var measured := ACTIVE_FONT.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size"))
 	_check(measured.x <= 180 and measured.y <= 48, "resized title refits inside the smaller plaque")
+	var body_font: Font = load("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
+	label.heading_font = body_font
+	label.text = "PLAY"
+	for frame in 4:
+		await process_frame
+	_check(label.get_theme_font("font") == body_font, "shared fitting keeps PLAY on its explicitly assigned button font")
+	var play_size := body_font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size"))
+	_check(play_size.x <= label.size.x and play_size.y <= label.size.y, "button font override still fits its bounds")
+	label.heading_font = null
+	for frame in 4:
+		await process_frame
+	_check(label.get_theme_font("font") == ACTIVE_FONT, "clearing the override restores the vintage heading font")
 	label.queue_free()
 	await process_frame
 	print("Storybook heading tests: %d passed, %d failed." % [passed, failed])

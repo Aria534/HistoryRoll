@@ -1,12 +1,18 @@
 @tool
 extends Label
 
-# Shared antique typeface; existing heading fitting and curved-title behavior are preserved.
-const HEADING_FONT: FontFile = preload("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
+# Vintage title typeface; body text and button captions keep their existing font.
+const HEADING_FONT: FontFile = preload("res://assets/fonts/vintage_headings/IMFeENsc28P.ttf")
 
 @export_range(8, 180, 1) var maximum_font_size: int = 64:
 	set(value):
 		maximum_font_size = value
+		_queue_fit()
+
+# Shared fitting is also used by PLAY, which explicitly keeps its button font.
+@export var heading_font: Font:
+	set(value):
+		heading_font = value
 		_queue_fit()
 
 @export var heading_color := Color("FFE0A0")
@@ -43,7 +49,8 @@ func _fit_heading() -> void:
 	if size.x <= 0.0 or size.y <= 0.0:
 		return
 	_applying = true
-	add_theme_font_override("font", HEADING_FONT)
+	var font: Font = heading_font if heading_font != null else HEADING_FONT
+	add_theme_font_override("font", font)
 	# Keep the antique heading legible against the existing colored banners.
 	add_theme_color_override("font_color", heading_color)
 	add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
@@ -55,9 +62,9 @@ func _fit_heading() -> void:
 	available = available.max(Vector2.ONE)
 	var fitted := maximum_font_size
 	while fitted > 8:
-		var measured := HEADING_FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fitted)
+		var measured := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fitted)
 		if autowrap_mode != TextServer.AUTOWRAP_OFF:
-			measured = HEADING_FONT.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, available.x, fitted)
+			measured = font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, available.x, fitted)
 		if measured.x <= available.x and measured.y <= available.y:
 			break
 		fitted -= 1

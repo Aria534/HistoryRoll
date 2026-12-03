@@ -1,6 +1,6 @@
 [gd_scene load_steps=13 format=3]
 
-[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="heading_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/vintage_headings/IMFeENsc28P.ttf" id="heading_font"]
 [ext_resource type="Script" path="res://storybook_heading.gd" id="heading_fit"]
 
 [ext_resource type="Script" path="res://story_mode.gd" id="1"]
@@ -238,7 +238,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.87, 0.48, 1)
 theme_override_colors/font_outline_color = Color(0.12, 0.035, 0.01, 1)
 theme_override_constants/outline_size = 6
-theme_override_fonts/font = ExtResource("3")
+theme_override_fonts/font = ExtResource("heading_font")
 theme_override_font_sizes/font_size = 34
 text = "FILIPINO HERO"
 autowrap_mode = 2
