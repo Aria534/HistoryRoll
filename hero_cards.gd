@@ -207,13 +207,13 @@ func _build_hero_card(character: Dictionary) -> Button:
 
 	var details := VBoxContainer.new()
 	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	details.add_theme_constant_override("separation", 4)
+	details.add_theme_constant_override("separation", 4 if compact else 2)
 	details.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(details)
 
-	var name_label := _make_label(str(character.get("name", "Hero")), 24 if compact else 28, Color("FFF4D3"), TITLE_FONT)
+	var name_label := _make_label(str(character.get("name", "Hero")), 24 if compact else 26, Color("FFF4D3"), TITLE_FONT)
 	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	name_label.custom_minimum_size.y = 44
+	name_label.custom_minimum_size.y = 44 if compact else 40
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	name_label.add_theme_color_override("font_outline_color", WOOD_DARK)
@@ -226,12 +226,12 @@ func _build_hero_card(character: Dictionary) -> Button:
 
 	var theme_label := _make_label(
 		"Level %d — %s" % [level_id, str(character.get("educational_theme", ""))],
-		18 if compact else 20,
+		18,
 		INK,
 		BODY_FONT
 	)
 	theme_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	theme_label.custom_minimum_size.y = 36
+	theme_label.custom_minimum_size.y = 36 if compact else 32
 	theme_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	theme_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var theme_style := _make_style(Color("E7B755"), Color("B87520"), 2, 9)
@@ -346,7 +346,7 @@ func _make_badge(text_value: String, fill: Color, border: Color, compact: bool) 
 
 
 func _fact_label(text_value: String, compact: bool, description := false) -> Label:
-	var label := _make_label(text_value, 16, INK, BODY_FONT)
+	var label := _make_label(text_value, 16 if compact else 14, INK, BODY_FONT)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER

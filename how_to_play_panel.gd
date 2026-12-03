@@ -144,6 +144,7 @@ func _update_layout() -> void:
 		description.add_theme_color_override("font_color", Color("48200D"))
 		description.add_theme_constant_override("line_spacing", maxi(1, roundi(2.0 * ui_scale)))
 
+	_fit_rule_font(ui_scale)
 	close_button.custom_minimum_size = Vector2.ZERO
 	close_button.flat = false
 	close_button.text = "GOT IT"
@@ -179,6 +180,28 @@ func _update_layout() -> void:
 	_place(help_hint_button, art_rect, Rect2(912, 56, 110, 110), ui_scale)
 	_layout_revision += 1
 	call_deferred("_settle_rows", _layout_revision)
+
+
+func _fit_rule_font(ui_scale: float) -> void:
+	# Measure wrapping at the final width before the Container pass. The
+	# antique face is wider than the previous sans-serif body font.
+	var text_width := _rows_target.size.x - 50.0 * ui_scale - maxi(6, roundi(20.0 * ui_scale))
+	var separation := rows.get_theme_constant("separation")
+	var fitted := maxi(12, roundi(28.0 * ui_scale))
+	while fitted > 12:
+		var required := float(maxi(0, rows.get_child_count() - 1) * separation)
+		for row: HBoxContainer in rows.get_children():
+			var description := row.get_node("Description") as Label
+			var paragraph := TextParagraph.new()
+			paragraph.width = text_width
+			paragraph.line_spacing = description.get_theme_constant("line_spacing")
+			paragraph.add_string(description.text, _body_font, fitted)
+			required += maxf(row.custom_minimum_size.y, paragraph.get_size().y)
+		if required <= _rows_target.size.y - 8.0 * ui_scale:
+			break
+		fitted -= 1
+	for row: HBoxContainer in rows.get_children():
+		(row.get_node("Description") as Label).add_theme_font_size_override("font_size", fitted)
 
 
 func _place(control: Control, art_rect: Rect2, rect: Rect2, ui_scale: float) -> void:
