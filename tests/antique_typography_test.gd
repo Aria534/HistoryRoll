@@ -2,6 +2,7 @@ extends SceneTree
 
 const FONT: FontFile = preload("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
 const TITLE_FONT: FontFile = preload("res://assets/fonts/vintage_headings/IMFeENsc28P.ttf")
+const NAME_ENTRY_FONT: FontFile = preload("res://assets/fonts/CherryBombOne-Regular.ttf")
 const FontLogo = preload("res://antique_logo.gd")
 const SCENES := [
 	"main_menu_tscn", "level_selection", "level_row", "settings", "hero_cards",
@@ -32,6 +33,11 @@ func _run() -> void:
 	plain_label.queue_free()
 	for scene_name: String in SCENES:
 		var scene := load("res://" + scene_name + ".tscn").instantiate() as Node
+		if scene_name == "player_name_entry":
+			# Its restored local theme must be resolved from the live owner.
+			root.add_child(scene)
+			for frame in 4:
+				await process_frame
 		_audit_fonts(scene, scene_name)
 		scene.free()
 	_test_logo(0, Vector2(1448, 1086), 2)
@@ -63,6 +69,9 @@ func _audit_fonts(node: Node, context: String) -> void:
 			if node.has_method("_fit_heading"):
 				is_heading = node.get("heading_font") == null
 			var expected: Font = TITLE_FONT if is_heading else FONT
+			# Name Entry deliberately restores its original rounded local theme.
+			if context.begins_with("player_name_entry") or context.begins_with("editor/player_name_entry"):
+				expected = NAME_ENTRY_FONT
 			_check(_is_antique((node as Control).get_theme_font(key), expected), context + "/" + str(node.name) + " retains its heading/body font role")
 	for child: Node in node.get_children():
 		_audit_fonts(child, context + "/" + str(node.name))

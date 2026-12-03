@@ -238,6 +238,11 @@ func _test_layout(dimensions: Vector2i) -> void:
 	entry.progress_manager = progress
 	viewport.add_child(entry)
 	await _frames()
+	for text_control: Control in [entry.get_node("%WelcomeHeading"), entry.get_node("%Subtitle"), entry.name_input, entry.character_count, entry.back_button, entry.continue_button]:
+		_check(text_control.get_theme_font("font").resource_path == "res://assets/fonts/CherryBombOne-Regular.ttf", "%s %s restores the original rounded font" % [dimensions, text_control.name])
+	var title: Label = entry.get_node("%WelcomeHeading")
+	var title_size: Vector2 = title.get_theme_font("font").get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, title.get_theme_font_size("font_size"))
+	_check(title_size.x <= title.size.x and title_size.y + 36.0 <= title.size.y, "%s curved title fits its banner" % dimensions)
 	for control: Control in [entry.form, entry.name_input, entry.back_button, entry.continue_button, entry.certificate_button, entry.validation_label]:
 		_check(_inside(control.get_global_rect(), dimensions), "%s entry %s is in bounds" % [dimensions, control.name])
 	_check(entry.name_input.get_global_rect().size.y >= 44.0 and entry.continue_button.get_global_rect().size.y >= 44.0, "%s entry has touch-friendly controls" % dimensions)
