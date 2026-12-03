@@ -1,0 +1,317 @@
+{
+  "date": "2026-12-03",
+  "request": "Follow the latest user-provided close-up: wider capsules and two-storey gold-star palace, smooth rounded winding tiles, readable numbers, narrow ladders and compact board/loading-bar spacing.",
+  "production": {
+    "mode": "Built-in image_gen editing; generated PNGs copied unchanged. Existing native scene elements provide all lettering and functional controls.",
+    "prompts": [
+      {
+        "asset": "background.png",
+        "input": "Previous clean_reference/background.png, preserved in task backup",
+        "selected_generated_file": "exec-635d7158-5422-42f7-bb32-9ec760dc5d9c.png",
+        "transparent_background": false,
+        "prompt": "Use case: precise-object-edit. Edit ONLY the small white dice cube with black pips resting on the grass immediately below-left of the red/blue book stack in the lower-right corner of this background. Remove that one die and replace its exact footprint and shadow with seamless matching green grass. Preserve absolutely everything else in this background unchanged: sky, clouds, grass, shrubs, hourglass, scroll, both books, flowers, rocks, colors, 1024x1536 portrait framing and their positions. Do not remove the books. No new objects or text. The game will draw its existing separate dice sprite at the correct responsive position; this background must contain no dice."
+      },
+      {
+        "asset": "palace.png",
+        "input": "Previous clean_reference/palace.png, preserved in task backup",
+        "selected_generated_file": "exec-aa43a993-84d7-46c8-8ebf-487d6d5b75e4.png",
+        "transparent_background": true,
+        "prompt": "Use case: precise-object-edit. Asset type: transparent palace illustration for HistoryRoll's existing mobile loading screen. Edit the provided current palace to follow the user's latest compact reference. Keep an upright, front-facing, symmetrical Philippine colonial palace with a bright red tiled roof, ivory/cream walls, dark brown outlined windows, warm cheerful illustrated 2D game style. Change the facade to TWO main visible stories, with a central triangular pediment and a large clearly visible golden five-point star centered in the pediment. Center a broad dark arched front doorway beneath the star, with a small green lawn/walkway leading to it. Use evenly spaced tall windows and archways, short corner towers, simplified clean readable shapes instead of dense fine architectural details. The building should be WIDE AND LOW but visibly upright, silhouette aspect about 3.7:1, fully uncropped on a wide landscape canvas; not squeezed or leaning. Small pink flowering bushes and low green shrubs flank the foundations. It stands directly on grass, no water or reflection, no giant pedestal. Transparent alpha outside the entire palace, steps, and small bushes. No sky, no board, no text, no logo, no people, no other UI. Do not add extra stories. Match a polished colorful educational-game illustration, with crisp outlines and soft highlights."
+      },
+      {
+        "asset": "board.png",
+        "input": "res://assets/fonts/antique/board_blank.png",
+        "selected_generated_file": "exec-ac661ec8-0575-466f-a411-5a95d1198894.png",
+        "transparent_background": true,
+        "prompt": "Use case: style-transfer. Asset type: transparent blank 30-tile winding board for HistoryRoll's loading page. Edit the provided board artwork ONLY into a clean, smooth, rounded colorful educational-game illustration. Preserve the exact 1536x1024 canvas, the same tile and row positions, all six tiles per row, all five horizontal serpentine rows, their alternating cream and coral-red colors, the smooth left/right connecting bends, the two green snakes' exact locations, and the blank wooden START sign at the lower left. There must remain EXACTLY 30 blank tile faces, no more or fewer. Native text will be overlaid at existing coordinates, so do not move a divider, change the geometry, add or erase a face, or place decorative details across tile centers. Required visual refinement: replace rough cracked stone textures with gently glossy flat rounded tile caps and clean dark outlines; smooth the face surfaces and stone edges; reduce busy scratch/gravel/grass texture, keeping a thin lush lawn around and between rows. Make the palette warm pale cream and bright soft red/coral. Preserve both friendly green snakes with ordinary curved tapering tails, no arrowheads, and keep the tile centers free. Do not draw ladders: the real Godot scene draws its existing golden ladders separately. No numbers, no letters, no text anywhere, including the START sign. Do not add a palace, props, sky, logo or loading bar. Fully transparent background outside the board, snakes, grass edge and sign. Crisp readable silhouettes, matching the simpler polished reference style rather than photoreal rocks."
+      },
+      {
+        "asset": "hero_header.png",
+        "input": "res://assets/fonts/antique/hero_header_blank.png",
+        "selected_generated_file": "exec-d5fb34c4-4bd6-4465-b3a3-446eb8b3acca.png",
+        "transparent_background": true,
+        "initial_prompt": "Use case: precise-object-edit. Asset type: isolated six-hero and gold scroll header PNG for HistoryRoll's portrait loading page. Edit the supplied header into a slightly wider, tighter composition on a 3:2 LANDSCAPE canvas (1536x1024 preferred). Preserve its detailed polished 2D illustrated style and exactly six Filipino historical figures, their recognizable faces, clothing, lighting and overall arrangement: Lapu-Lapu with spear and red headband at upper left, Bonifacio white shirt and red neckerchief with raised fist at upper middle, Rizal in dark suit at upper right, a red-uniformed military hero at front left, silver-haired elderly Aquino in cream at front middle, and a bespectacled mustached Filipino man in a dark suit at front right. Keep all six busts complete above the scroll, fit the spear tip and raised fist safely within the canvas, no clipped heads, no extra people. The scroll is a wide warm ivory/golden parchment with curled gold ends and ornate gold carved flourishes; preserve the two white dice on the lower-left and lower-right parchment. Enlarge the scroll's middle horizontally relative to its height so it has generous EMPTY central space for two lines of native Godot text. Top text area is completely blank warm cream from approx x180..1356,y655..805; lower blank subtitle area approx x450..1100,y820..930 between the dice. Absolutely NO lettering or words anywhere; no background, no sky, no scenery, no captions, no UI/loading bar. Genuine transparent alpha outside the complete header silhouette. This will be composited with native text; do not bake any text into the image.",
+        "final_refinement_prompt": "Use case: background-extraction. Edit only the alpha/background of this existing isolated game header. KEEP every character, all poses and faces, the empty gold parchment scroll, gold carved details and both dice absolutely unchanged. Remove the entire brown/gold outer aura, foggy glow, drop shadow, black matte or haze outside the exact silhouette of the six characters and the parchment. The output must have fully TRANSPARENT clear alpha directly outside the sharp illustrated outline, including every gap around the spear and raised arm. Do not replace transparency with any solid color or checkerboard. Do not leave semitransparent brown or gold glow around the object. Keep the 1536x1024 canvas and the exact existing composition. No new text or other elements."
+      }
+    ]
+  },
+  "assets": [
+    {
+      "path": "res://assets/splash_ui/hero_board/clean_reference/background.png",
+      "width": 1024,
+      "height": 1536,
+      "sha256": "8bafb4cfd3377a280351eb420df213fba00bfa35ec28587f4437552703011218",
+      "processing": "Selected generated PNG copied unchanged."
+    },
+    {
+      "path": "res://assets/splash_ui/hero_board/clean_reference/palace.png",
+      "width": 2172,
+      "height": 724,
+      "sha256": "86ae8588fcb61d32260cf856fef2e31565f9ce9d0e60c0d8aa9112ae6e7c2f4b",
+      "processing": "Selected generated PNG copied unchanged."
+    },
+    {
+      "path": "res://assets/splash_ui/hero_board/clean_reference/board.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "7b228e0e0ddfe33fc2e3b5c170e159ab599e01810adfbf7fce11798a74958b3e",
+      "processing": "Selected generated PNG copied unchanged."
+    },
+    {
+      "path": "res://assets/splash_ui/hero_board/clean_reference/hero_header.png",
+      "width": 1536,
+      "height": 1024,
+      "sha256": "97ff48a3b0e645d84deacb98ea11bd6620eb9105535be9b0ca6a328c4d30045a",
+      "processing": "Selected generated PNG copied unchanged."
+    }
+  ],
+  "font": {
+    "family": "Bree Serif",
+    "file": "res://assets/fonts/BreeSerif-Regular.ttf",
+    "license": "res://assets/fonts/BreeSerif-OFL.txt",
+    "scope": "Native loading logo, subject caption, START and numbers use the existing Bree Serif font. The white all-caps tagline uses the existing Nunito ExtraBold variation. Other screen/certificate font roles are preserved.",
+    "reference_match": "Uses the existing licensed serif to reproduce the reference style; no exact typeface identification is claimed."
+  },
+  "existing_assets_reused": [
+    "res://assets/splash_ui/hero_board/natural_ladder.png",
+    "res://assets/splash_ui/hero_board/subject_banner.svg",
+    "res://assets/splash_ui/hero_board/waterfront_reference/tagline_plate.svg",
+    "res://assets/splash_ui/hero_board/bar_track.svg",
+    "res://assets/splash_ui/discovery/bar_fill.svg"
+  ],
+  "implementation": {
+    "files_modified": [
+      "splash_screen.tscn",
+      "splash_screen.gd",
+      "splash_board_art.gd",
+      "antique_logo.gd",
+      "tests/splash_screen_test.gd",
+      "tests/antique_typography_test.gd"
+    ],
+    "changes": [
+      "Wider red and cream caption capsules with white sans-serif tagline lettering.",
+      "Two-storey upright red-roofed palace with a centered gold star, wider and centered behind the road.",
+      "New smooth cream/coral rounded tiles, clean outlines and less surface noise; five winding rows with 30 native centered numbers.",
+      "Existing natural ladder sprites are narrower, with their endpoints preserved.",
+      "Existing separate Dice node is visible again and moves with the board; the baked background die is removed to prevent duplication.",
+      "Loading bar is directly below the board on every tested portrait size, replacing the previous large fixed screen-bottom gap.",
+      "Caption-to-palace spacing is tighter while maintaining distinct non-overlapping controls.",
+      "The native hero header, nine-second timing, music/navigation code and playable board systems are unchanged by this correction."
+    ],
+    "preserved": [
+      "All scene node names and hierarchy.",
+      "Nine-second minimum loading duration, threaded loading, retry and guarded transitions.",
+      "Continuous background music and saved Music ON/OFF behavior.",
+      "Existing name-entry button refinements, actual player progress and settings.",
+      "Playable board rules, level progression, Main Menu and other game screens."
+    ]
+  },
+  "verification": {
+    "scope": "Final compact-reference correction",
+    "engine": "Godot 4.7.1 stable, Windows Compatibility renderer, Dummy audio",
+    "suites": {
+      "splash_screen_test": {
+        "passed": 1256,
+        "failed": 0,
+        "exit_code": 0
+      },
+      "antique_typography_test": {
+        "passed": 320,
+        "failed": 0,
+        "exit_code": 0
+      }
+    },
+    "total_passed": 1576,
+    "total_failed": 0,
+    "tested_portrait_sizes": [
+      [
+        1024,
+        1536
+      ],
+      [
+        720,
+        1280
+      ],
+      [
+        1086,
+        1448
+      ],
+      [
+        1065,
+        1477
+      ],
+      [
+        1080,
+        1920
+      ],
+      [
+        1080,
+        2340
+      ],
+      [
+        1080,
+        2400
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        442,
+        663
+      ]
+    ],
+    "visually_reviewed_runtime_sizes": [
+      [
+        1024,
+        1536
+      ],
+      [
+        720,
+        1280
+      ],
+      [
+        442,
+        663
+      ]
+    ],
+    "reference_area_preview": "user://splash_compact_reference_preview.png",
+    "preview_method": "A 360x365 SubViewport renders the actual unchanged splash scene through a scaled parent Control, aligned to the tagline. No raster image editing.",
+    "confirmed": [
+      "Thirty unique sequential numbers, visible centered ink, all tested number bounds within their tile faces.",
+      "Wider board, caption fitting, centered palace, visible separate die and compact loading-bar gap.",
+      "Nine-second timing, automatic Main Menu opening, touch/mouse/keyboard and repeated-transition guards.",
+      "All previous name-entry/button refinements, gameplay scripts, actual save and Settings hashes preserved.",
+      "Loading/music/navigation code before _update_layout is byte-for-byte unchanged by this correction."
+    ],
+    "music_validation": "The prior 388-pass scene-music suite remains recorded in verification_history; no audio code was changed in this compact-reference correction.",
+    "physical_android_testing": "Not performed."
+  },
+  "production_history": [
+    {
+      "mode": "Built-in image_gen editing with local reference PNGs",
+      "prompts": [
+        {
+          "asset": "background.png",
+          "input": "res://assets/splash_ui/hero_board/waterfront_reference/background.png",
+          "selected_generated_file": "exec-a2ac7138-06f0-422c-88ca-31a2579105c0.png",
+          "transparent_background": false,
+          "prompt": "Use case: precise-object-edit. Asset type: background-only PNG for HistoryRoll's existing portrait loading screen. Edit the provided local background into the cleaner composition of the user's new loading reference. Preserve its polished colorful 2D illustrated Filipino educational game style, saturated bright cyan-blue sky, soft white clouds, lush green grass, warm sunshine, bottom foreground hibiscus and tropical foliage, hourglass at left, scroll near lower left, two books near lower right. Canvas 1024x1536 portrait, full bleed. Required changes: completely remove both large overhanging trees and branches from the upper corners so the top 55 percent is open blue sky with white clouds only around the far side edges. Remove the river/water band and any reflections; the lower 45 percent must be a continuous, level, sunlit garden lawn with a LOW green shrub horizon near y=865. Leave the broad middle and lower central lawn clear for separately composited palace and board assets. Keep the hourglass fully visible around x35..105,y930..1070, the scroll near x10..115,y1250..1350, and the red/blue books on the far right around x930..1020,y1170..1300; they must not extend into the broad central board area x130..900. Small rocks and flowers can frame the edges. A small white six-sided die, black pips, rests clearly on the grass immediately below and to the LEFT of the right-side book stack at x910..970,y1270..1340. Leave x130..900,y1400..1460 unobstructed for a functional loading bar. No heroes, no logo, no palace/building, no board/tiles, no snakes/ladders, no text, no UI panels or loading bar drawn into this background. This is solely the scenery layer, NOT a finished screen."
+        },
+        {
+          "asset": "palace.png",
+          "input": "res://assets/splash_ui/hero_board/waterfront_reference/palace.png",
+          "selected_generated_file": "exec-1432eaec-b0fd-429c-8d26-8b5e4a43b403.png",
+          "transparent_background": true,
+          "prompt": "Use case: precise-object-edit. Asset type: standalone transparent PNG palace/building decoration for a Philippine educational game's loading screen. Edit the supplied building while preserving its entire upright front-facing symmetrical cream-white Philippine colonial architecture, red tile roofs, center pediment with gold sun emblem, green window frames and balconies, corner towers, warm illustrated 2D game shading. Make the whole building fit uncropped on a wide 3:1 landscape transparent canvas, centered and upright; preserve believable vertical proportions. Required change: REMOVE ALL river/water and reflected architecture beneath the building. Replace only the reflection area with a narrow natural footing of warm stone front steps, a short straight walkway and a thin strip of sunlit green lawn with a few small flowering shrubs beside the far left and right foundations. The lowest edge of the architecture must visibly rest on this lawn. No moat, no pool, no reflection, no transparent hole in the base, no giant added platform. Transparent alpha everywhere beyond the building, bushes and small grounded foundation. No text, no board, no people, no logo, no UI. Clean complete isolated silhouette for compositing onto a separate garden lawn."
+        },
+        {
+          "asset": "hero_header.png",
+          "input": "res://assets/fonts/antique/hero_header_blank.png",
+          "selected_generated_file": "exec-d5fb34c4-4bd6-4465-b3a3-446eb8b3acca.png",
+          "transparent_background": true,
+          "initial_prompt": "Use case: precise-object-edit. Asset type: isolated six-hero and gold scroll header PNG for HistoryRoll's portrait loading page. Edit the supplied header into a slightly wider, tighter composition on a 3:2 LANDSCAPE canvas (1536x1024 preferred). Preserve its detailed polished 2D illustrated style and exactly six Filipino historical figures, their recognizable faces, clothing, lighting and overall arrangement: Lapu-Lapu with spear and red headband at upper left, Bonifacio white shirt and red neckerchief with raised fist at upper middle, Rizal in dark suit at upper right, a red-uniformed military hero at front left, silver-haired elderly Aquino in cream at front middle, and a bespectacled mustached Filipino man in a dark suit at front right. Keep all six busts complete above the scroll, fit the spear tip and raised fist safely within the canvas, no clipped heads, no extra people. The scroll is a wide warm ivory/golden parchment with curled gold ends and ornate gold carved flourishes; preserve the two white dice on the lower-left and lower-right parchment. Enlarge the scroll's middle horizontally relative to its height so it has generous EMPTY central space for two lines of native Godot text. Top text area is completely blank warm cream from approx x180..1356,y655..805; lower blank subtitle area approx x450..1100,y820..930 between the dice. Absolutely NO lettering or words anywhere; no background, no sky, no scenery, no captions, no UI/loading bar. Genuine transparent alpha outside the complete header silhouette. This will be composited with native text; do not bake any text into the image.",
+          "final_refinement_prompt": "Use case: background-extraction. Edit only the alpha/background of this existing isolated game header. KEEP every character, all poses and faces, the empty gold parchment scroll, gold carved details and both dice absolutely unchanged. Remove the entire brown/gold outer aura, foggy glow, drop shadow, black matte or haze outside the exact silhouette of the six characters and the parchment. The output must have fully TRANSPARENT clear alpha directly outside the sharp illustrated outline, including every gap around the spear and raised arm. Do not replace transparency with any solid color or checkerboard. Do not leave semitransparent brown or gold glow around the object. Keep the 1536x1024 canvas and the exact existing composition. No new text or other elements."
+        }
+      ]
+    }
+  ],
+  "tagline_font": {
+    "path": "res://assets/fonts/Nunito-ExtraBold.tres",
+    "base_font": "res://assets/fonts/Nunito-Variable.ttf",
+    "license": "res://assets/fonts/Nunito-OFL.txt"
+  },
+  "verification_history": [
+    {
+      "scope": "Prior complete-loading-design implementation",
+      "engine": "Godot 4.7.1 stable, Windows Compatibility renderer; Dummy audio for automated checks.",
+      "suites": {
+        "splash_screen_test": {
+          "passed": 1238,
+          "failed": 0,
+          "exit_code": 0
+        },
+        "antique_typography_test": {
+          "passed": 320,
+          "failed": 0,
+          "exit_code": 0
+        },
+        "player_identity_test": {
+          "passed": 314,
+          "failed": 0,
+          "exit_code": 0
+        },
+        "scene_music_test": {
+          "passed": 388,
+          "failed": 0,
+          "exit_code": 0
+        }
+      },
+      "total_passed": 2260,
+      "total_failed": 0,
+      "tested_portrait_sizes": [
+        [
+          1024,
+          1536
+        ],
+        [
+          720,
+          1280
+        ],
+        [
+          1086,
+          1448
+        ],
+        [
+          1065,
+          1477
+        ],
+        [
+          1080,
+          1920
+        ],
+        [
+          1080,
+          2340
+        ],
+        [
+          1080,
+          2400
+        ],
+        [
+          390,
+          844
+        ],
+        [
+          442,
+          663
+        ]
+      ],
+      "visually_reviewed_runtime_sizes": [
+        [
+          720,
+          1280
+        ],
+        [
+          1024,
+          1536
+        ],
+        [
+          1086,
+          1448
+        ]
+      ],
+      "confirmed": [
+        "Real nine-second timing and automatic transition to existing Main Menu.",
+        "Touch, mouse, keyboard and repeated transition guards.",
+        "Thirty centered legible numbers within tile faces.",
+        "Native title and subtitle remain inside their scroll regions.",
+        "Music ON/OFF plus uninterrupted loading-to-menu playback, with nonzero audio-stream output checked.",
+        "All protected file/save/settings hashes unchanged."
+      ],
+      "scene_hierarchy_unchanged": true,
+      "loading_timing_and_navigation_code_unchanged": true,
+      "physical_android_testing": "Not performed."
+    }
+  ]
+}
