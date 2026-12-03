@@ -8,6 +8,13 @@ const LEVEL_SELECTION_SCENE := "res://level_selection.tscn"
 const MAIN_MENU_SCENE := "res://main_menu_tscn.tscn"
 const CERTIFICATE_SCENE := "res://certificate.tscn"
 
+# Inset the whole panel together so the artwork and controls stay aligned.
+@export_range(0.8, 1.0, 0.01) var presentation_scale: float = 0.9:
+	set(value):
+		presentation_scale = value
+		if is_node_ready():
+			_apply_layout()
+
 @onready var presentation: Control = $Presentation
 @onready var form: VBoxContainer = %Form
 @onready var name_input: LineEdit = %NameInput
@@ -72,7 +79,7 @@ func _apply_layout() -> void:
 		var safe_area := Rect2(DisplayServer.get_display_safe_area())
 		if screen_size.x > 0.0 and screen_size.y > 0.0 and safe_area.has_area():
 			safe_rect = Rect2(safe_area.position / screen_size * size, safe_area.size / screen_size * size)
-	var ui_scale := minf(safe_rect.size.x / DESIGN_SIZE.x, safe_rect.size.y / DESIGN_SIZE.y)
+	var ui_scale := minf(safe_rect.size.x / DESIGN_SIZE.x, safe_rect.size.y / DESIGN_SIZE.y) * presentation_scale
 	presentation.scale = Vector2.ONE * ui_scale
 	presentation.size = DESIGN_SIZE
 	presentation.position = safe_rect.get_center() - DESIGN_SIZE * ui_scale * 0.5

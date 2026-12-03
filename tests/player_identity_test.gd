@@ -238,6 +238,9 @@ func _test_layout(dimensions: Vector2i) -> void:
 	entry.progress_manager = progress
 	viewport.add_child(entry)
 	await _frames()
+	var panel: Rect2 = entry.presentation.get_global_rect()
+	_check(panel.position.x >= dimensions.x * 0.045 and panel.end.x <= dimensions.x * 0.955, "%s name panel leaves comfortable side margins" % dimensions)
+	_check(panel.get_center().distance_to(Vector2(dimensions) * 0.5) < 1.0, "%s inset panel stays centered" % dimensions)
 	for text_control: Control in [entry.get_node("%WelcomeHeading"), entry.get_node("%Subtitle"), entry.name_input, entry.character_count, entry.back_button, entry.continue_button]:
 		_check(text_control.get_theme_font("font").resource_path == "res://assets/fonts/CherryBombOne-Regular.ttf", "%s %s restores the original rounded font" % [dimensions, text_control.name])
 	var title: Label = entry.get_node("%WelcomeHeading")
