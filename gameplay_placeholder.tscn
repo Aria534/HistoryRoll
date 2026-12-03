@@ -356,6 +356,8 @@ text = "LEVEL 1 — FILIPINO HEROES"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+theme_override_fonts/font = ExtResource("heading_font")
+
 [node name="BackButton" type="Button" parent="MarginContainer/Content/Header"]
 unique_name_in_owner = true
 z_index = 30
@@ -901,6 +903,8 @@ theme_override_font_sizes/font_size = 38
 text = "HOORAY!"
 horizontal_alignment = 1
 
+theme_override_fonts/font = ExtResource("heading_font")
+
 [node name="ReactionScore" type="Label" parent="QuestionPopupLayer/ReactionPopup/ReactionContent"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -984,7 +988,7 @@ offset_bottom = 585.03
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("heading_font")
 theme_override_font_sizes/font_size = 58
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.31, 0.075, 0.012, 1)
 theme_override_colors/font_outline_color = Color(0.31, 0.075, 0.012, 1)
 theme_override_constants/outline_size = 0
 text = "Level 1 Completed"

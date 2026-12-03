@@ -3,6 +3,7 @@ extends RefCounted
 
 const FRAME: Texture2D = preload("res://assets/gameplay_ui/reaction_popup/success_frame.png")
 const INCORRECT_FRAME: Texture2D = preload("res://assets/gameplay_ui/reaction_popup/incorrect_frame.png")
+const TITLE_FONT: Font = preload("res://assets/fonts/vintage_headings/IMFeENsc28P.ttf")
 const LETTERING: Font = preload("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
 const POPUP_PROPERTIES := [
 	"anchor_left", "anchor_top", "anchor_right", "anchor_bottom",
@@ -99,7 +100,7 @@ func update_layout() -> void:
 	_popup.add_theme_stylebox_override("panel", style)
 	_popup.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	_content.add_theme_constant_override("separation", roundi(separation))
-	_title.add_theme_font_override("font", LETTERING)
+	_title.add_theme_font_override("font", TITLE_FONT)
 	_score.add_theme_font_override("font", LETTERING)
 	_title.add_theme_color_override("font_outline_color", Color("#35200C"))
 	_score.add_theme_color_override("font_outline_color", Color("#3E2A0C"))
