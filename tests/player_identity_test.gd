@@ -250,6 +250,18 @@ func _test_layout(dimensions: Vector2i) -> void:
 		_check(_inside(control.get_global_rect(), dimensions), "%s entry %s is in bounds" % [dimensions, control.name])
 	_check(entry.name_input.get_global_rect().size.y >= 44.0 and entry.continue_button.get_global_rect().size.y >= 44.0, "%s entry has touch-friendly controls" % dimensions)
 	_check(not entry.back_button.get_global_rect().intersects(entry.continue_button.get_global_rect()), "%s Back and Continue do not overlap" % dimensions)
+	for button: Button in [entry.back_button, entry.continue_button]:
+		var icon_size: Vector2 = button.icon.get_size()
+		var icon_limit: int = button.get_theme_constant("icon_max_width")
+		if icon_limit > 0 and icon_size.x > icon_limit:
+			icon_size *= float(icon_limit) / icon_size.x
+		var font: Font = button.get_theme_font("font")
+		var font_size: int = button.get_theme_font_size("font_size")
+		var lettering: Vector2 = font.get_string_size(button.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
+		for state: String in ["normal", "hover", "pressed", "disabled"]:
+			var content: Vector2 = button.size - button.get_theme_stylebox(state).get_minimum_size()
+			_check(lettering.x + icon_size.x + button.get_theme_constant("h_separation") <= content.x + 1.0, "%s %s %s keeps text and arrow inside the padded face" % [dimensions, button.name, state])
+			_check(maxf(lettering.y, icon_size.y) <= content.y + 1.0, "%s %s %s has vertical breathing room" % [dimensions, button.name, state])
 	await _capture(viewport, "identity_entry_%dx%d.png" % [dimensions.x,dimensions.y])
 	entry._keyboard_height = roundi(entry.get_window().size.y * 0.42)
 	entry._apply_layout()
