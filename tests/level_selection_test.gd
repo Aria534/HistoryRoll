@@ -37,7 +37,7 @@ func _test_pixel_art_fresh_state() -> void:
 	_check(screen.get_node("Background").texture.resource_path.ends_with("heritage_courtyard/background.png"), "reference Philippine heritage courtyard background is active")
 	_check(screen.title_banner.get_node("TitleLabel").text == "CHOOSE YOUR LEVEL", "title banner text is exact")
 	_check(screen.title_banner.texture is AtlasTexture and screen.title_banner.texture.atlas.resource_path.ends_with("fonts/storybook/level_banner_blank.png"), "title keeps the blank crest behind editable storybook lettering")
-	_check(screen.play_button.texture_normal is AtlasTexture and screen.play_button.texture_normal.atlas.resource_path.ends_with("faithful_reference/play.png"), "PLAY uses the leaf-free red and gold button")
+	_check(screen.play_button.texture_normal is AtlasTexture and screen.play_button.texture_normal.atlas.resource_path.ends_with("rounded_reference/play_blank.png"), "PLAY uses the leaf-free red and gold button")
 	_check(screen.help_button.pressed.get_connections().size() == 1, "Help icon is connected")
 	_check(screen.get_node_or_null("%SettingsButton") == null, "Settings icon is removed")
 	_check(screen.get_node_or_null("%MusicButton") == null, "Music icon is removed")
@@ -52,9 +52,9 @@ func _test_pixel_art_fresh_state() -> void:
 		_check(row != null, "Level %d uses the reusable pixel row" % level_id)
 		_check(row.level_title == expected_names[level_id], "Level %d title is exact" % level_id)
 		_check(row.get_node_or_null("Row/Text/Subtitle") == null, "Level %d has no subtitle" % level_id)
-		_check(row.row_texture is AtlasTexture and row.row_texture.atlas.resource_path.ends_with("faithful_reference/rows.png"), "Level %d uses the shared parchment artwork" % level_id)
+		_check(row.row_texture is AtlasTexture and row.row_texture.atlas.resource_path.ends_with("antique/rows_blank.png"), "Level %d uses the shared parchment artwork" % level_id)
 		_check(row.portrait is AtlasTexture and row.portrait.atlas.resource_path.ends_with("level_selection_pixel/%s.png" % expected_portraits[level_id]), "Level %d uses the existing pixel-art hero portrait" % level_id)
-		_check(row.use_embedded_artwork and row.use_separate_portrait and row.portrait_rect.visible and not row.name_label.visible and row.name_label.text == expected_names[level_id], "Level %d keeps its complete name and draws the reference lettering once" % level_id)
+		_check(not row.use_embedded_artwork and row.use_separate_portrait and row.portrait_rect.visible and row.name_label.visible and row.name_label.text.replace("\n", " ") == expected_names[level_id], "Level %d keeps its complete name and draws editable antique lettering once" % level_id)
 		_check(not row.level_title.contains("★"), "Level %d contains no star rating" % level_id)
 		if row.is_lock_visible():
 			lock_count += 1

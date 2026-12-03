@@ -76,9 +76,10 @@ vertical_alignment = 1
 text_overrun_behavior = 0
 offset_top = 18.0
 offset_bottom = -18.0
-autowrap_mode = 2
+autowrap_mode = 0
+clip_text = true
 max_lines_visible = 2
-theme_override_constants/line_spacing = -8
+theme_override_constants/line_spacing = 0
 
 [node name="LockIcon" type="TextureRect" parent="."]
 layout_mode = 1

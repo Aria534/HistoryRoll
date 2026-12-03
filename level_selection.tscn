@@ -12,9 +12,9 @@
 [ext_resource type="Texture2D" uid="uid://dnb4scenw3w2w" path="res://assets/level_selection_pixel/aquino.png" id="10_aquino"]
 [ext_resource type="Texture2D" uid="uid://bsje3efmemqv1" path="res://assets/level_selection_pixel/mabini.png" id="11_mabini"]
 [ext_resource type="Texture2D" uid="uid://vqxn85bluepf" path="res://assets/fonts/storybook/level_banner_blank.png" id="12_title_frame"]
-[ext_resource type="Texture2D" uid="uid://ct0dprddvfasb" path="res://assets/level_selection_pixel/faithful_reference/play.png" id="13_play_frame"]
+[ext_resource type="Texture2D" path="res://assets/level_selection_pixel/rounded_reference/play_blank.png" id="13_play_frame"]
 [ext_resource type="Texture2D" uid="uid://xmu4a7amehd5" path="res://assets/level_selection_pixel/rounded_reference/icon_base.svg" id="14_help"]
-[ext_resource type="Texture2D" uid="uid://dtnaulixudpv4" path="res://assets/level_selection_pixel/faithful_reference/rows.png" id="16_row_frame"]
+[ext_resource type="Texture2D" path="res://assets/fonts/antique/rows_blank.png" id="16_row_frame"]
 [ext_resource type="Texture2D" uid="uid://dj28v74vtnngw" path="res://assets/how_to_play_ui/library/got_it.png" id="17_b6sn7"]
 [ext_resource type="Script" uid="uid://dn7p550u6nijw" path="res://how_to_play_panel.gd" id="17_help_layout"]
 [ext_resource type="Texture2D" uid="uid://dvg655oabashr" path="res://assets/how_to_play_ui/library/frame.png" id="18_help_art"]
@@ -463,6 +463,7 @@ grow_horizontal = 2
 portrait = SubResource("Atlas_level1")
 row_texture = SubResource("Atlas_row")
 use_separate_portrait = true
+use_embedded_artwork = false
 
 [node name="Level2Button" parent="UIRoot/LevelButtonsArea" unique_id=522892594 instance=ExtResource("5_row")]
 unique_name_in_owner = true
@@ -478,6 +479,7 @@ level_title = "LEVEL 2 - ANDRES BONIFACIO"
 portrait = SubResource("Atlas_level2")
 row_texture = SubResource("Atlas_row2")
 use_separate_portrait = true
+use_embedded_artwork = false
 
 [node name="Level3Button" parent="UIRoot/LevelButtonsArea" unique_id=1622845960 instance=ExtResource("5_row")]
 unique_name_in_owner = true
@@ -493,6 +495,7 @@ level_title = "LEVEL 3 - JOSE RIZAL"
 portrait = SubResource("Atlas_level3")
 row_texture = SubResource("Atlas_row3")
 use_separate_portrait = true
+use_embedded_artwork = false
 
 [node name="Level4Button" parent="UIRoot/LevelButtonsArea" unique_id=1796087367 instance=ExtResource("5_row")]
 unique_name_in_owner = true
@@ -511,6 +514,7 @@ level_title = "LEVEL 4 - ANTONIO LUNA"
 portrait = SubResource("Atlas_level4")
 row_texture = SubResource("Atlas_row4")
 use_separate_portrait = true
+use_embedded_artwork = false
 
 [node name="Level5Button" parent="UIRoot/LevelButtonsArea" unique_id=1708645918 instance=ExtResource("5_row")]
 unique_name_in_owner = true
@@ -526,6 +530,7 @@ level_title = "LEVEL 5 - MELCHORA AQUINO"
 portrait = SubResource("Atlas_level5")
 row_texture = SubResource("Atlas_row5")
 use_separate_portrait = true
+use_embedded_artwork = false
 
 [node name="Level6Button" parent="UIRoot/LevelButtonsArea" unique_id=1112743727 instance=ExtResource("5_row")]
 unique_name_in_owner = true
@@ -541,6 +546,7 @@ level_title = "LEVEL 6 - APOLINARIO MABINI"
 portrait = SubResource("Atlas_level6")
 row_texture = SubResource("Atlas_row6")
 use_separate_portrait = true
+use_embedded_artwork = false
 
 [node name="PlayButton" type="TextureButton" parent="UIRoot" unique_id=1085011560]
 unique_name_in_owner = true
@@ -562,24 +568,29 @@ ignore_texture_size = true
 stretch_mode = 5
 
 [node name="PlayLabel" type="Label" parent="UIRoot/PlayButton" unique_id=1017356862]
-visible = false
+visible = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 175.0
-offset_top = -8.0
+offset_top = 22.0
+offset_bottom = -22.0
 offset_right = -52.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0.94, 0.77, 1)
 theme_override_colors/font_outline_color = Color(0.18, 0.045, 0.005, 1)
-theme_override_constants/outline_size = 8
+theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("20_round_font")
 theme_override_font_sizes/font_size = 82
 text = "PLAY"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+mouse_filter = 2
+script = ExtResource("heading_fit")
+maximum_font_size = 82
 
 [node name="HelpOverlay" type="Control" parent="UIRoot" unique_id=1676897280]
 unique_name_in_owner = true

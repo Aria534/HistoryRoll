@@ -61,7 +61,7 @@ func _test_viewport(viewport_size: Vector2i, capture_name: String) -> void:
 	_check(_rect_is_inside(screen.title_banner.get_global_rect(), viewport_size), "%s title banner stays on-screen" % size_label)
 	var title_label: Label = screen.title_banner.get_node("TitleLabel")
 	var title_art := screen.title_banner.texture as AtlasTexture
-	_check(title_label.get_theme_font("font").resource_path.ends_with("storybook/heading.fnt"), "%s title uses the shared storybook font" % size_label)
+	_check(title_label.get_theme_font("font").resource_path.ends_with("antique/UncialAntiqua-Regular.ttf"), "%s title uses the shared antique font" % size_label)
 	_check(title_label.get_theme_font("font").get_string_size(title_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, title_label.get_theme_font_size("font_size")).x <= title_label.size.x, "%s title lettering fits its plaque" % size_label)
 	_check(title_label.visible and title_label.text == "CHOOSE YOUR LEVEL", "%s reference crest uses one visible storybook heading" % size_label)
 	_check(title_art != null and title_art.region == Rect2(Vector2.ZERO, title_art.atlas.get_size()), "%s title atlas includes the complete book and banner artwork" % size_label)
@@ -71,6 +71,11 @@ func _test_viewport(viewport_size: Vector2i, capture_name: String) -> void:
 	_check(_rect_is_inside(screen.help_button.get_global_rect(), viewport_size), "%s Help icon stays on-screen" % size_label)
 	_check(screen.help_button.texture_normal.resource_path.ends_with("rounded_reference/icon_base.svg"), "%s Help uses the matching wooden icon" % size_label)
 	_check(_rect_is_inside(screen.play_button.get_global_rect(), viewport_size), "%s PLAY stays on-screen" % size_label)
+	var play_label := screen.play_button.get_node("PlayLabel") as Label
+	var play_font := play_label.get_theme_font("font")
+	var play_size := play_label.get_theme_font_size("font_size")
+	_check(play_label.visible and play_font.get_string_size(play_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, play_size).x <= play_label.size.x, "%s PLAY lettering fits its blank artwork" % size_label)
+	_check(screen.play_button.get_global_rect().encloses(play_label.get_global_rect()), "%s PLAY lettering stays inside the button" % size_label)
 	var instructions: Label = screen.get_node("UIRoot/HelpOverlay/Panel/Margin/Content/Instructions")
 	_check(instructions.text.contains("Earn 10 points"), "%s Help explains correct-answer scoring" % size_label)
 	_check(instructions.text.contains("Lose 2 points"), "%s Help explains wrong-answer scoring" % size_label)
@@ -82,14 +87,19 @@ func _test_viewport(viewport_size: Vector2i, capture_name: String) -> void:
 		var button: LevelSelectionRow = screen.level_buttons[level_id]
 		var button_rect := button.get_global_rect()
 		_check(_rect_is_inside(button_rect, viewport_size), "%s Level %d stays on-screen" % [size_label, level_id])
-		_check(button.use_embedded_artwork and button.use_separate_portrait and not button.name_label.visible and button.portrait_rect.visible, "%s Level %d draws a separate pixel portrait and the original lettering once" % [size_label, level_id])
+		_check(not button.use_embedded_artwork and button.use_separate_portrait and button.name_label.visible and button.portrait_rect.visible, "%s Level %d draws a separate pixel portrait and the editable antique lettering once" % [size_label, level_id])
 		_check(button.frame_rect.texture == button.row_texture, "%s Level %d preserves its full-color reference artwork in both states" % [size_label, level_id])
 		var row_atlas := button.row_texture as AtlasTexture
-		_check(row_atlas != null and row_atlas.atlas.resource_path.ends_with("faithful_reference/rows.png"), "%s Level %d uses its independently assigned atlas row" % [size_label, level_id])
+		_check(row_atlas != null and row_atlas.atlas.resource_path.ends_with("antique/rows_blank.png"), "%s Level %d uses its independently assigned atlas row" % [size_label, level_id])
 		_check(row_atlas != null and is_equal_approx(row_atlas.region.position.x, 245.0), "%s Level %d excludes the baked chibi portrait" % [size_label, level_id])
 		_check(button.portrait_rect.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "%s Level %d keeps its pixel portrait crisp" % [size_label, level_id])
 		_check(button.lock_icon.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED and button.lock_icon.size.y <= button.size.y * 0.65, "%s Level %d lock keeps its proportions and fits comfortably" % [size_label, level_id])
-		_check(button.name_label.text == button.level_title, "%s Level %d retains its complete textual name" % [size_label, level_id])
+		_check(button.name_label.text.replace("\n", " ") == button.level_title, "%s Level %d retains its complete textual name" % [size_label, level_id])
+		_check(button.name_label.get_line_count() == button.name_label.text.count("\n") + 1, "%s Level %d has only the fitted line breaks" % [size_label, level_id])
+		_check(button.name_label.get_minimum_size().y <= button.name_label.size.y + 0.5, "%s Level %d native name fits vertically" % [size_label, level_id])
+		_check(button.name_label.position.y >= 25.0 and button.name_label.get_rect().end.y <= button.size.y - 25.0, "%s Level %d lettering clears the painted border" % [size_label, level_id])
+		_check(button.name_label.get_global_rect().end.x < button.lock_icon.get_global_rect().position.x, "%s Level %d name reserves the lock socket" % [size_label, level_id])
+
 		_check(_rect_contains(button_rect, button.frame_rect.get_global_rect()), "%s Level %d artwork stays inside its button" % [size_label, level_id])
 		_check(is_equal_approx(button.lock_icon.position.x + button.lock_icon.size.x, button.size.x - 10.0), "%s Level %d padlock sits beside the beveled right edge" % [size_label, level_id])
 		_check(is_equal_approx(button.lock_icon.position.y + button.lock_icon.size.y * 0.5, button.size.y * 0.5), "%s Level %d padlock stays vertically centered" % [size_label, level_id])

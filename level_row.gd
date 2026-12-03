@@ -19,7 +19,7 @@ const LOCKED_FRAME := preload("res://assets/level_selection_pixel/level_row_lock
 			portrait_rect.texture = value
 @export var row_texture: Texture2D
 @export var use_embedded_artwork: bool = true
-# The original row lettering stays baked; its cropped portrait is drawn separately.
+# Keep the separately framed pixel portrait when using editable row lettering.
 @export var use_separate_portrait: bool = false:
 	set(value):
 		use_separate_portrait = value
@@ -63,7 +63,7 @@ func set_locked(locked: bool) -> void:
 
 
 func _update_portrait_layout() -> void:
-	var separate := use_separate_portrait and use_embedded_artwork and row_texture != null
+	var separate := use_separate_portrait and row_texture != null
 	var embedded := use_embedded_artwork and row_texture != null
 	portrait_rect.visible = separate or not embedded
 	# The first 200 pixels of the 1168-pixel source row contain the old portrait.
@@ -85,26 +85,40 @@ func _fit_name() -> void:
 	if use_embedded_artwork or not name_label.visible:
 		return
 	var font := name_label.get_theme_font("font")
+	# Derive bounds from the button, never from a Label minimum size that may
+	# already have grown after changing typefaces.
+	var inset_top := 26.0
+	var inset_bottom := 26.0
+	var available_width := maxf(1.0, size.x - name_label.offset_left + name_label.offset_right - 12.0)
+	var available_height := maxf(1.0, size.y - inset_top - inset_bottom)
 	var font_size := name_font_size
-	# Fit the complete hero name in up to two lines, keeping the lock socket
-	# reserved in both states so unlocking never shifts the lettering.
-	var available_width := maxf(1.0, size.x - name_label.offset_left + name_label.offset_right - 8.0)
-	var available_height := maxf(1.0, size.y + name_label.offset_bottom - name_label.offset_top)
 	var display_title := level_title
-	if font.get_string_size(level_title, HORIZONTAL_ALIGNMENT_LEFT, -1, name_font_size).x > available_width:
+	# Keep shorter names on one line, with a modest reduction before wrapping.
+	var single_size := name_font_size
+	var single_minimum := maxi(24, roundi(name_font_size * 0.8))
+	while single_size > single_minimum and font.get_string_size(level_title, HORIZONTAL_ALIGNMENT_LEFT, -1, single_size).x > available_width:
+		single_size -= 1
+	if font.get_string_size(level_title, HORIZONTAL_ALIGNMENT_LEFT, -1, single_size).x <= available_width:
+		font_size = single_size
+	else:
 		var last_space := level_title.rfind(" ")
 		if last_space > 0:
 			display_title = level_title.substr(0, last_space) + "\n" + level_title.substr(last_space + 1)
-	name_label.text = display_title
-	while font_size > 24:
-		var paragraph := TextParagraph.new()
-		paragraph.width = available_width
-		paragraph.line_spacing = name_label.get_theme_constant("line_spacing")
-		paragraph.add_string(display_title, font, font_size)
-		if paragraph.get_line_count() <= 2 and paragraph.get_size().y <= available_height:
+	while font_size > 18:
+		var measured := font.get_multiline_string_size(display_title, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size)
+		var line_count := display_title.count("\n") + 1
+		var required_height := font.get_height(font_size) * line_count
+		if line_count <= 2 and measured.x <= available_width and required_height <= available_height:
 			break
 		font_size -= 1
+	# Explicit line breaks keep the fitting measurement identical to Label.
+	name_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	name_label.clip_text = true
 	name_label.add_theme_font_size_override("font_size", font_size)
+	name_label.text = display_title
+	name_label.offset_top = inset_top
+	name_label.offset_bottom = -inset_bottom
+
 
 
 func is_lock_visible() -> bool:
