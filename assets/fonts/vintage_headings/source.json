@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-03",
+  "typeface": "IM FELL English SC",
+  "designer": "Igino Marini",
+  "reference": "User-provided OLD FORGE specimen. Licensed visual approximation, not the actual Old Forge font.",
+  "scope": "Screen headings, title banners, story/results/reaction headings and HistoryRoll logo lettering. Body text, menu buttons, level-row names, quiz text and numeric counters retain Uncial Antiqua.",
+  "font_source": "https://github.com/google/fonts/tree/main/ofl/imfellenglishsc",
+  "font_file_source": "https://raw.githubusercontent.com/google/fonts/main/ofl/imfellenglishsc/IMFeENsc28P.ttf",
+  "license": "SIL Open Font License 1.1; OFL.txt copied unchanged.",
+  "sha256": "102324fb5434bb5da7963533426b0ad44c85bbc9e7755067535c9d11464a176b",
+  "verification": {
+    "status": "Completed",
+    "engine": "Godot 4.7.1 stable on Windows, OpenGL Compatibility",
+    "suites": [
+      {
+        "suite": "antique_typography_test",
+        "passed": 299,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "antique_typography_test_editor",
+        "passed": 459,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "storybook_heading_test",
+        "passed": 229,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "level_selection_layout_test",
+        "passed": 1369,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "settings_design_test",
+        "passed": 303,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "how_to_play_design_test",
+        "passed": 1375,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "how_to_play_design_test_editor",
+        "passed": 59,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "hero_cards_design_test",
+        "passed": 453,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "player_identity_test",
+        "passed": 189,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "player_identity_test_editor",
+        "passed": 6,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "splash_screen_test",
+        "passed": 1229,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "level_completion_test",
+        "passed": 558,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "hero_reaction_skin_test",
+        "passed": 531,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "hero_story_video_player_test",
+        "passed": 206,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "story_mode_cinematic_test",
+        "passed": 353,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "gameplay_redesign_layout_test",
+        "passed": 772,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "main_menu_redesign_test",
+        "passed": 749,
+        "failed": 0,
+        "script_or_parse_errors": false
+      }
+    ],
+    "runtime_passed": 8615,
+    "editor_passed": 524,
+    "failed": 0,
+    "body_font_assets_unchanged": true,
+    "core_scripts_unchanged": [
+      "progress_manager.gd",
+      "level_catalog.gd",
+      "board_rules.gd",
+      "dice_roller.gd",
+      "quiz_session.gd",
+      "gameplay_placeholder.gd",
+      "audio_manager.gd",
+      "hero_cards.gd",
+      "settings.gd",
+      "how_to_play_panel.gd"
+    ],
+    "actual_progress_and_settings_preserved": true,
+    "scene_node_names_and_hierarchies_unchanged": true,
+    "project_settings_and_autoloads_unchanged": true,
+    "visual_review_sizes": [
+      "1024x1536",
+      "720x1280"
+    ],
+    "physical_android_tested": false,
+    "editor_run_note": "One concurrent Editor process exited abnormally after 59 passing assertions. All three final Editor suites were rerun sequentially and exited with code 0.",
+    "environment_note": "Existing external-editor configuration emits fallback-to-internal-editor messages; final runs have no GDScript or scene parse errors."
+  },
+  "files_modified": [
+    "antique_logo.gd",
+    "certificate.tscn",
+    "character_unlock.tscn",
+    "gameplay_placeholder.tscn",
+    "hero_cards.tscn",
+    "hero_reaction_skin.gd",
+    "hero_story_video_player.tscn",
+    "level_selection.tscn",
+    "player_name_entry.tscn",
+    "settings.tscn",
+    "story_mode.tscn",
+    "storybook_heading.gd",
+    "tests/antique_typography_test.gd",
+    "tests/level_selection_layout_test.gd",
+    "tests/splash_screen_test.gd",
+    "tests/storybook_heading_test.gd"
+  ],
+  "files_created": [
+    "assets/fonts/vintage_headings/IMFeENsc28P.ttf",
+    "assets/fonts/vintage_headings/IMFeENsc28P.ttf.import",
+    "assets/fonts/vintage_headings/OFL.txt",
+    "assets/fonts/vintage_headings/source.json"
+  ],
+  "presentation_notes": [
+    "Existing curves and banner positions retained.",
+    "Name-entry title reuses the existing curved-title fitter at a maximum size of 64.",
+    "Level Completed ribbon uses dark brown ink on cream parchment for legibility.",
+    "Global Uncial Antiqua body font, menu button captions, level-row names, questions, answers, counters and loading subtitle retain their existing typeface.",
+    "No artwork or story-video footage was regenerated."
+  ],
+  "manual_verification": [
+    "Allow Godot to finish importing the bundled font, then press F5.",
+    "Check loading title, Level Selection, Settings, How to Play, Hero Cards and Enter Your Name.",
+    "Play a level and check the reaction, Level Completed and story headings. No Inspector configuration is required."
+  ]
+}
