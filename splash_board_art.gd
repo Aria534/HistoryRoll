@@ -87,7 +87,7 @@ func _prepare_number_font() -> void:
 			TILE_CENTERS.append(_polygon_center(polygon))
 	if _number_font != null:
 		return
-	# Keep raster settings local; other screens also use the original Lora font.
+	# Keep raster settings local to the decorative loading board.
 	_number_font = NUMBER_FONT.duplicate() as FontVariation
 	var font_face := _number_font.base_font.duplicate() as FontFile
 	font_face.subpixel_positioning = TextServer.SUBPIXEL_POSITIONING_DISABLED
@@ -197,10 +197,22 @@ func _draw() -> void:
 	var factor := minf(size.x / ART_SIZE.x, size.y / ART_SIZE.y)
 	var origin := (size - ART_SIZE * factor) * 0.5
 	_draw_ladder(origin, factor)
+	_draw_start_sign(origin, factor)
 	for index: int in TILE_CENTERS.size():
 		var layout := get_number_layout(index)
 		draw_string(_number_font, layout.baseline, layout.text, HORIZONTAL_ALIGNMENT_LEFT,
 			-1, layout.font_size, Color("#261006"))
+
+
+func _draw_start_sign(origin: Vector2, factor: float) -> void:
+	var word := "START"
+	var font_size := 35
+	var width := _number_font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+	draw_set_transform(origin + Vector2(124, 884) * factor, deg_to_rad(-12.0), Vector2.ONE * factor)
+	var baseline := Vector2(-width * 0.5, (_number_font.get_ascent(font_size) - _number_font.get_descent(font_size)) * 0.5)
+	draw_string_outline(_number_font, baseline, word, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 2, Color("FFF0C8"))
+	draw_string(_number_font, baseline, word, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, Color("44210D"))
+	draw_set_transform(Vector2.ZERO)
 
 
 func _draw_ladder(origin: Vector2, factor: float) -> void:

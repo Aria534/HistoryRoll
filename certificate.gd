@@ -67,6 +67,17 @@ func _apply_layout() -> void:
 	while name_size > 20 and font.get_string_size(player_name_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, name_size).x > player_name_label.size.x:
 		name_size -= 1
 	player_name_label.add_theme_font_size_override("font_size", name_size)
+	# Long native captions also need fitting when the shared font changes.
+	for caption_name: String in ["CertifiesLabel", "CompletionLabel", "LegacyLabel"]:
+		var caption := certificate_canvas.get_node(caption_name) as Label
+		var caption_font := caption.get_theme_font("font")
+		var fitted := 40 if caption_name == "CertifiesLabel" else (36 if caption_name == "CompletionLabel" else 32)
+		while fitted > 16:
+			var measured := caption_font.get_multiline_string_size(caption.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fitted)
+			if measured.x <= caption.size.x and measured.y <= caption.size.y:
+				break
+			fitted -= 1
+		caption.add_theme_font_size_override("font_size", fitted)
 	back_button.size = Vector2(minf(safe.size.x * 0.7, 540.0), 90)
 	back_button.position = Vector2(safe.get_center().x - back_button.size.x * 0.5, minf(safe.end.y - 96, certificate_canvas.position.y + DESIGN_SIZE.y * card_scale + 40.0))
 	name_button.size = back_button.size
