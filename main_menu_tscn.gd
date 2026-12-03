@@ -70,7 +70,7 @@ func _apply_responsive_layout() -> void:
 	var ui_scale := minf(safe_rect.size.x / DESIGN_SIZE.x, safe_rect.size.y / DESIGN_SIZE.y)
 	var extra_height := maxf(0.0, safe_rect.size.y - DESIGN_SIZE.y * ui_scale)
 	var top := safe_rect.position.y + extra_height * 0.25
-	# Top counters reflect existing saved best scores and featured hero unlocks.
+	# Top counters reflect saved best scores and completed hero levels.
 	var panel_size := Vector2(400.0, 110.0) * ui_scale
 	var panel_top := safe_rect.position.y + 12.0 * ui_scale
 	score_panel.position = Vector2(safe_rect.position.x, panel_top)

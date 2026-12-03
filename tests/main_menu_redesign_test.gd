@@ -77,6 +77,16 @@ func _test_main_menu_viewport(viewport_size: Vector2i) -> void:
 	_check(not menu.score_panel.get_global_rect().intersects(menu.heroes_panel.get_global_rect()), "%s progress panels do not overlap" % label)
 	_check(menu.score_panel.get_global_rect().end.y < menu.start_button.position.y, "%s progress panels stay above the buttons" % label)
 	_check(menu.hero_segments.get_child_count() == 6, "%s hero indicator has six progress segments" % label)
+	for panel: Panel in [menu.score_panel, menu.heroes_panel]:
+		var panel_rect := panel.get_global_rect()
+		var hud_icon: TextureRect = panel.get_node("Icon")
+		var icon_rect := hud_icon.get_global_rect()
+		var hud_label: Label = menu.score_label if panel == menu.score_panel else menu.heroes_label
+		_check(panel_rect.grow(-panel_rect.size.y * 0.18).encloses(icon_rect), "%s %s icon stays inside the rounded container with visible inset" % [label, panel.name])
+		_check(icon_rect.size.y <= panel_rect.size.y * 0.66, "%s %s icon leaves vertical breathing room" % [label, panel.name])
+		var text_gap := hud_label.get_global_rect().position.x - icon_rect.end.x
+		_check(hud_label.horizontal_alignment == HORIZONTAL_ALIGNMENT_LEFT and text_gap > 0.0 and text_gap < panel_rect.size.y * 0.22, "%s %s text sits directly beside its icon" % [label, panel.name])
+	_check(menu.heroes_label.get_global_rect().end.y < menu.hero_segments.get_global_rect().position.y, "%s hero text and six segments remain separate" % label)
 	var buttons: Array[TextureButton] = [menu.start_button, menu.hero_cards_button, menu.settings_button, menu.quit_button]
 	var previous_rect := Rect2()
 	var gap := -1.0
