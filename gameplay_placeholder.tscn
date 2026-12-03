@@ -1,6 +1,6 @@
-[gd_scene load_steps=51 format=3]
+[gd_scene load_steps=52 format=3]
 
-[ext_resource type="FontFile" path="res://assets/fonts/storybook/heading.fnt" id="heading_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="heading_font"]
 
 [ext_resource type="Script" path="res://gameplay_placeholder.gd" id="1_gameplay"]
 [ext_resource type="Texture2D" path="res://assets/gameplay_ui/forest_parchment/background.png" id="2_background"]
@@ -13,26 +13,26 @@
 [ext_resource type="Texture2D" path="res://assets/gameplay_ui/forest_parchment/status_base.svg" id="9_status"]
 [ext_resource type="Texture2D" path="res://assets/gameplay_ui/forest_parchment/back.svg" id="10_back"]
 [ext_resource type="Texture2D" path="res://assets/gameplay_ui/forest_parchment/die.svg" id="11_die"]
-[ext_resource type="FontFile" path="res://assets/fonts/TitanOne-Regular.ttf" id="12_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="12_font"]
 [ext_resource type="Texture2D" path="res://assets/gameplay_ui/forest_parchment/person.svg" id="13_person"]
 [ext_resource type="Texture2D" path="res://assets/gameplay_ui/forest_parchment/trophy.svg" id="14_trophy"]
 [ext_resource type="Texture2D" path="res://assets/gameplay_ui/forest_parchment/shield.svg" id="15_shield"]
-[ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="16_serif"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="16_serif"]
 
-[ext_resource type="FontFile" path="res://assets/fonts/Lora-Italic.ttf" id="17_roll_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="17_roll_font"]
 
 [ext_resource type="Script" path="res://level_completion_card.gd" id="18_completion"]
 [ext_resource type="Texture2D" path="res://assets/gameplay_ui/level_completion/card.png" id="19_completion_art"]
 [ext_resource type="Texture2D" path="res://assets/gameplay_ui/quiz_gold/answer.png" id="20_quiz_answer"]
 
+[ext_resource type="Theme" path="res://assets/fonts/antique/theme.tres" id="antique_theme"]
+
 [sub_resource type="FontVariation" id="Font_roll"]
 base_font = ExtResource("17_roll_font")
-variation_opentype = {"wght": 700.0}
 variation_embolden = 1.8
 
 [sub_resource type="FontVariation" id="Font_reference"]
 base_font = ExtResource("16_serif")
-variation_opentype = {"wght": 700.0}
 variation_embolden = 0.6
 
 [sub_resource type="FontVariation" id="Font_completion"]
@@ -257,6 +257,7 @@ shadow_size = 6
 
 [sub_resource type="StyleBoxEmpty" id="StyleBox_results"]
 
+
 [node name="Gameplay" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -265,6 +266,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_gameplay")
+
+theme = ExtResource("antique_theme")
 
 [node name="Background" type="TextureRect" parent="."]
 layout_mode = 1

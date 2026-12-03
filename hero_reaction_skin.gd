@@ -3,7 +3,7 @@ extends RefCounted
 
 const FRAME: Texture2D = preload("res://assets/gameplay_ui/reaction_popup/success_frame.png")
 const INCORRECT_FRAME: Texture2D = preload("res://assets/gameplay_ui/reaction_popup/incorrect_frame.png")
-const LETTERING: Font = preload("res://assets/fonts/TitanOne-Regular.ttf")
+const LETTERING: Font = preload("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
 const POPUP_PROPERTIES := [
 	"anchor_left", "anchor_top", "anchor_right", "anchor_bottom",
 	"offset_left", "offset_top", "offset_right", "offset_bottom",

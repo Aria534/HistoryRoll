@@ -1,13 +1,13 @@
-[gd_scene load_steps=28 format=3]
+[gd_scene load_steps=29 format=3]
 
-[ext_resource type="FontFile" path="res://assets/fonts/storybook/heading.fnt" id="heading_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="heading_font"]
 [ext_resource type="Script" path="res://storybook_heading.gd" id="heading_fit"]
 
 [ext_resource type="Script" path="res://settings.gd" id="1_settings"]
 [ext_resource type="Texture2D" path="res://assets/settings_ui/waterfall/background_terraces.png" id="2_background"]
 [ext_resource type="Texture2D" path="res://assets/settings_ui/waterfall/frame.png" id="3_frame"]
-[ext_resource type="FontFile" path="res://assets/fonts/TitanOne-Regular.ttf" id="4_title_font"]
-[ext_resource type="FontFile" path="res://assets/fonts/Roboto-Variable.ttf" id="5_body_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="4_title_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="5_body_font"]
 [ext_resource type="Texture2D" path="res://assets/settings_ui/waterfall/back.svg" id="6_back_icon"]
 [ext_resource type="Texture2D" path="res://assets/how_to_play_ui/library/frame.png" id="7_help_frame"]
 
@@ -19,7 +19,9 @@
 
 [ext_resource type="Script" path="res://how_to_play_panel.gd" id="13_help_layout"]
 
-[ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="14_help_title"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="14_help_title"]
+
+[ext_resource type="Theme" path="res://assets/fonts/antique/theme.tres" id="antique_theme"]
 
 [sub_resource type="StyleBoxFlat" id="HelpNumberCoin"]
 bg_color = Color(1, 0.741, 0.208, 1)
@@ -146,6 +148,7 @@ corner_radius_bottom_left = 18
 
 [sub_resource type="StyleBoxEmpty" id="InvisibleFocus"]
 
+
 [node name="Settings" type="Control"]
 texture_filter = 1
 layout_mode = 3
@@ -155,6 +158,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_settings")
+
+theme = ExtResource("antique_theme")
 
 [node name="Background" type="TextureRect" parent="."]
 layout_mode = 1

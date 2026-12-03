@@ -4,14 +4,14 @@ const MAIN_MENU_SCENE: String = "res://main_menu_tscn.tscn"
 const STORY_MODE_SCENE: String = "res://hero_story_video_player.tscn"
 const HERO_CARDS_MUSIC: String = "res://assets/audio/music/main_menu.ogg"
 const LevelCatalog = preload("res://level_catalog.gd")
-const TITLE_FONT = preload("res://assets/fonts/BreeSerif-Regular.ttf")
-const STORY_FONT = preload("res://assets/fonts/TitanOne-Regular.ttf")
+const TITLE_FONT = preload("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
+const STORY_FONT = preload("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
 const FRAME_ART = preload("res://assets/hero_cards_ui/heritage_village/frame.png")
 const TITLE_ART = preload("res://assets/hero_cards_ui/heritage_village/title_leaf_free.png")
 const CARD_ART = preload("res://assets/hero_cards_ui/heritage_village/card.png")
 const BACK_ART = preload("res://assets/hero_cards_ui/heritage_village/back_leaf_free.png")
 const STORY_ARROW = preload("res://assets/main_menu_pixel/responsive/selection_arrow.svg")
-const BODY_FONT = preload("res://assets/fonts/Roboto-Variable.ttf")
+const BODY_FONT = preload("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
 
 const GOLD := Color("F5B83B")
 const GOLD_LIGHT := Color("FFE09A")

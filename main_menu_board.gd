@@ -17,7 +17,7 @@ const TILE_COLORS: Array[Color] = [
 	Color("#F7E3C1"), Color("#ED6A62"), Color("#48B9A8"),
 	Color("#62A7F2"), Color("#F4C34F"),
 ]
-const BOARD_FONT: Font = preload("res://assets/fonts/Roboto-Variable.ttf")
+const BOARD_FONT: Font = preload("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
 const BOARD_DECORATIONS: Texture2D = preload("res://assets/main_menu_pixel/board_decorations_reference_v2.png")
 const ROW_DEPTHS: Array[float] = [0.0, 0.14, 0.30, 0.49, 0.72, 1.0]
 

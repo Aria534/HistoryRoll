@@ -1,13 +1,15 @@
 @tool
 extends Label
 
-# A colored bitmap font shared only by screen headings, never by body/button text.
-const HEADING_FONT: FontFile = preload("res://assets/fonts/storybook/heading.fnt")
+# Shared antique typeface; existing heading fitting and curved-title behavior are preserved.
+const HEADING_FONT: FontFile = preload("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
 
 @export_range(8, 180, 1) var maximum_font_size: int = 64:
 	set(value):
 		maximum_font_size = value
 		_queue_fit()
+
+@export var heading_color := Color("FFE0A0")
 
 var _fit_queued := false
 var _applying := false
@@ -42,10 +44,11 @@ func _fit_heading() -> void:
 		return
 	_applying = true
 	add_theme_font_override("font", HEADING_FONT)
-	# The atlas already contains the highlight, outline and drop shadow.
-	add_theme_color_override("font_color", Color.WHITE)
+	# Keep the antique heading legible against the existing colored banners.
+	add_theme_color_override("font_color", heading_color)
 	add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
-	add_theme_constant_override("outline_size", 0)
+	add_theme_color_override("font_outline_color", Color("44210D"))
+	add_theme_constant_override("outline_size", 2)
 	add_theme_constant_override("shadow_offset_x", 0)
 	add_theme_constant_override("shadow_offset_y", 0)
 	var available := size - get_theme_stylebox("normal").get_minimum_size()

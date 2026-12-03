@@ -1,11 +1,13 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 
-[ext_resource type="FontFile" path="res://assets/fonts/storybook/heading.fnt" id="heading_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="heading_font"]
 [ext_resource type="Script" path="res://storybook_heading.gd" id="heading_fit"]
 
 [ext_resource type="Script" path="res://hero_story_video_player.gd" id="1_script"]
-[ext_resource type="FontFile" path="res://assets/fonts/TitanOne-Regular.ttf" id="2_title"]
-[ext_resource type="FontFile" path="res://assets/fonts/Roboto-Variable.ttf" id="3_body"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="2_title"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="3_body"]
+
+[ext_resource type="Theme" path="res://assets/fonts/antique/theme.tres" id="antique_theme"]
 
 [sub_resource type="StyleBoxFlat" id="Style_control_button"]
 bg_color = Color(0.17, 0.075, 0.035, 0.92)
@@ -95,6 +97,7 @@ corner_radius_top_right = 7
 corner_radius_bottom_right = 7
 corner_radius_bottom_left = 7
 
+
 [node name="HeroStoryVideoPlayer" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -103,6 +106,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
+
+theme = ExtResource("antique_theme")
 
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 1

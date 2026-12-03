@@ -4,8 +4,8 @@ extends Control
 ## Game rules and progression remain owned by their existing gameplay systems.
 
 const DESIGN_SIZE := Vector2(1086, 1448)
-const TITLE_FONT = preload("res://assets/fonts/BreeSerif-Regular.ttf")
-const BODY_FONT = preload("res://assets/fonts/Roboto-Variable.ttf")
+const TITLE_FONT = preload("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
+const BODY_FONT = preload("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
 const CONFIRM_ART = preload("res://assets/how_to_play_ui/library/got_it.png")
 const BACK_ART = preload("res://assets/level_selection_pixel/parchment_forest/back.svg")
 const HINT_ART = preload("res://assets/level_selection_pixel/parchment_forest/icon_base.svg")

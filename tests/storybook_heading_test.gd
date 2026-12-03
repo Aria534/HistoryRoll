@@ -2,6 +2,7 @@ extends SceneTree
 
 const Heading = preload("res://storybook_heading.gd")
 const FONT: FontFile = preload("res://assets/fonts/storybook/heading.fnt")
+const ACTIVE_FONT: FontFile = preload("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
 const TARGETS := {
 	"level_selection.tscn": ["UIRoot/TitleBanner/TitleLabel", "UIRoot/HelpOverlay/Panel/Margin/Content/Heading"],
 	"settings.tscn": ["Title", "HowToPlayOverlay/HelpAspect/Canvas/Heading"],
@@ -43,7 +44,7 @@ func _run() -> void:
 			_check(label != null, filename + " keeps existing heading " + path)
 			if label != null:
 				var rounded_entry := filename == "player_name_entry.tscn"
-				var expected_font: Font = preload("res://assets/fonts/CherryBombOne-Regular.ttf") if rounded_entry else FONT
+				var expected_font: Font = ACTIVE_FONT
 				_check(label.get_theme_font("font") == expected_font, filename + " assigns its screen heading font")
 				_check(label.get_theme_constant("outline_size") == (6 if rounded_entry else 0), filename + " uses the outline appropriate to its heading font")
 		scene.free()
@@ -55,14 +56,14 @@ func _run() -> void:
 		label.text = title
 		for frame in 4:
 			await process_frame
-		var measured := FONT.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size"))
+		var measured := ACTIVE_FONT.get_string_size(title, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size"))
 		_check(measured.x <= label.size.x and measured.y <= label.size.y, "dynamic title fits: " + title)
-		_check(label.get_theme_font("font") == FONT, "dynamic title retains style: " + title)
+		_check(label.get_theme_font("font") == ACTIVE_FONT, "dynamic title retains style: " + title)
 	label.size = Vector2(180, 48)
 	label.text = "CHOOSE YOUR LEVEL"
 	for frame in 4:
 		await process_frame
-	var measured := FONT.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size"))
+	var measured := ACTIVE_FONT.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size"))
 	_check(measured.x <= 180 and measured.y <= 48, "resized title refits inside the smaller plaque")
 	label.queue_free()
 	await process_frame

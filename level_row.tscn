@@ -1,15 +1,18 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://level_row.gd" id="1_row"]
-[ext_resource type="FontFile" path="res://assets/fonts/CherryBombOne-Regular.ttf" id="2_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="2_font"]
 [ext_resource type="Texture2D" path="res://assets/level_selection_pixel/rounded_reference/padlock.svg" id="3_lock"]
 [ext_resource type="Shader" path="res://assets/level_selection_pixel/pixel_portraits/framed_portrait.gdshader" id="4_cutout"]
+
+[ext_resource type="Theme" path="res://assets/fonts/antique/theme.tres" id="antique_theme"]
 
 [sub_resource type="ShaderMaterial" id="Material_pixel_cutout"]
 resource_local_to_scene = true
 shader = ExtResource("4_cutout")
 
 [sub_resource type="StyleBoxEmpty" id="Style_empty"]
+
 
 [node name="LevelRow" type="Button"]
 custom_minimum_size = Vector2(0, 140)
@@ -23,6 +26,8 @@ theme_override_styles/focus = SubResource("Style_empty")
 script = ExtResource("1_row")
 use_embedded_artwork = true
 name_font_size = 48
+
+theme = ExtResource("antique_theme")
 
 [node name="Frame" type="TextureRect" parent="."]
 layout_mode = 1

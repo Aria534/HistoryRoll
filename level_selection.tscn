@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bi0rgtrdac8qr" path="res://level_selection.gd" id="1_level"]
 [ext_resource type="Texture2D" uid="uid://bwd2oyjmy4ulx" path="res://assets/level_selection_pixel/heritage_courtyard/background.png" id="2_background"]
 [ext_resource type="Texture2D" uid="uid://dsed8h1y1rn4w" path="res://assets/level_selection_pixel/rounded_reference/back.svg" id="3_back"]
-[ext_resource type="FontFile" uid="uid://be0coy4o0ujk2" path="res://assets/fonts/BreeSerif-Regular.ttf" id="4_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="4_font"]
 [ext_resource type="PackedScene" path="res://level_row.tscn" id="5_row"]
 [ext_resource type="Texture2D" uid="uid://crso6usgfeo1r" path="res://assets/level_selection_pixel/lapulapu.png" id="6_lapulapu"]
 [ext_resource type="Texture2D" uid="uid://cjs4rfbp0bdq1" path="res://assets/level_selection_pixel/bonifacio.png" id="7_bonifacio"]
@@ -18,13 +18,15 @@
 [ext_resource type="Texture2D" uid="uid://dj28v74vtnngw" path="res://assets/how_to_play_ui/library/got_it.png" id="17_b6sn7"]
 [ext_resource type="Script" uid="uid://dn7p550u6nijw" path="res://how_to_play_panel.gd" id="17_help_layout"]
 [ext_resource type="Texture2D" uid="uid://dvg655oabashr" path="res://assets/how_to_play_ui/library/frame.png" id="18_help_art"]
-[ext_resource type="FontFile" uid="uid://bnslflg5jdysq" path="res://assets/fonts/Roboto-Variable.ttf" id="19_help_body"]
-[ext_resource type="FontFile" uid="uid://p6c0dyc3ylgu" path="res://assets/fonts/CherryBombOne-Regular.ttf" id="20_round_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="19_help_body"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="20_round_font"]
 [ext_resource type="Script" uid="uid://1une6qq2i245" path="res://curved_title_label.gd" id="21_curve_label"]
 [ext_resource type="Shader" uid="uid://xkg7a4mrsawe" path="res://assets/level_selection_pixel/rounded_reference/curved_title.gdshader" id="22_curve_shader"]
 [ext_resource type="Texture2D" uid="uid://i0ofebakg1ap" path="res://assets/level_selection_pixel/parchment_forest/back.svg" id="23_i3sc1"]
 [ext_resource type="Script" uid="uid://657yc22t7gua" path="res://storybook_heading.gd" id="heading_fit"]
-[ext_resource type="FontFile" uid="uid://jsbmntew2g0p" path="res://assets/fonts/storybook/heading.fnt" id="heading_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="heading_font"]
+
+[ext_resource type="Theme" path="res://assets/fonts/antique/theme.tres" id="antique_theme"]
 
 [sub_resource type="AtlasTexture" id="SkyStrip"]
 atlas = ExtResource("2_background")
@@ -297,6 +299,7 @@ modulate_color = Color(1.1, 1.07, 1, 1)
 texture = ExtResource("14_help")
 modulate_color = Color(1.1, 1.07, 1, 1)
 
+
 [node name="LevelSelection" type="Control" unique_id=61055790]
 texture_filter = 1
 layout_mode = 3
@@ -306,6 +309,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_level")
+
+theme = ExtResource("antique_theme")
 
 [node name="SkyFill" type="TextureRect" parent="." unique_id=983715067]
 visible = false

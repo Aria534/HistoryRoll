@@ -1,9 +1,9 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://splash_screen.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/waterfront_reference/hero_header.png" id="2_logo"]
-[ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="3_title"]
-[ext_resource type="FontFile" path="res://assets/fonts/Roboto-Variable.ttf" id="4_body"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="3_title"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="4_body"]
 
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/waterfront_reference/background.png" id="5_background"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/loading_refinement/board.png" id="6_explorers"]
@@ -16,6 +16,9 @@
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/waterfront_reference/tagline_plate.svg" id="12_tagline"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/waterfront_reference/palace.png" id="13_castle"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/loading_refinement/dice.svg" id="14_dice"]
+
+
+[ext_resource type="Theme" path="res://assets/fonts/antique/theme.tres" id="antique_theme"]
 
 [sub_resource type="AtlasTexture" id="IntroLogoAtlas"]
 atlas = ExtResource("2_logo")
@@ -45,6 +48,7 @@ content_margin_top = 0.0
 content_margin_right = 0.0
 content_margin_bottom = 0.0
 
+
 [node name="SplashScreen" type="Control"]
 texture_filter = 2
 layout_mode = 3
@@ -54,6 +58,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
+
+theme = ExtResource("antique_theme")
 
 [node name="Background" type="TextureRect" parent="."]
 layout_mode = 1

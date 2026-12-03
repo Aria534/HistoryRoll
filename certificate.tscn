@@ -1,11 +1,11 @@
 [gd_scene load_steps=7 format=3]
 
-[ext_resource type="FontFile" path="res://assets/fonts/storybook/heading.fnt" id="heading_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="heading_font"]
 [ext_resource type="Script" path="res://storybook_heading.gd" id="heading_fit"]
 [ext_resource type="Script" path="res://certificate.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/player_identity/certificate_background.png" id="2_art"]
 [ext_resource type="Theme" path="res://assets/player_identity/identity_theme.tres" id="3_theme"]
-[ext_resource type="FontFile" path="res://assets/fonts/Lora-Italic.ttf" id="4_italic"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="4_italic"]
 [node name="Certificate" type="Control"]
 layout_mode = 1
 anchors_preset = 15
@@ -61,6 +61,7 @@ theme_override_constants/shadow_offset_y = 0
 texture_filter = 2
 script = ExtResource("heading_fit")
 maximum_font_size = 54
+
 
 
 [node name="CertifiesLabel" type="Label" parent="CertificateCanvas"]
@@ -123,6 +124,7 @@ theme_override_constants/shadow_offset_y = 0
 texture_filter = 2
 script = ExtResource("heading_fit")
 maximum_font_size = 64
+
 
 
 [node name="LegacyLabel" type="Label" parent="CertificateCanvas"]

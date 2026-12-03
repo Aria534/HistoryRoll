@@ -1,12 +1,14 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
-[ext_resource type="FontFile" path="res://assets/fonts/storybook/heading.fnt" id="heading_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="heading_font"]
 [ext_resource type="Script" path="res://storybook_heading.gd" id="heading_fit"]
 
 [ext_resource type="Script" path="res://story_mode.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/background/Dreamy Philippine Bay Boardwalk.png" id="2"]
-[ext_resource type="FontFile" path="res://assets/fonts/TitanOne-Regular.ttf" id="3"]
-[ext_resource type="FontFile" path="res://assets/fonts/Roboto-Variable.ttf" id="4"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="3"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="4"]
+
+[ext_resource type="Theme" path="res://assets/fonts/antique/theme.tres" id="antique_theme"]
 
 [sub_resource type="StyleBoxFlat" id="Subtitle"]
 bg_color = Color(0.01, 0.01, 0.012, 0.62)
@@ -60,6 +62,7 @@ length = 0.0
 [sub_resource type="AnimationLibrary" id="Library"]
 _data = {&"RESET": SubResource("Reset")}
 
+
 [node name="StoryPlayer" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -68,6 +71,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
+
+theme = ExtResource("antique_theme")
 
 [node name="BackgroundContainer" type="Control" parent="."]
 layout_mode = 1

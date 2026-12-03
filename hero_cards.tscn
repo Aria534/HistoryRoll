@@ -1,20 +1,23 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
-[ext_resource type="FontFile" path="res://assets/fonts/storybook/heading.fnt" id="heading_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="heading_font"]
 [ext_resource type="Script" path="res://curved_title_label.gd" id="heading_fit"]
 
 [ext_resource type="Script" path="res://hero_cards.gd" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/hero_cards_ui/heritage_village/background.png" id="2_background"]
-[ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="3_title_font"]
-[ext_resource type="FontFile" path="res://assets/fonts/Roboto-Variable.ttf" id="4_body_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="3_title_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="4_body_font"]
 
 [ext_resource type="Shader" path="res://assets/hero_cards_ui/heritage_village/title_curve.gdshader" id="7_curve"]
+
+[ext_resource type="Theme" path="res://assets/fonts/antique/theme.tres" id="antique_theme"]
 
 [sub_resource type="ShaderMaterial" id="HeroTitleCurve"]
 resource_local_to_scene = true
 shader = ExtResource("7_curve")
 shader_parameter/label_width = 900.0
 shader_parameter/curve_height = 28.0
+
 
 [node name="HeroCards" type="Control"]
 layout_mode = 3
@@ -24,6 +27,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_script")
+
+theme = ExtResource("antique_theme")
 
 [node name="Background" type="TextureRect" parent="."]
 layout_mode = 1

@@ -1,11 +1,11 @@
-[gd_scene load_steps=27 format=3 uid="uid://couyhgwqwj2h4"]
+[gd_scene load_steps=28 format=3 uid="uid://couyhgwqwj2h4"]
 
 [ext_resource type="Script" path="res://main_menu_tscn.gd" id="1_menu"]
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/celebration/background.png" id="2_background"]
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/forest_daylight/logo.png" id="3_logo"]
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/celebration/wooden_button.png" id="4_button"]
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/responsive/selection_arrow.svg" id="5_arrow"]
-[ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="6_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="6_font"]
 [ext_resource type="Script" path="res://main_menu_board.gd" id="7_board"]
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/forest_story/play.svg" id="8_play"]
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/forest_story/cards.svg" id="9_cards"]
@@ -16,6 +16,8 @@
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/celebration/progress_panel.svg" id="14_progress"]
 [ext_resource type="Texture2D" path="res://assets/gameplay_ui/forest_parchment/trophy.svg" id="15_trophy"]
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/celebration/star.svg" id="16_star"]
+
+[ext_resource type="Theme" path="res://assets/fonts/antique/theme.tres" id="antique_theme"]
 
 [sub_resource type="FontVariation" id="Font_pixel_bold"]
 base_font = ExtResource("6_font")
@@ -75,6 +77,7 @@ corner_radius_top_right = 6
 corner_radius_bottom_left = 6
 corner_radius_bottom_right = 6
 
+
 [node name="main_menu_tscn" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -84,6 +87,8 @@ grow_horizontal = 2
 grow_vertical = 2
 texture_filter = 2
 script = ExtResource("1_menu")
+
+theme = ExtResource("antique_theme")
 
 [node name="SkyFill" type="TextureRect" parent="."]
 visible = false

@@ -2,8 +2,8 @@ extends Control
 
 const MAIN_MENU_SCENE := "res://main_menu_tscn.tscn"
 const DEFAULT_SETTINGS_PATH := "user://historyroll_settings.cfg"
-const TITLE_FONT: FontFile = preload("res://assets/fonts/TitanOne-Regular.ttf")
-const BODY_FONT: FontFile = preload("res://assets/fonts/Roboto-Variable.ttf")
+const TITLE_FONT: FontFile = preload("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
+const BODY_FONT: FontFile = preload("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
 # All live controls share the artwork coordinate space; the panel never stretches.
 const SETTINGS_DESIGN_SIZE := Vector2(1086, 1448)
 const HowToPlayPanel = preload("res://how_to_play_panel.gd")

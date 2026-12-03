@@ -1,7 +1,7 @@
 extends Control
 
 const BoardRules = preload("res://board_rules.gd")
-const BOARD_FONT: FontFile = preload("res://assets/fonts/BreeSerif-Regular.ttf")
+const BOARD_FONT: FontFile = preload("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
 const SHIELD_ICON: Texture2D = preload("res://assets/gameplay_ui/forest_parchment/shield.svg")
 
 class BoardDie:
@@ -334,7 +334,7 @@ func _draw_tile_content(tile: int, tile_rect: Rect2) -> void:
 	if BoardRules.is_question_tile(board_config, tile):
 		var icon_size := clampi(int(minimum_side * 0.42), 20, 36)
 		var icon_position := tile_rect.position + Vector2(0.0, tile_rect.size.y * 0.72)
-		draw_string(ThemeDB.fallback_font, icon_position, "?", HORIZONTAL_ALIGNMENT_CENTER, tile_rect.size.x, icon_size, Color("#315A70"))
+		draw_string(BOARD_FONT, icon_position, "?", HORIZONTAL_ALIGNMENT_CENTER, tile_rect.size.x, icon_size, Color("#315A70"))
 	else:
 		var special_type := BoardRules.get_special_tile_type(board_config, tile)
 		if not special_type.is_empty():
