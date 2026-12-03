@@ -1,6 +1,7 @@
 extends SceneTree
 
 const FONT: FontFile = preload("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
+const TITLE_FONT: FontFile = preload("res://assets/fonts/vintage_headings/IMFeENsc28P.ttf")
 const FontLogo = preload("res://antique_logo.gd")
 const SCENES := [
 	"main_menu_tscn", "level_selection", "level_row", "settings", "hero_cards",
@@ -14,6 +15,7 @@ func _init() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
+	_check(TITLE_FONT.get_font_name().contains("FELL"), "screen headings use the licensed vintage font")
 	_check(FONT.get_font_name().contains("Uncial"), "the offline font is Uncial Antiqua")
 	for character: String in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789ñÑáéíóúÁÉÍÓÚ.,;:!?&'\"()/-+%":
 		_check(FONT.has_char(character.unicode_at(0)), "font covers required game character: " + character)
@@ -40,10 +42,10 @@ func _run() -> void:
 	print("Antique typography tests: %d passed, %d failed." % [passed, failed])
 	quit(0 if failed == 0 else 1)
 
-func _is_antique(font: Font) -> bool:
+func _is_antique(font: Font, expected: Font = FONT) -> bool:
 	if font is FontVariation:
-		return _is_antique((font as FontVariation).base_font)
-	return font != null and font.resource_path == FONT.resource_path
+		return _is_antique((font as FontVariation).base_font, expected)
+	return font != null and font.resource_path == expected.resource_path
 
 func _audit_fonts(node: Node, context: String) -> void:
 	var has_text := false
@@ -57,7 +59,11 @@ func _audit_fonts(node: Node, context: String) -> void:
 			# below also exercise actual inherited defaults.
 			if Engine.is_editor_hint() and not node.is_inside_tree() and not (node as Control).has_theme_font_override(key):
 				continue
-			_check(_is_antique((node as Control).get_theme_font(key)), context + "/" + str(node.name) + " uses antique " + key)
+			var is_heading := str(node.name) in ["WelcomeHeading", "HeroNameLabel", "LevelLabel", "ReactionTitle", "GreatJobLabel", "LevelCompletionTitle"]
+			if node.has_method("_fit_heading"):
+				is_heading = node.get("heading_font") == null
+			var expected: Font = TITLE_FONT if is_heading else FONT
+			_check(_is_antique((node as Control).get_theme_font(key), expected), context + "/" + str(node.name) + " retains its heading/body font role")
 	for child: Node in node.get_children():
 		_audit_fonts(child, context + "/" + str(node.name))
 
@@ -70,9 +76,11 @@ func _test_logo(design: int, dimensions: Vector2, expected_lines: int) -> void:
 		var lines := logo.get_lettering_layout()
 		_check(lines.size() == expected_lines, "logo design %d retains native lettering at %.1f scale" % [design, factor])
 		for line: Dictionary in lines:
-			var width := FONT.get_string_size(line.text, HORIZONTAL_ALIGNMENT_LEFT, -1, line.font_size).x
-			_check(width <= line.box.size.x and FONT.get_height(line.font_size) <= line.box.size.y, "logo line fits " + line.text)
+			var line_font: Font = line.font
+			var width := line_font.get_string_size(line.text, HORIZONTAL_ALIGNMENT_LEFT, -1, line.font_size).x
+			_check(width <= line.box.size.x and line_font.get_height(line.font_size) <= line.box.size.y, "logo line fits " + line.text)
 			_check(Rect2(Vector2.ZERO, logo.size).encloses(line.box), "logo text area stays inside artwork")
+			_check(_is_antique(line_font, FONT if line.text == "Snake & Ladder" else TITLE_FONT), "logo keeps title and subtitle font roles distinct")
 	logo.free()
 
 func _test_resized_level_rows() -> void:

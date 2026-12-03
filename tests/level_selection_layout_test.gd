@@ -61,7 +61,7 @@ func _test_viewport(viewport_size: Vector2i, capture_name: String) -> void:
 	_check(_rect_is_inside(screen.title_banner.get_global_rect(), viewport_size), "%s title banner stays on-screen" % size_label)
 	var title_label: Label = screen.title_banner.get_node("TitleLabel")
 	var title_art := screen.title_banner.texture as AtlasTexture
-	_check(title_label.get_theme_font("font").resource_path.ends_with("antique/UncialAntiqua-Regular.ttf"), "%s title uses the shared antique font" % size_label)
+	_check(title_label.get_theme_font("font").resource_path.ends_with("vintage_headings/IMFeENsc28P.ttf"), "%s title uses the shared vintage display font" % size_label)
 	_check(title_label.get_theme_font("font").get_string_size(title_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, title_label.get_theme_font_size("font_size")).x <= title_label.size.x, "%s title lettering fits its plaque" % size_label)
 	_check(title_label.visible and title_label.text == "CHOOSE YOUR LEVEL", "%s reference crest uses one visible storybook heading" % size_label)
 	_check(title_art != null and title_art.region == Rect2(Vector2.ZERO, title_art.atlas.get_size()), "%s title atlas includes the complete book and banner artwork" % size_label)
