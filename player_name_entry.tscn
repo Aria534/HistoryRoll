@@ -10,6 +10,8 @@
 
 [ext_resource type="Shader" path="res://assets/level_selection_pixel/rounded_reference/curved_title.gdshader" id="8_curve"]
 
+[ext_resource type="Script" path="res://curved_title_label.gd" id="heading_fit"]
+
 [sub_resource type="ShaderMaterial" id="NameTitleCurve"]
 resource_local_to_scene = true
 shader = ExtResource("8_curve")
@@ -118,7 +120,7 @@ material = SubResource("NameTitleCurve")
 unique_name_in_owner = true
 layout_mode = 2
 custom_minimum_size = Vector2(0, 148)
-theme_override_font_sizes/font_size = 70
+theme_override_font_sizes/font_size = 64
 theme_override_fonts/font = ExtResource("4_font")
 theme_override_colors/font_color = Color(1, 0.95, 0.8, 1)
 theme_override_colors/font_outline_color = Color(0.20, 0.035, 0.005, 1)
@@ -130,6 +132,10 @@ text = "ENTER YOUR NAME"
 horizontal_alignment = 1
 vertical_alignment = 1
 mouse_filter = 2
+
+script = ExtResource("heading_fit")
+maximum_font_size = 64
+curve_height = 36.0
 
 [node name="Subtitle" type="Label" parent="Presentation/Form"]
 unique_name_in_owner = true
