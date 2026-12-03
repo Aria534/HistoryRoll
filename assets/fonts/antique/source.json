@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-03",
+  "scope": "All editable game text, screen headings, buttons, level/hero names, board numbers, story UI and loading-logo lettering.",
+  "typeface": "Uncial Antiqua",
+  "font_match": "Closest selected licensed face after visual comparison; the exact typeface in the supplied letter sheet was not identified. Original colors and layouts are retained except for fitting text.",
+  "font_source": "https://github.com/google/fonts/tree/main/ofl/uncialantiqua",
+  "license": "SIL Open Font License 1.1; OFL.txt included unchanged.",
+  "font_sha256": "33a5128b59d1c95d4f3788164f4ab3a1196f0a982263cb2cd278c47418366766",
+  "font_file_copied_unchanged": true,
+  "assets": {
+    "rows_blank.png": {
+      "width": 1254,
+      "height": 1254,
+      "sha256": "9c96d23bf7dbd164e32f8009729c1c1a4d55d5045e4deff5552bf58f26d39df3",
+      "tool": "Built-in image_gen",
+      "copied_unchanged": true,
+      "prompt": "Use case: precise-object-edit. Edit the provided existing HistoryRoll LEVEL ROW ATLAS PNG. Remove ONLY all six sets of baked lettering: every occurrence of LEVEL, the level digits/hyphens and every hero name. Reconstruct matching smooth cream/gold parchment behind the removed text. Preserve ALL six rows, all six left portrait panels and their faces, every gold/brown beveled frame and border, orange swirl ornaments on the right, spacing, proportions, row positions, overall square canvas, colors and transparent background. Do not add any words, digits, symbols, locks, portraits, extra rows or new ornaments. This asset will receive real editable GDScript Label text afterwards, so ALL lettering must be gone. Retain the original six-row layout accurately, with unchanged framing and no cropped row ends. Actual transparent alpha outside and between the six isolated row silhouettes; no black or white matte. Do not redesign or recolor anything.",
+      "source_image": "assets/level_selection_pixel/faithful_reference/rows.png",
+      "saved_path": "res://assets/fonts/antique/rows_blank.png"
+    },
+    "hero_header_blank.png": {
+      "width": 1448,
+      "height": 1086,
+      "sha256": "bb0953901e3836fd9f39b0f763904ce5ef99bd5c6a3cb50e37b23241958a0ce6",
+      "tool": "Built-in image_gen",
+      "copied_unchanged": true,
+      "prompt": "Use case: precise-object-edit. Edit the provided existing transparent HistoryRoll loading-screen hero header. Remove ONLY the two baked text strings: HISTORYROLL and Snake & Ladder. Reconstruct the clean cream/gold parchment beneath those letters and their shadows/outlines. Preserve every one of the six Filipino hero portraits, their faces, poses, outfits, proportions and exact positions; retain the ornate gold scroll silhouette, all gold trim/curlicues, both white dice, lighting, original colors, landscape 4:3 canvas and transparent exterior. The central main title area and the smaller subtitle area must be completely blank for real editable font rendering in Godot. Do not add letters, symbols, new ornaments, people, a new logo or scenery. Keep all outlines and transparent alpha edges intact. Do not crop or resize the composition. No text anywhere in this image; the two dice are graphics and must stay.",
+      "source_image": "assets/splash_ui/hero_board/waterfront_reference/hero_header.png",
+      "saved_path": "res://assets/fonts/antique/hero_header_blank.png"
+    },
+    "board_blank.png": {
+      "width": 1536,
+      "height": 1024,
+      "sha256": "91722a9e7702c69ed12de41ea8c59a11d85f3c0fd350bbe2f60a7498fdcb46c4",
+      "tool": "Built-in image_gen",
+      "copied_unchanged": true,
+      "prompt": "EDIT TARGET: existing transparent loading-screen winding board artwork. Remove ONLY the letters START from the tilted little wooden sign at lower left. Reconstruct continuous natural orange-brown wood surface inside that same sign, keeping every gold border, screw, grass overlap, sign post and sign angle. Preserve all original tile faces, seams, winding path, grass, both cartoon snakes and scenery exactly in the same 1536x1024 positions. Do not add tile numbers, letters or any other text. Do not redraw or move anything. Preserve the original transparent background and alpha. This blank sign will get native game-font lettering. Output 1536x1024 RGBA.",
+      "source_image": "assets/splash_ui/hero_board/loading_refinement/board.png",
+      "saved_path": "res://assets/fonts/antique/board_blank.png"
+    },
+    "certificate_blank.png": {
+      "width": 1536,
+      "height": 1024,
+      "sha256": "a2ff8811e84361c80ad4793a6ca8564f725af9a22aa3096e2701f1a4cc840e8c",
+      "tool": "Built-in image_gen",
+      "copied_unchanged": true,
+      "prompt": "EDIT TARGET: the attached existing HistoryRoll certificate background. Make an extremely narrow text-removal edit for a Godot typography migration. Remove ONLY the word HistoryRoll on the small red plaque at the top center, replacing the letter pixels naturally with the same red plaque material. Keep the red plaque empty so the game can draw a new licensed font there. Preserve precisely the six sepia portraits, the book, die, gold ornament, flags, parchment, border, lower medallion and all scenery. Preserve original 1536x1024 composition, colors and details. No new wording or extra objects. Output a complete matching 1536x1024 image.",
+      "source_image": "assets/player_identity/certificate_background.png",
+      "saved_path": "res://assets/fonts/antique/certificate_blank.png"
+    }
+  },
+  "verification": {
+    "status": "Completed",
+    "engine": "Godot 4.7.1 stable, OpenGL Compatibility, Windows",
+    "test_suites": [
+      {
+        "suite": "antique_typography_test",
+        "passed": 289,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "antique_typography_test_editor",
+        "passed": 446,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "main_menu_redesign_test",
+        "passed": 749,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "level_selection_layout_test",
+        "passed": 1369,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "level_selection_test",
+        "passed": 97,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "settings_design_test",
+        "passed": 303,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "how_to_play_design_test",
+        "passed": 1375,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "how_to_play_design_test_editor",
+        "passed": 59,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "storybook_heading_test",
+        "passed": 226,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "hero_cards_design_test",
+        "passed": 453,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "gameplay_redesign_layout_test",
+        "passed": 772,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "splash_screen_test",
+        "passed": 1229,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "player_identity_test",
+        "passed": 189,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "player_identity_test_editor",
+        "passed": 6,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "level_completion_test",
+        "passed": 558,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "answer_review_test",
+        "passed": 223,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "hero_reaction_skin_test",
+        "passed": 531,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "hero_story_video_player_test",
+        "passed": 206,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "story_mode_cinematic_test",
+        "passed": 353,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "question_first_redesign_test",
+        "passed": 115,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "question_popup_test",
+        "passed": 12,
+        "failed": 0,
+        "script_or_parse_errors": false
+      },
+      {
+        "suite": "score_hero_progress_test",
+        "passed": 26,
+        "failed": 0,
+        "script_or_parse_errors": false
+      }
+    ],
+    "runtime_checks_passed": 9075,
+    "editor_checks_passed": 511,
+    "failed_checks": 0,
+    "core_scripts_and_actual_save_hashes_unchanged": {
+      "C:\\Users\\user\\Downloads\\history-roll\\progress_manager.gd": true,
+      "C:\\Users\\user\\Downloads\\history-roll\\level_catalog.gd": true,
+      "C:\\Users\\user\\Downloads\\history-roll\\hero_database.gd": true,
+      "C:\\Users\\user\\Downloads\\history-roll\\story_data.gd": true,
+      "C:\\Users\\user\\Downloads\\history-roll\\quiz_question_bank.gd": true,
+      "C:\\Users\\user\\Downloads\\history-roll\\quiz_session.gd": true,
+      "C:\\Users\\user\\Downloads\\history-roll\\board_rules.gd": true,
+      "C:\\Users\\user\\Downloads\\history-roll\\dice_roller.gd": true,
+      "C:\\Users\\user\\Downloads\\history-roll\\audio_manager.gd": true,
+      "C:\\Users\\user\\AppData\\Roaming\\Godot\\app_userdata\\HistoryRoll\\historyroll_progress.json": true,
+      "C:\\Users\\user\\AppData\\Roaming\\Godot\\app_userdata\\HistoryRoll\\historyroll_settings.cfg": true
+    },
+    "scene_node_names_and_hierarchies_unchanged": true,
+    "autoloads_unchanged": true,
+    "portrait_sizes_visually_reviewed": [
+      "1024x1536",
+      "720x1280",
+      "442x663"
+    ],
+    "physical_android_tested": false,
+    "known_environment_issue": "The existing external text editor configuration reports fallback-to-internal-editor messages on Editor startup. No script or scene parse errors remain in the final runs."
+  },
+  "files_modified": [
+    "assets/gameplay_ui/forest_parchment/roll_font.tres",
+    "assets/player_identity/identity_theme.tres",
+    "assets/player_identity/rounded_entry/entry_theme.tres",
+    "assets/splash_ui/hero_board/tile_font.tres",
+    "board_view.gd",
+    "certificate.gd",
+    "certificate.tscn",
+    "character_unlock.tscn",
+    "gameplay_placeholder.tscn",
+    "hero_cards.gd",
+    "hero_cards.tscn",
+    "hero_reaction_skin.gd",
+    "hero_story_video_player.tscn",
+    "how_to_play_panel.gd",
+    "level_row.gd",
+    "level_row.tscn",
+    "level_selection.tscn",
+    "main_menu_board.gd",
+    "main_menu_tscn.tscn",
+    "player_name_entry.tscn",
+    "project.godot",
+    "settings.gd",
+    "settings.tscn",
+    "splash_board_art.gd",
+    "splash_screen.tscn",
+    "story_mode.tscn",
+    "storybook_heading.gd",
+    "tests/level_selection_layout_test.gd",
+    "tests/level_selection_test.gd",
+    "tests/splash_screen_test.gd",
+    "tests/storybook_heading_test.gd"
+  ],
+  "files_created": [
+    "antique_logo.gd",
+    "antique_logo.gd.uid",
+    "assets/fonts/antique/OFL.txt",
+    "assets/fonts/antique/UncialAntiqua-Regular.ttf",
+    "assets/fonts/antique/UncialAntiqua-Regular.ttf.import",
+    "assets/fonts/antique/board_blank.png",
+    "assets/fonts/antique/board_blank.png.import",
+    "assets/fonts/antique/certificate_blank.png",
+    "assets/fonts/antique/certificate_blank.png.import",
+    "assets/fonts/antique/hero_header_blank.png",
+    "assets/fonts/antique/hero_header_blank.png.import",
+    "assets/fonts/antique/rows_blank.png",
+    "assets/fonts/antique/rows_blank.png.import",
+    "assets/fonts/antique/source.json",
+    "assets/fonts/antique/theme.tres",
+    "tests/antique_typography_test.gd",
+    "tests/antique_typography_test.gd.uid"
+  ],
+  "limitations": [
+    "The reference typeface was not identified exactly; Uncial Antiqua is a licensed visual approximation.",
+    "Text already encoded into existing story video footage is unchanged. Game subtitle controls and story UI use the new font.",
+    "No physical Android device test was performed."
+  ],
+  "manual_verification": [
+    "Open the project and allow Godot to import the bundled font/assets.",
+    "Run F5, wait for the existing loading sequence, and check Main Menu, Name Entry, Level Selection, Settings/How to Play and Hero Cards.",
+    "Play a level, submit an answer, roll the die and check the score popup, results and answer review. No Inspector setup is required."
+  ]
+}
