@@ -1,12 +1,12 @@
-[gd_scene load_steps=22 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://splash_screen.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/fonts/antique/hero_header_blank.png" id="2_logo"]
-[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="3_title"]
-[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="4_body"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/clean_reference/hero_header.png" id="2_logo"]
+[ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="3_title"]
+[ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="4_body"]
 
-[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/waterfront_reference/background.png" id="5_background"]
-[ext_resource type="Texture2D" path="res://assets/fonts/antique/board_blank.png" id="6_explorers"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/clean_reference/background.png" id="5_background"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/clean_reference/board.png" id="6_explorers"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/subject_banner.svg" id="7_subject"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/discovery/loading_banner.svg" id="8_loading"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/bar_track.svg" id="9_track"]
@@ -14,16 +14,17 @@
 
 [ext_resource type="Script" path="res://splash_board_art.gd" id="11_board"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/waterfront_reference/tagline_plate.svg" id="12_tagline"]
-[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/waterfront_reference/palace.png" id="13_castle"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/clean_reference/palace.png" id="13_castle"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/loading_refinement/dice.svg" id="14_dice"]
 
 [ext_resource type="Script" path="res://antique_logo.gd" id="14_logo_font"]
 
 [ext_resource type="Theme" path="res://assets/fonts/antique/theme.tres" id="antique_theme"]
+[ext_resource type="FontVariation" path="res://assets/fonts/Nunito-ExtraBold.tres" id="tagline_font"]
 
 [sub_resource type="AtlasTexture" id="IntroLogoAtlas"]
 atlas = ExtResource("2_logo")
-region = Rect2(0, 0, 1448, 1086)
+region = Rect2(0, 0, 1536, 1024)
 
 [sub_resource type="AtlasTexture" id="IntroExplorersAtlas"]
 atlas = ExtResource("6_explorers")
@@ -110,6 +111,7 @@ texture = SubResource("IntroLogoAtlas")
 expand_mode = 1
 stretch_mode = 5
 script = ExtResource("14_logo_font")
+design = 2
 
 [node name="Tagline" type="Label" parent="Presentation"]
 layout_mode = 1
@@ -123,8 +125,8 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.95, 0.78, 1)
 theme_override_colors/font_outline_color = Color(0.27, 0.07, 0.015, 1)
 theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("3_title")
-theme_override_font_sizes/font_size = 38
+theme_override_fonts/font = ExtResource("tagline_font")
+theme_override_font_sizes/font_size = 46
 text = "LEARN • PLAY • DISCOVER"
 horizontal_alignment = 1
 theme_override_styles/normal = SubResource("TaglinePlate")

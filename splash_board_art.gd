@@ -5,16 +5,16 @@ extends TextureRect
 # Keep the existing road coordinates; scenery and die scale with this artwork.
 const ART_SIZE := Vector2(1536.0, 1024.0)
 const ROAD_TOP := 235.0
-const NUMBER_FONT := preload("res://assets/splash_ui/hero_board/tile_font.tres")
+const NUMBER_FONT := preload("res://assets/splash_ui/hero_board/clean_reference/tile_font.tres")
 const LADDER_TEXTURE := preload("res://assets/splash_ui/hero_board/natural_ladder.png")
 const LADDER_REGION := Rect2(48, 74, 628, 2031)
-# Reuse the Castle node for the reference's waterfront building and reflection.
-const CASTLE_RECT := Rect2(0, -110, 1000, 333.333333)
+# Reuse the Castle node for the upright building grounded on the garden lawn.
+const CASTLE_RECT := Rect2(158, -189, 1220, 406.666667)
 const DICE_RECT := Rect2(1410, 920, 132, 132)
 # Both ends rest within numbered road faces, away from the centered lettering.
 const LADDER_PLACEMENTS := [
-	{"bottom": Vector2(510, 850), "top": Vector2(570, 620), "width": 86.0},
-	{"bottom": Vector2(925, 850), "top": Vector2(995, 620), "width": 86.0},
+	{"bottom": Vector2(510, 850), "top": Vector2(570, 620), "width": 70.0},
+	{"bottom": Vector2(925, 850), "top": Vector2(995, 620), "width": 70.0},
 ]
 # Usable stone-top outlines in START-to-gate order. Keep lettering clear
 # of the snake and START sign; both right bends have visible divider seams.
@@ -206,7 +206,7 @@ func _draw() -> void:
 
 func _draw_start_sign(origin: Vector2, factor: float) -> void:
 	var word := "START"
-	var font_size := 35
+	var font_size := 52
 	var width := _number_font.get_string_size(word, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 	draw_set_transform(origin + Vector2(124, 884) * factor, deg_to_rad(-12.0), Vector2.ONE * factor)
 	var baseline := Vector2(-width * 0.5, (_number_font.get_ascent(font_size) - _number_font.get_descent(font_size)) * 0.5)

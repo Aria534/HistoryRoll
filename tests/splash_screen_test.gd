@@ -76,7 +76,7 @@ func _test_layout(viewport_size: Vector2i) -> void:
 	if not board_loaded:
 		await _dispose(fixture)
 		return
-	_check(_texture_path(splash.logo.texture).ends_with("/fonts/antique/hero_header_blank.png"), "%s uses the six-hero HistoryRoll header" % label)
+	_check(_texture_path(splash.logo.texture).ends_with("/splash_ui/hero_board/clean_reference/hero_header.png"), "%s uses the six-hero HistoryRoll header" % label)
 	var logo_lines: Array[Dictionary] = splash.logo.get_lettering_layout()
 	_check(logo_lines.size() == 2, "%s loading logo draws its two native antique text lines" % label)
 	for line: Dictionary in logo_lines:
@@ -84,8 +84,8 @@ func _test_layout(viewport_size: Vector2i) -> void:
 		var measured := font.get_string_size(line.text, HORIZONTAL_ALIGNMENT_LEFT, -1, line.font_size)
 		_check(measured.x <= line.box.size.x and font.get_height(line.font_size) <= line.box.size.y, "%s loading logo fits %s" % [label, line.text])
 		_check(Rect2(Vector2.ZERO, splash.logo.size).encloses(line.box), "%s loading logo keeps lettering inside its artwork" % label)
-	_check(_texture_path(splash.explorers.texture).ends_with("/fonts/antique/board_blank.png"), "%s uses the separate grounded stone-path artwork" % label)
-	_check(splash.get_node("Background").texture.resource_path.ends_with("/splash_ui/hero_board/waterfront_reference/background.png"), "%s uses the matching waterfront garden scenery" % label)
+	_check(_texture_path(splash.explorers.texture).ends_with("/splash_ui/hero_board/clean_reference/board.png"), "%s uses the separate grounded stone-path artwork" % label)
+	_check(splash.get_node("Background").texture.resource_path.ends_with("/splash_ui/hero_board/clean_reference/background.png"), "%s uses the matching clear-sky garden scenery" % label)
 	_check(not splash.get_node("GlowBottom").visible, "%s retired gradient decoration is hidden" % label)
 	_check(splash.loading_bar.value == 100.0 and not splash.loading_bar.show_percentage, "%s actual menu load fills the yellow bar without a percentage overlay" % label)
 	_check(splash.tagline.text == "LEARN • PLAY • DISCOVER", "%s tagline matches the reference" % label)
@@ -107,15 +107,18 @@ func _test_layout(viewport_size: Vector2i) -> void:
 	_check(splash.subject.get_global_rect().end.y < road_top, "%s numbered road stays below the captions" % label)
 	var castle := splash.explorers.get_node("Castle") as TextureRect
 	var dice := splash.explorers.get_node("Dice") as TextureRect
-	_check(_visible_inside(castle, viewport_size), "%s waterfront building fits inside the portrait viewport" % label)
-	_check(castle.show_behind_parent and is_equal_approx(castle.size.aspect(), castle.texture.get_size().aspect()), "%s waterfront building stays behind the road without stretching" % label)
-	_check(castle.get_global_rect().position.y > splash.subject.get_global_rect().end.y, "%s waterfront building clears the caption banners" % label)
-	_check(_visible_inside(dice, viewport_size) and dice.get_global_rect().end.y < splash.loading_bar.position.y, "%s die remains visible above the loading bar" % label)
+	_check(_visible_inside(castle, viewport_size), "%s grounded building fits inside the portrait viewport" % label)
+	_check(absf(castle.get_global_rect().get_center().x - splash.explorers.get_global_rect().get_center().x) < 1.0, "%s palace is centered behind the winding road" % label)
+	_check(castle.show_behind_parent and is_equal_approx(castle.size.aspect(), castle.texture.get_size().aspect()), "%s grounded building stays behind the road without stretching" % label)
+	_check(castle.get_global_rect().position.y > splash.subject.get_global_rect().end.y, "%s grounded building clears the caption banners" % label)
+	_check(_visible_inside(dice, viewport_size) and dice.get_global_rect().end.y < splash.loading_bar.position.y, "%s separate die stays visible above the loading bar" % label)
 	_check(castle.mouse_filter == Control.MOUSE_FILTER_IGNORE and dice.mouse_filter == Control.MOUSE_FILTER_IGNORE, "%s decorations preserve touch and mouse input" % label)
 	_test_board_numbers(splash.explorers, label)
 	_check(splash.explorers.get_global_rect().end.y < splash.loading_bar.position.y, "%s winding board remains above the progress bar" % label)
 	_check(splash.loading_bar.is_visible_in_tree(), "%s progress bar remains visible without the caption banner" % label)
 	var frame := splash.get_node("Presentation/LoadingBarFrame") as TextureRect
+	_check(frame.get_global_rect().position.y - splash.explorers.get_global_rect().end.y <= frame.size.y, "%s loading bar stays close to the compact board" % label)
+	_check(splash.explorers.size.x >= viewport_size.x * 0.90, "%s winding board fills the available portrait width" % label)
 	_check(frame.get_global_rect().encloses(splash.loading_bar.get_global_rect()), "%s progress fill stays inside its white/brown frame" % label)
 	await RenderingServer.frame_post_draw
 	var capture: Image = fixture.viewport.get_texture().get_image()

@@ -195,30 +195,33 @@ func _update_layout() -> void:
 	# Fit the reference from the available portrait height, preserving each asset's
 	# aspect ratio while reserving room for the complete road and loading controls.
 	var factor := safe.size.x / 1086.0
-	var board_width := 960.0 * factor
+	var board_width := 1120.0 * factor
 	var board_scale := board_width / BoardArtwork.ART_SIZE.x
 	var palace_to_road := (BoardArtwork.ROAD_TOP - BoardArtwork.CASTLE_RECT.position.y) * board_scale
 	var road_height := (BoardArtwork.ART_SIZE.y - BoardArtwork.ROAD_TOP) * board_scale
 	var bar_height := maxf(18.0, 46.0 * factor)
-	var other_height := 220.0 * factor + palace_to_road + road_height + bar_height
+	var other_height := 176.0 * factor + palace_to_road + road_height + bar_height
 	var logo_texture_size := logo.texture.get_size()
 	var logo_fit := minf(950.0 * factor / logo_texture_size.x,
 		maxf(1.0, safe.size.y - other_height) / logo_texture_size.y)
 	logo.size = logo_texture_size * logo_fit
-	var free_height := maxf(0.0, safe.size.y - logo.size.y - other_height)
-	var top := safe.position.y + free_height * 0.25
+	# Match the scenery horizon on tall phones while keeping the complete stack
+	# inside the safe area. The palace now stands on grass, without a reflection.
+	var latest_top := maxf(safe.position.y, safe.end.y - logo.size.y - other_height)
+	var desired_top := size.y * 0.60 - logo.size.y - 148.0 * factor - palace_to_road
+	var top := clampf(desired_top, safe.position.y, latest_top)
 	var center_x := safe.get_center().x
 	logo.position = Vector2(center_x - logo.size.x * 0.5, top)
-	tagline.position = Vector2(center_x - 700.0 * factor * 0.5, logo.position.y + logo.size.y + 6.0 * factor)
-	tagline.size = Vector2(700.0, 58.0) * factor
-	_fit_caption(tagline, 46.0 * factor)
-	subject_banner.position = Vector2(center_x - 800.0 * factor * 0.5, tagline.position.y + tagline.size.y + 10.0 * factor)
-	subject_banner.size = Vector2(800.0, 60.0) * factor
+	tagline.position = Vector2(center_x - 830.0 * factor * 0.5, logo.position.y + logo.size.y + 6.0 * factor)
+	tagline.size = Vector2(830.0, 68.0) * factor
+	_fit_caption(tagline, 52.0 * factor)
+	subject_banner.position = Vector2(center_x - 980.0 * factor * 0.5, tagline.position.y + tagline.size.y + 8.0 * factor)
+	subject_banner.size = Vector2(980.0, 64.0) * factor
 	subject.position = subject_banner.position + Vector2(subject_banner.size.x * 0.03, 0.0)
 	subject.size = subject_banner.size * Vector2(0.94, 1.0)
 	_fit_caption(subject, 40.0 * factor)
 	# Keep the existing Explorers and Castle names for scene/script compatibility.
-	var palace_top := subject_banner.position.y + subject_banner.size.y + 14.0 * factor
+	var palace_top := subject_banner.position.y + subject_banner.size.y + 2.0 * factor
 	explorers.size = Vector2(board_width, BoardArtwork.ART_SIZE.y * board_scale)
 	explorers.position = Vector2(center_x - board_width * 0.5,
 		palace_top - BoardArtwork.CASTLE_RECT.position.y * board_scale)

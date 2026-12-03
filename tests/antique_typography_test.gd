@@ -42,6 +42,7 @@ func _run() -> void:
 		scene.free()
 	_test_logo(0, Vector2(1448, 1086), 2)
 	_test_logo(1, Vector2(1536, 1024), 1)
+	_test_logo(2, Vector2(1536, 1024), 2)
 	_test_resized_level_rows()
 	if Engine.is_editor_hint():
 		await _capture_editor()
@@ -72,6 +73,8 @@ func _audit_fonts(node: Node, context: String) -> void:
 			# Name Entry deliberately restores its original rounded local theme.
 			if context.begins_with("player_name_entry") or context.begins_with("editor/player_name_entry"):
 				expected = NAME_ENTRY_FONT
+			if context.begins_with("splash_screen"):
+				expected = load("res://assets/fonts/Nunito-Variable.ttf") if node.name == "Tagline" else FontLogo.REFERENCE_FONT
 			_check(_is_antique((node as Control).get_theme_font(key), expected), context + "/" + str(node.name) + " retains its heading/body font role")
 	for child: Node in node.get_children():
 		_audit_fonts(child, context + "/" + str(node.name))
@@ -79,7 +82,7 @@ func _audit_fonts(node: Node, context: String) -> void:
 func _test_logo(design: int, dimensions: Vector2, expected_lines: int) -> void:
 	var logo := FontLogo.new()
 	logo.design = design
-	logo.texture = load("res://assets/fonts/antique/hero_header_blank.png" if design == 0 else "res://assets/fonts/antique/certificate_blank.png")
+	logo.texture = load("res://assets/splash_ui/hero_board/clean_reference/hero_header.png" if design == 2 else ("res://assets/fonts/antique/hero_header_blank.png" if design == 0 else "res://assets/fonts/antique/certificate_blank.png"))
 	for factor: float in [1.0, 0.5, 0.3]:
 		logo.size = dimensions * factor
 		var lines := logo.get_lettering_layout()
@@ -89,7 +92,7 @@ func _test_logo(design: int, dimensions: Vector2, expected_lines: int) -> void:
 			var width := line_font.get_string_size(line.text, HORIZONTAL_ALIGNMENT_LEFT, -1, line.font_size).x
 			_check(width <= line.box.size.x and line_font.get_height(line.font_size) <= line.box.size.y, "logo line fits " + line.text)
 			_check(Rect2(Vector2.ZERO, logo.size).encloses(line.box), "logo text area stays inside artwork")
-			_check(_is_antique(line_font, FONT if line.text == "Snake & Ladder" else TITLE_FONT), "logo keeps title and subtitle font roles distinct")
+			_check(_is_antique(line_font, FontLogo.REFERENCE_FONT if design == 2 else (FONT if line.text == "Snake & Ladder" else TITLE_FONT)), "logo keeps title and subtitle font roles distinct")
 	logo.free()
 
 func _test_resized_level_rows() -> void:
