@@ -81,10 +81,10 @@ func _apply_responsive_layout() -> void:
 	_fit_progress_label(heroes_label, 39.0 * ui_scale)
 	hero_segments.add_theme_constant_override("separation", maxi(1, roundi(3.0 * ui_scale)))
 	# With the title hidden, let larger signs occupy the upper-middle menu area.
-	var button_size := Vector2(624.0, 124.8) * ui_scale
+	var button_size := Vector2(624.0, 144.0) * ui_scale
 	button_size.y = maxf(button_size.y, 44.0)
-	var button_top := top + 250.0 * ui_scale + extra_height * 0.16
-	var button_pitch := 152.0 * ui_scale + extra_height * 0.035
+	var button_top := top + 200.0 * ui_scale + extra_height * 0.16
+	var button_pitch := 172.0 * ui_scale + extra_height * 0.035
 	var buttons: Array[TextureButton] = [start_button, hero_cards_button, settings_button, quit_button]
 	for index: int in buttons.size():
 		var button := buttons[index]

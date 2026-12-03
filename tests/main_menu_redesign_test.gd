@@ -105,6 +105,9 @@ func _test_main_menu_viewport(viewport_size: Vector2i) -> void:
 		_check(icon.texture_filter == CanvasItem.TEXTURE_FILTER_LINEAR, "%s button %d icon keeps smooth readable outlines" % [label, index + 1])
 		_check(icon.get_global_rect().size.x >= (24.0 if viewport_size.x < 720 else 48.0) and icon.get_global_rect().size.y >= (24.0 if viewport_size.x < 720 else 48.0), "%s button %d icon has a clearly visible display area" % [label, index + 1])
 		_check(icon.get_global_rect().end.x < caption.get_global_rect().position.x, "%s button %d icon and lettering do not overlap" % [label, index + 1])
+		var icon_rect := icon.get_global_rect()
+		_check(icon_rect.position.y >= rect.position.y + rect.size.y * 0.18 and icon_rect.end.y <= rect.end.y - rect.size.y * 0.18, "%s button %d icon has top and bottom padding" % [label, index + 1])
+		_check(rect.size.y >= rect.size.x * 0.23, "%s button %d has roomier wooden-sign height" % [label, index + 1])
 		if index > 0:
 			var current_gap := rect.position.y - previous_rect.end.y
 			if gap < 0.0:
