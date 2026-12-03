@@ -80,7 +80,7 @@ func _test_layout(viewport_size: Vector2i) -> void:
 	var logo_lines: Array[Dictionary] = splash.logo.get_lettering_layout()
 	_check(logo_lines.size() == 2, "%s loading logo draws its two native antique text lines" % label)
 	for line: Dictionary in logo_lines:
-		var font: Font = splash.logo.FONT
+		var font: Font = line.font
 		var measured := font.get_string_size(line.text, HORIZONTAL_ALIGNMENT_LEFT, -1, line.font_size)
 		_check(measured.x <= line.box.size.x and font.get_height(line.font_size) <= line.box.size.y, "%s loading logo fits %s" % [label, line.text])
 		_check(Rect2(Vector2.ZERO, splash.logo.size).encloses(line.box), "%s loading logo keeps lettering inside its artwork" % label)
