@@ -123,5 +123,43 @@
     "audio": "Dummy audio driver used during automated tests.",
     "known_environment_messages": "Existing external text editor configuration messages during Editor import and resource-cleanup warnings at test shutdown. The corrupted test-save fixture intentionally triggers the existing recovery warning.",
     "physical_android_tested": false
+  },
+  "layout_refinement_2026_12_03": {
+    "scope": "Contained trophy/star icons, adjacent left-aligned counter text, separated hero text and six segments, taller wooden signs with padded action icons.",
+    "button_width_unchanged": true,
+    "button_design_height_before": 124.8,
+    "button_design_height_after": 144.0,
+    "button_icon_vertical_inset_fraction": 0.2,
+    "hud_icon_vertical_inset_fraction": 0.21,
+    "checks": {
+      "main_menu": {
+        "passed": 749,
+        "failed": 0,
+        "log": "C:\\Users\\user\\AppData\\Local\\Temp\\historyroll-menu-spacing-20261203\\main-menu-final.log"
+      },
+      "save_restart": {
+        "passed": 26,
+        "failed": 0,
+        "log": "C:\\Users\\user\\AppData\\Local\\Temp\\historyroll-menu-spacing-20261203\\restart-final.log"
+      },
+      "editor": {
+        "passed": 16,
+        "failed": 0,
+        "log": "C:\\Users\\user\\AppData\\Local\\Temp\\historyroll-menu-spacing-20261203\\editor-final.log"
+      }
+    },
+    "total_passed": 791,
+    "total_failed": 0,
+    "visually_reviewed": [
+      "user://main_menu_442x663.png",
+      "user://main_menu_390x844.png",
+      "user://main_menu_1024x1536.png",
+      "user://main_menu_1086x1448.png",
+      "user://main_menu_spacing_editor_1024x1536.png"
+    ],
+    "protected_files_unchanged": 17,
+    "player_save_and_settings": "Byte hashes unchanged after verification.",
+    "navigation_and_input": "All four menu actions, hover/press effects, GUI hit testing and simulated touch passed the Main Menu suite.",
+    "physical_android_tested": false
   }
 }
