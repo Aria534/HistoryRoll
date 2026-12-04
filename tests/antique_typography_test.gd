@@ -73,6 +73,8 @@ func _audit_fonts(node: Node, context: String) -> void:
 			# Name Entry deliberately restores its original rounded local theme.
 			if context.begins_with("player_name_entry") or context.begins_with("editor/player_name_entry"):
 				expected = NAME_ENTRY_FONT
+			if context.begins_with("main_menu_tscn"):
+				expected = NAME_ENTRY_FONT
 			if context.begins_with("splash_screen"):
 				expected = load("res://assets/fonts/Nunito-Variable.ttf") if node.name == "Tagline" else FontLogo.REFERENCE_FONT
 			_check(_is_antique((node as Control).get_theme_font(key), expected), context + "/" + str(node.name) + " retains its heading/body font role")

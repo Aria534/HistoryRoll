@@ -1,11 +1,11 @@
-[gd_scene load_steps=28 format=3 uid="uid://couyhgwqwj2h4"]
+[gd_scene load_steps=29 format=3 uid="uid://couyhgwqwj2h4"]
 
 [ext_resource type="Script" path="res://main_menu_tscn.gd" id="1_menu"]
-[ext_resource type="Texture2D" path="res://assets/main_menu_pixel/celebration/background.png" id="2_background"]
+[ext_resource type="Texture2D" path="res://assets/main_menu_pixel/rounded_reference/background.png" id="2_background"]
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/forest_daylight/logo.png" id="3_logo"]
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/celebration/wooden_button.png" id="4_button"]
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/responsive/selection_arrow.svg" id="5_arrow"]
-[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="6_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/CherryBombOne-Regular.ttf" id="6_font"]
 [ext_resource type="Script" path="res://main_menu_board.gd" id="7_board"]
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/forest_story/play.svg" id="8_play"]
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/forest_story/cards.svg" id="9_cards"]
@@ -13,15 +13,17 @@
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/forest_story/quit.svg" id="11_quit"]
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/celebration/explorers.png" id="12_explorers"]
 [ext_resource type="Shader" path="res://assets/main_menu_pixel/forest_story/pixel_cutout.gdshader" id="13_cutout"]
-[ext_resource type="Texture2D" path="res://assets/main_menu_pixel/celebration/progress_panel.svg" id="14_progress"]
+[ext_resource type="Texture2D" path="res://assets/main_menu_pixel/rounded_reference/progress_panel.svg" id="14_progress"]
 [ext_resource type="Texture2D" path="res://assets/gameplay_ui/forest_parchment/trophy.svg" id="15_trophy"]
 [ext_resource type="Texture2D" path="res://assets/main_menu_pixel/celebration/star.svg" id="16_star"]
+
+[ext_resource type="Texture2D" path="res://assets/main_menu_pixel/rounded_reference/shooting_stars.svg" id="17_shooting_stars"]
 
 [ext_resource type="Theme" path="res://assets/fonts/antique/theme.tres" id="antique_theme"]
 
 [sub_resource type="FontVariation" id="Font_pixel_bold"]
 base_font = ExtResource("6_font")
-variation_embolden = 0.5
+variation_embolden = 0.0
 
 [sub_resource type="AtlasTexture" id="LogoCrop"]
 atlas = ExtResource("3_logo")
@@ -48,7 +50,7 @@ shader = ExtResource("13_cutout")
 
 [sub_resource type="AtlasTexture" id="SkyStrip"]
 atlas = ExtResource("2_background")
-region = Rect2(0, 0, 1086, 1)
+region = Rect2(0, 0, 941, 1)
 
 [sub_resource type="SpriteFrames" id="Frames_background"]
 animations = [{
@@ -91,20 +93,20 @@ script = ExtResource("1_menu")
 theme = ExtResource("antique_theme")
 
 [node name="SkyFill" type="TextureRect" parent="."]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+z_index = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 168.12874
+offset_right = 1008.0
+offset_bottom = 309.88506
 mouse_filter = 2
-texture = SubResource("SkyStrip")
+texture = ExtResource("17_shooting_stars")
 expand_mode = 1
+stretch_mode = 5
 
 [node name="LiveBackground" type="AnimatedSprite2D" parent="."]
 position = Vector2(512, 768)
-scale = Vector2(1, 1)
+scale = Vector2(1.0882040, 1.0882040)
 sprite_frames = SubResource("Frames_background")
 metadata/_edit_lock_ = true
 
@@ -125,10 +127,10 @@ visible = false
 [node name="MenuExplorers" type="TextureRect" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 206.97753
-offset_top = 927.83234
-offset_right = 882.79042
-offset_bottom = 1434.69201
+offset_left = 200.82759
+offset_top = 987.54943
+offset_right = 857.74713
+offset_bottom = 1480.23908
 mouse_filter = 2
 texture = SubResource("ExplorersCrop")
 expand_mode = 1
@@ -147,10 +149,10 @@ mouse_filter = 2
 unique_name_in_owner = true
 z_index = 2
 layout_mode = 0
-offset_left = 227.00552
-offset_top = 273.03543
-offset_right = 796.99448
-offset_bottom = 404.57134
+offset_left = 244.04598
+offset_top = 318.52874
+offset_right = 779.95402
+offset_bottom = 444.72644
 mouse_default_cursor_shape = 2
 texture_normal = SubResource("PlankBodyCrop")
 ignore_texture_size = true
@@ -191,22 +193,22 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
 theme_override_colors/font_outline_color = Color(0.43, 0.18, 0.06, 1)
 theme_override_colors/font_shadow_color = Color(0.30, 0.10, 0.02, 1)
-theme_override_constants/outline_size = 2
-theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_offset_y = 4
 theme_override_fonts/font = SubResource("Font_pixel_bold")
-theme_override_font_sizes/font_size = 70
-text = "Start Game"
-horizontal_alignment = 0
+theme_override_font_sizes/font_size = 55
+text = "START GAME"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="HeroCardsButton" type="TextureButton" parent="."]
 unique_name_in_owner = true
 z_index = 2
 layout_mode = 0
-offset_left = 227.00552
-offset_top = 436.49444
-offset_right = 796.99448
-offset_bottom = 568.03035
+offset_left = 244.04598
+offset_top = 481.02989
+offset_right = 779.95402
+offset_bottom = 607.22759
 mouse_default_cursor_shape = 2
 texture_normal = SubResource("PlankBodyCrop")
 ignore_texture_size = true
@@ -247,22 +249,22 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
 theme_override_colors/font_outline_color = Color(0.43, 0.18, 0.06, 1)
 theme_override_colors/font_shadow_color = Color(0.30, 0.10, 0.02, 1)
-theme_override_constants/outline_size = 2
-theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_offset_y = 4
 theme_override_fonts/font = SubResource("Font_pixel_bold")
-theme_override_font_sizes/font_size = 71
-text = "Hero Cards"
-horizontal_alignment = 0
+theme_override_font_sizes/font_size = 55
+text = "HERO CARDS"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SettingsButton" type="TextureButton" parent="."]
 unique_name_in_owner = true
 z_index = 2
 layout_mode = 0
-offset_left = 227.00552
-offset_top = 599.95344
-offset_right = 796.99448
-offset_bottom = 731.48936
+offset_left = 244.04598
+offset_top = 643.53103
+offset_right = 779.95402
+offset_bottom = 769.72874
 mouse_default_cursor_shape = 2
 texture_normal = SubResource("PlankBodyCrop")
 ignore_texture_size = true
@@ -303,22 +305,22 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
 theme_override_colors/font_outline_color = Color(0.43, 0.18, 0.06, 1)
 theme_override_colors/font_shadow_color = Color(0.30, 0.10, 0.02, 1)
-theme_override_constants/outline_size = 2
-theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_offset_y = 4
 theme_override_fonts/font = SubResource("Font_pixel_bold")
-theme_override_font_sizes/font_size = 71
-text = "Settings"
-horizontal_alignment = 0
+theme_override_font_sizes/font_size = 55
+text = "SETTINGS"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="QuitButton" type="TextureButton" parent="."]
 unique_name_in_owner = true
 z_index = 2
 layout_mode = 0
-offset_left = 227.00552
-offset_top = 763.41245
-offset_right = 796.99448
-offset_bottom = 894.94836
+offset_left = 244.04598
+offset_top = 806.03218
+offset_right = 779.95402
+offset_bottom = 932.22989
 mouse_default_cursor_shape = 2
 texture_normal = SubResource("PlankBodyCrop")
 ignore_texture_size = true
@@ -359,12 +361,12 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
 theme_override_colors/font_outline_color = Color(0.43, 0.18, 0.06, 1)
 theme_override_colors/font_shadow_color = Color(0.30, 0.10, 0.02, 1)
-theme_override_constants/outline_size = 2
-theme_override_constants/shadow_offset_y = 3
+theme_override_constants/outline_size = 5
+theme_override_constants/shadow_offset_y = 4
 theme_override_fonts/font = SubResource("Font_pixel_bold")
-theme_override_font_sizes/font_size = 71
-text = "Quit"
-horizontal_alignment = 0
+theme_override_font_sizes/font_size = 55
+text = "QUIT"
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SelectionArrow" type="TextureRect" parent="."]
@@ -399,10 +401,10 @@ mouse_filter = 2
 
 [node name="ScorePanel" type="Panel" parent="ProgressHUD"]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 26.96133
-offset_right = 381.37756
-offset_bottom = 127.44015
+offset_left = 16.00000
+offset_top = 57.48966
+offset_right = 404.96552
+offset_bottom = 168.12874
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_progress_panel")
 
@@ -410,7 +412,7 @@ theme_override_styles/panel = SubResource("Style_progress_panel")
 layout_mode = 1
 anchor_left = 0.08
 anchor_top = 0.21
-anchor_right = 0.25
+anchor_right = 0.28
 anchor_bottom = 0.79
 mouse_filter = 2
 texture = ExtResource("15_trophy")
@@ -419,10 +421,10 @@ stretch_mode = 5
 
 [node name="ScoreLabel" type="Label" parent="ProgressHUD/ScorePanel"]
 layout_mode = 1
-anchor_left = 0.29
-anchor_top = 0.18
+anchor_left = 0.32
+anchor_top = 0.16
 anchor_right = 0.93
-anchor_bottom = 0.82
+anchor_bottom = 0.84
 mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.95, 0.78, 1)
 theme_override_colors/font_outline_color = Color(0.18, 0.055, 0.015, 1)
@@ -435,10 +437,10 @@ vertical_alignment = 1
 
 [node name="HeroesPanel" type="Panel" parent="ProgressHUD"]
 layout_mode = 0
-offset_left = 642.62244
-offset_top = 26.96133
-offset_right = 1008.0
-offset_bottom = 127.44015
+offset_left = 619.03448
+offset_top = 57.48966
+offset_right = 1008.00000
+offset_bottom = 168.12874
 mouse_filter = 2
 theme_override_styles/panel = SubResource("Style_progress_panel")
 
@@ -446,7 +448,7 @@ theme_override_styles/panel = SubResource("Style_progress_panel")
 layout_mode = 1
 anchor_left = 0.08
 anchor_top = 0.21
-anchor_right = 0.25
+anchor_right = 0.28
 anchor_bottom = 0.79
 mouse_filter = 2
 texture = ExtResource("16_star")
@@ -455,10 +457,10 @@ stretch_mode = 5
 
 [node name="HeroesLabel" type="Label" parent="ProgressHUD/HeroesPanel"]
 layout_mode = 1
-anchor_left = 0.29
-anchor_top = 0.08
+anchor_left = 0.32
+anchor_top = 0.05
 anchor_right = 0.93
-anchor_bottom = 0.58
+anchor_bottom = 0.60
 mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.95, 0.78, 1)
 theme_override_colors/font_outline_color = Color(0.18, 0.055, 0.015, 1)
@@ -471,10 +473,10 @@ vertical_alignment = 1
 
 [node name="HeroSegments" type="HBoxContainer" parent="ProgressHUD/HeroesPanel"]
 layout_mode = 1
-anchor_left = 0.29
-anchor_top = 0.68
-anchor_right = 0.90
-anchor_bottom = 0.84
+anchor_left = 0.32
+anchor_top = 0.70
+anchor_right = 0.93
+anchor_bottom = 0.85
 mouse_filter = 2
 theme_override_constants/separation = 3
 
@@ -482,40 +484,40 @@ theme_override_constants/separation = 3
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
-self_modulate = Color(0.52, 0.53, 0.55, 1)
+self_modulate = Color(1, 0.941176, 0.764706, 1)
 theme_override_styles/panel = SubResource("Style_progress_segment")
 
 [node name="Segment2" type="Panel" parent="ProgressHUD/HeroesPanel/HeroSegments"]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
-self_modulate = Color(0.52, 0.53, 0.55, 1)
+self_modulate = Color(1, 0.941176, 0.764706, 1)
 theme_override_styles/panel = SubResource("Style_progress_segment")
 
 [node name="Segment3" type="Panel" parent="ProgressHUD/HeroesPanel/HeroSegments"]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
-self_modulate = Color(0.52, 0.53, 0.55, 1)
+self_modulate = Color(1, 0.941176, 0.764706, 1)
 theme_override_styles/panel = SubResource("Style_progress_segment")
 
 [node name="Segment4" type="Panel" parent="ProgressHUD/HeroesPanel/HeroSegments"]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
-self_modulate = Color(0.52, 0.53, 0.55, 1)
+self_modulate = Color(1, 0.941176, 0.764706, 1)
 theme_override_styles/panel = SubResource("Style_progress_segment")
 
 [node name="Segment5" type="Panel" parent="ProgressHUD/HeroesPanel/HeroSegments"]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
-self_modulate = Color(0.52, 0.53, 0.55, 1)
+self_modulate = Color(1, 0.941176, 0.764706, 1)
 theme_override_styles/panel = SubResource("Style_progress_segment")
 
 [node name="Segment6" type="Panel" parent="ProgressHUD/HeroesPanel/HeroSegments"]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
-self_modulate = Color(0.52, 0.53, 0.55, 1)
+self_modulate = Color(1, 0.941176, 0.764706, 1)
 theme_override_styles/panel = SubResource("Style_progress_segment")
