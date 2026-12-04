@@ -1,0 +1,178 @@
+{
+  "title": "HistoryRoll Main Menu — rounded wood reference integration",
+  "date": "2026-12-04",
+  "scope": "Apply the user's latest full portrait Main Menu reference using existing controls and saved progress.",
+  "mode": "Built-in imagegen tool for the raster background; native SVG for the existing UI decoration/icon system.",
+  "generated_assets": [
+    {
+      "path": "res://assets/main_menu_pixel/rounded_reference/background.png",
+      "dimensions": [
+        941,
+        1672
+      ],
+      "process": [
+        {
+          "tool": "image_gen.imagegen",
+          "input_roles": [
+            "User's latest full menu image as primary composition reference",
+            "Existing separated scenery background",
+            "Existing explorer pair and wooden plank for visual consistency only"
+          ],
+          "prompt": "Use case: compositing. Asset type: SCENERY-ONLY background for the existing HistoryRoll mobile Main Menu. Input roles: Image 1 is the user's latest complete Main Menu design and is the primary composition/style reference. Image 2 is the existing separated scenery background to refine. Images 3 and 4 are existing separate explorer and blank-wooden-button assets for style consistency only; DO NOT paint these into the scenery. Produce a polished 9:16 portrait background, preferably 1080x1920. Closely follow Image 1: bright rich azure-blue sky with fluffy white clouds; layered blue/green tropical mountains; a sunlit lush valley and a winding pale stone footpath receding through the center; small white/yellow flowers, rounded rocks and dense vivid green tropical foliage along the sides and bottom corners. Keep the entire upper central sky open for the live HUD and menu buttons. REMOVE the large overhanging tree branches/canopies in the upper corners of Image 2; Image 1 has clear blue sky at the very top. Keep two decorative gold shooting stars with small sparkles and curved yellow tails near x18% and x82%, y13% of the image, below where the HUD will go. No floating loose leaves in the central menu area. Add the small pale Philippine colonial church facade visible in the far-left middle-distance in Image 1, around 48% down, small enough not to compete with the buttons. Keep a warm glowing brass lantern on red/blue books on the lower-left stone ledge around 60%-75% down; keep a large white die and rolled parchment with a gold/red seal on the lower-right ledge around 80%-90% down. Large white plumeria flowers frame both bottom corners. Maintain the same warm clean illustrated cartoon shading and outlines as Image 1, not pixel art. No explorer characters, no wooden menu signs, no HUD containers/icons, no text, no logo, no stars/progress bars representing scores. The decorative shooting stars are scenery only. Keep the center clear so the existing separate buttons and explorer pair can be integrated without duplicates.",
+          "generated_original": "C:/Users/user/.codex/generated_images/01a12b7b-b7b4-7872-9547-afcc7e838a11/exec-326d00ec-1739-4251-8d3b-5e3f0af8b3d2.png"
+        },
+        {
+          "tool": "image_gen.imagegen",
+          "input_roles": [
+            "The first generated scenery background"
+          ],
+          "prompt": "Use case: precise-object-edit. Edit ONLY the TWO decorative gold shooting stars, their curved yellow comet tails and the small gold/white sparkles clustered around them in the upper sky of this background. Remove both complete shooting-star ornaments and replace their footprints with seamless matching blue sky. Preserve absolutely everything else unchanged: all clouds, blue/green mountains, small left-side church, green valley, winding stone path, lantern and red/blue books, lower-right die/scroll, rocks, flowers, overall framing, colors and original 941x1672 canvas. Do not add text, people, UI or other objects. The Godot scene will render the same two shooting-star ornaments as a separate responsive decoration so they do not hide behind the live progress panels.",
+          "generated_original": "C:/Users/user/.codex/generated_images/01a12b7b-b7b4-7872-9547-afcc7e838a11/exec-1f663751-b653-4b51-9e64-be1c108069b7.png"
+        }
+      ],
+      "integration": "Copied unchanged from the final generated original; Godot covers the viewport uniformly. No raster edits using Python or shell tools."
+    }
+  ],
+  "native_assets": [
+    {
+      "path": "res://assets/main_menu_pixel/rounded_reference/progress_panel.svg",
+      "description": "Responsive rounded wood/gold/cream container for live progress."
+    },
+    {
+      "path": "res://assets/main_menu_pixel/rounded_reference/shooting_stars.svg",
+      "description": "Native pair of gold shooting stars based on the existing star icon, rendered by the reused SkyFill node beneath the HUD."
+    }
+  ],
+  "reused_assets": [
+    "res://assets/main_menu_pixel/celebration/wooden_button.png",
+    "res://assets/main_menu_pixel/celebration/explorers.png",
+    "res://assets/main_menu_pixel/forest_story/play.svg",
+    "res://assets/main_menu_pixel/forest_story/cards.svg",
+    "res://assets/main_menu_pixel/forest_story/settings.svg",
+    "res://assets/main_menu_pixel/forest_story/quit.svg",
+    "res://assets/main_menu_pixel/celebration/star.svg",
+    "res://assets/gameplay_ui/forest_parchment/trophy.svg",
+    "res://assets/fonts/CherryBombOne-Regular.ttf"
+  ],
+  "typography": {
+    "font": "Cherry Bomb One",
+    "license": "res://assets/fonts/CherryBombOne-OFL.txt",
+    "note": "Existing OFL rounded font recreates the reference's cream uppercase lettering; the source artwork's exact typeface is not identified."
+  },
+  "modified_files": [
+    "main_menu_tscn.gd",
+    "main_menu_tscn.tscn",
+    "tests/main_menu_redesign_test.gd",
+    "tests/antique_typography_test.gd"
+  ],
+  "preserved": {
+    "node_hierarchy": "All existing nodes and names retained. Existing hidden SkyFill now displays noninteractive responsive stars.",
+    "navigation": "Start Game opens Player Name Entry; Hero Cards, Settings, and Quit use their existing handlers.",
+    "audio": "Existing continuous music and Music/SFX settings.",
+    "progress": "Saved best-score sum and completed-level hero count; actual save and settings hashes unchanged.",
+    "protected_files_checked": 13,
+    "protected_files_changed": 0
+  },
+  "verification": {
+    "engine": "Godot 4.7.1 stable a13da4feb, Windows Compatibility renderer, offscreen rendered windows, Dummy audio driver",
+    "suites": [
+      {
+        "name": "main_menu_redesign_test",
+        "passed": 858,
+        "failed": 0
+      },
+      {
+        "name": "antique_typography_test",
+        "passed": 320,
+        "failed": 0
+      },
+      {
+        "name": "scene_music_test",
+        "passed": 388,
+        "failed": 0
+      },
+      {
+        "name": "player_identity_test",
+        "passed": 314,
+        "failed": 0
+      },
+      {
+        "name": "splash_screen_test",
+        "passed": 1256,
+        "failed": 0
+      }
+    ],
+    "total_checks_passed": 3136,
+    "total_checks_failed": 0,
+    "portrait_viewports": [
+      [
+        720,
+        1280
+      ],
+      [
+        941,
+        1672
+      ],
+      [
+        1080,
+        1920
+      ],
+      [
+        1080,
+        2340
+      ],
+      [
+        1080,
+        2400
+      ],
+      [
+        1024,
+        1536
+      ],
+      [
+        1086,
+        1448
+      ],
+      [
+        442,
+        663
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "visually_reviewed_final_renders": [
+      "941x1672",
+      "720x1280",
+      "1024x1536"
+    ],
+    "captures_directory": "C:/Users/user/AppData/Roaming/Godot/app_userdata/HistoryRoll/",
+    "actual_scene_runtime": "main_menu_tscn.tscn launched directly for 90 rendered frames, exit code 0, no runtime error or cleanup-warning lines.",
+    "coverage": "Pointer/icon hit testing, touch emulation, button animations, duplicate navigation prevention, live resize, labels and icons in bounds, live progress and fixture save/reload, Settings, music continuity and loading handoff.",
+    "notes": [
+      "Test harnesses emitted ObjectDB/resource cleanup warnings on exit; the direct Main Menu runtime did not reproduce them. No unrelated systems were changed to suppress warnings.",
+      "The editor import completed but logged external text editor launch failures and fell back to Godot's internal editor; no script parse or resource-load errors.",
+      "Physical Android device testing was not performed."
+    ]
+  },
+  "manual_verification": "Run F5. After the existing loading screen, confirm the redesigned Main Menu. Hover/press each sign; Start should retain the name-entry flow, Hero Cards and Settings should open, and Quit should exit.",
+  "follow_up_changes": [
+    {
+      "change": "Center the Score label within the space next to the trophy, including optical vertical alignment.",
+      "files": [
+        "main_menu_tscn.tscn",
+        "tests/main_menu_redesign_test.gd"
+      ],
+      "verification": "Main Menu suite rerun: 858 passed, 0 failed."
+    },
+    {
+      "change": "Align all four menu captions to a shared left edge and fit them to one common font size and baseline; retain the existing icon column and sign positions.",
+      "files": [
+        "main_menu_tscn.gd",
+        "main_menu_tscn.tscn"
+      ],
+      "verification": "Main Menu suite rerun: 858 passed, 0 failed; actual 720x1280 render reviewed."
+    }
+  ]
+}
