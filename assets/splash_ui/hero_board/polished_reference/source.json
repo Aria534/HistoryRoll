@@ -1,0 +1,206 @@
+{
+  "title": "HistoryRoll — clean illustrated loading-screen refinement",
+  "date": "2026-12-04",
+  "scope": "Apply the user's cleaner full loading-screen reference, preserving the existing nine-second startup flow, threaded Main Menu loading, music and saved progress.",
+  "production_mode": "Built-in image_gen image editing for PNG artwork; existing Godot nodes and native SVG assets for captions and loading progress. No CLI or raster editing scripts.",
+  "new_assets": [
+    {
+      "path": "res://assets/splash_ui/hero_board/polished_reference/hero_header.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "selected_original": "C:/Users/user/.codex/generated_images/01a12b7b-b7b4-7872-9547-afcc7e838a11/exec-1eb20f42-6113-4ef6-99ee-60f11115cf92.png",
+      "native_atlas_crop": [
+        0,
+        0,
+        1536,
+        896
+      ],
+      "note": "The AtlasTexture crops only the empty bottom strip; the original PNG is copied unchanged.",
+      "sha256": "082bd6c80903bedbd280ece9a9e7d3d606ca2b7bc1ed822edb278f675a80b635"
+    },
+    {
+      "path": "res://assets/splash_ui/hero_board/polished_reference/board.png",
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "selected_original": "C:/Users/user/.codex/generated_images/01a12b7b-b7b4-7872-9547-afcc7e838a11/exec-cb98729c-5bb8-4610-a6b9-2bcdd07101d7.png",
+      "note": "Existing face coordinates retained. Numbers 1–30, START and ladders remain native Godot drawing.",
+      "sha256": "d0a46d03ea3fc5867fcfd50e74a9234e0ea513feea24411fcfffa09f9277459a"
+    },
+    {
+      "path": "res://assets/splash_ui/hero_board/polished_reference/background.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "selected_original": "C:/Users/user/.codex/generated_images/01a12b7b-b7b4-7872-9547-afcc7e838a11/exec-7a851733-e2ca-47f4-8530-f61b97b8c6fe.png",
+      "note": "Clear sky, raised garden horizon, visible hourglass/books and less foreground clutter.",
+      "sha256": "9a5253683bd3c09b1ca47cc010aa5aa0b277a17abb7bf0b51049d69e44f63ec9"
+    },
+    {
+      "path": "res://assets/splash_ui/hero_board/polished_reference/tagline_plate.svg",
+      "type": "native vector",
+      "note": "Rounded red caption plate matching the existing illustrated UI.",
+      "sha256": "aff7a6193db5d2ae191f73401d8eae87f31c193d79a8b40194712c85ed6d0113"
+    },
+    {
+      "path": "res://assets/splash_ui/hero_board/polished_reference/subject_plate.svg",
+      "type": "native vector",
+      "note": "Rounded cream subject plate.",
+      "sha256": "a93dc4131600e8933b8b6624ec4d8a57ac7e8a4651d130e8e88364ef60d2bdfd"
+    },
+    {
+      "path": "res://assets/splash_ui/hero_board/polished_reference/bar_fill.svg",
+      "type": "native vector",
+      "note": "Smooth yellow fill with explicit diagonal stripe paths supported by Godot's SVG renderer.",
+      "sha256": "0f8a6ed3b864ad02d5d4992b650b051c668f1eea23be334201c9d6ec688094e5"
+    }
+  ],
+  "prompts": [
+    {
+      "purpose": "Initial clean header",
+      "prompt": "Use case: precise-object-edit. Asset type: genuine transparent six-hero header for HistoryRoll's existing loading screen. Input roles: Image 1 (the user's latest full loading-screen design) is the PRIMARY style/composition reference; Image 2 is the current rendered loading screen for comparison; Image 3 is the blank winding-board asset, irrelevant to this header; Image 4 is the existing six-hero/blank-scroll header to EDIT. Deliver ONLY the isolated header, not a whole screen. Preserve the six recognizable figures, faces, wardrobe and poses in Image 4: spear/headband figure upper left, white shirt/red scarf raised fist at upper center, dark-suited young man upper right, red uniform at lower left, silver-haired elderly woman in cream at lower center, bespectacled mustached suited man lower right. Match the clean illustration in Image 1: clear precise dark outlines, warm natural faces, smooth restrained shading. Simplify the cream/gold parchment scroll to Image 1's broad neat rolled banner with small gold laurel accents at center top and bottom; remove the large curling ornamental gold flourishes, scalloped carved crest, busy surface texture and excessive shine. Keep both small white dice symmetrically on the lower part of the parchment at approx x350 and x1186. On a 1536x1024 landscape canvas, arrange six busts in the upper 590px, with spear tip and fist fully inside the canvas, and the scroll from approximately y590 to1010. The center must be completely blank for editable native text: title area x180..1356,y625..835; subtitle area x440..1096,y820..950 between the dice. NO words, NO lettering, NO text at all. Absolutely genuine TRANSPARENT background immediately outside the crisp silhouette, including gaps beside spear/raised arm: no brown aura, no black matte, no gold fog, no outer drop shadow or semitransparent haze. No background scenery, no other characters, no sky or UI. Keep the aspect ratio and fit the complete header uncropped.",
+      "generated_original": "C:/Users/user/.codex/generated_images/01a12b7b-b7b4-7872-9547-afcc7e838a11/exec-209916a9-61f5-411d-8022-06ec02504919.png"
+    },
+    {
+      "purpose": "Compact scroll",
+      "prompt": "Use case: precise-object-edit. Edit the provided isolated six-hero header into a more compact banner. Preserve every hero face, clothing, pose, bust size, outline and position EXACTLY; do not make the figures smaller. Keep the ORIGINAL 1536x1024 transparent canvas. Change ONLY the gold parchment area: compress its vertical height so the complete scroll and its bottom laurel now occupy y580..896 instead of y580..1015. Keep its same full horizontal width and rolled ends; flatten the banner vertically into a broad clean strip. Small laurel at top center y570..610, small laurel at bottom center y865..895. Reposition the two small dice symmetrically into y780..850, near x330 and x1200, so they stay inside this shorter banner. Leave a completely BLANK cream title field x180..1356,y605..775 and a blank subtitle field x440..1096,y775..865. NO text. Everything below y900 MUST be fully transparent empty alpha, not more scroll, not a drop shadow. Remove any outer gold/brown aura or haze; true transparent alpha directly outside the full silhouettes. Spear and raised fist remain completely visible at their current positions. No background or new objects. The game will crop only the empty transparent bottom 128px using a native Godot AtlasTexture, so ALL artwork must end above y896.",
+      "generated_original": "C:/Users/user/.codex/generated_images/01a12b7b-b7b4-7872-9547-afcc7e838a11/exec-90f04eb5-b3d4-4166-86d2-9a298a2da164.png"
+    },
+    {
+      "purpose": "Smooth parchment",
+      "prompt": "Use case: precise-object-edit. Change ONLY the flat horizontal pale rectangular band across the blank middle of this parchment around y700..755. Remove the rectangular band and blend it into a seamless uniform warm cream/gold parchment gradient that matches its surrounding surface. Keep ALL figures, every face/pose, dice, scroll shape, height, outlines, gold leaves, 1536x1024 canvas, and transparent silhouette EXACTLY unchanged. Keep the compact scroll ending above y896 and genuine transparent empty alpha below it. No text, no new detail, no other changes.",
+      "generated_original": "C:/Users/user/.codex/generated_images/01a12b7b-b7b4-7872-9547-afcc7e838a11/exec-2b6a1587-4932-4a54-9be0-3b55a26354b1.png"
+    },
+    {
+      "purpose": "Clean alpha extraction — selected header",
+      "prompt": "Use case: background-extraction. This PNG is NOT yet a clean cutout: its outside contains a large brown/gold/black translucent fog. ERASE that whole outside background to true alpha=0. Output ONLY the exact crisp silhouette of the six illustrated people, spear, raised arm, cream rolled scroll, two dice, and small gold accents. Preserve all their RGB artwork, positions, faces, proportions, and the original 1536x1024 canvas. Do not draw new scenery, sky, shadows, or glow. Important: REMOVE every semi-transparent brown/gold aura, blurred wash, dithered pixels or checkerboard outside the actual outlines. The spaces to the upper-left of the spear, between the spear/arm/head, upper-right of the suited figure, and the ENTIRE bottom strip y896..1024 must be fully clear transparent pixels. Clean antialiasing only directly on the 1px outline boundary; no soft-edge halo or drop shadow beyond it. Do not replace the background with black, brown, gold, white or any color. Do not change the compact foreground shape or add lettering.",
+      "generated_original": "C:/Users/user/.codex/generated_images/01a12b7b-b7b4-7872-9547-afcc7e838a11/exec-1eb20f42-6113-4ef6-99ee-60f11115cf92.png"
+    },
+    {
+      "purpose": "Stone path — selected board",
+      "prompt": "Use case: precise-object-edit. Asset type: cleaner replacement for this existing transparent decorative Snakes and Ladders road PNG. Preserve the ORIGINAL 1536x1024 canvas, EXACT road silhouette, every individual stone face, divider, bend and all positions. Exactly five horizontal rows with six faces in each row, connected by the SAME alternating left/right U-turns. Keep all thirty stone-top faces BLANK for Godot-drawn sequential numbers. Keep the blank wooden START sign at lower left and the two friendly green/yellow snakes in their present positions, with ordinary tapered curved tails and NO arrowheads. Refine only surface appearance: warm cream and muted coral tiles, clean thin dark borders, smooth restrained soft shadows and small subtle highlights. Remove the large harsh white glossy highlights, busy grass texture, excessive outline/shadow weight and the ENTIRE soft green halo/aura surrounding the board. Use a narrow, neat grass margin attached closely to the stone path and a SMALL soft contact shadow immediately under the stones, so the road sits naturally on a separately drawn lawn. All pixels outside the exact road/grass/sign/snake silhouettes must be genuinely transparent with no green/yellow fog, dark matte or background color. No buildings, no books, no hourglass, no die, no new foliage/flowers, no lettering, NO numbers, no ladder (Godot renders the ladders separately). Do not shift or resize any face or snake. Keep the same warm polished hand-illustrated educational-game style, with crisper shapes and less visual clutter.",
+      "generated_original": "C:/Users/user/.codex/generated_images/01a12b7b-b7b4-7872-9547-afcc7e838a11/exec-cb98729c-5bb8-4610-a6b9-2bcdd07101d7.png"
+    },
+    {
+      "purpose": "Garden horizon — selected background",
+      "prompt": "Use case: precise-object-edit. Asset type: background-only scenery for HistoryRoll's clean portrait loading screen. Edit the supplied 1024x1536 scenery while preserving its exact bright cyan-blue sky, smooth white side clouds, warm illustrated style, lush green lawn, stones, pink hibiscus, narrow bottom-edge tropical leaves, left hourglass and right red/blue book stack. Make these precise composition changes ONLY: raise the low shrub/lawn horizon from about y920 to y875 (57 percent height), leaving a flat clear grassy foreground below it; move the hourglass a little upward so it stands around x20..95,y925..1055; move the book stack a little upward so it stands around x860..1015,y1130..1290. Completely REMOVE the rolled parchment at the lower left and replace its footprint with seamless grass, keeping the rocks/flowers nearby. The central area x120..900,y650..1400 must remain open for separately rendered palace, board and progress bar. Do not add a palace, people, heroes, title, lettering, board, dice, snake, ladder, UI, or any new prop. Keep the complete 1024x1536 composition and all bottom flowers fully visible. No glow haze around props and no overhanging trees at the top. The result should look clean, simple, bright and sharp, matching an educational game's polished illustrated loading screen.",
+      "generated_original": "C:/Users/user/.codex/generated_images/01a12b7b-b7b4-7872-9547-afcc7e838a11/exec-7a851733-e2ca-47f4-8530-f61b97b8c6fe.png"
+    }
+  ],
+  "modified_files": [
+    "splash_screen.gd",
+    "splash_screen.tscn",
+    "splash_board_art.gd",
+    "antique_logo.gd",
+    "tests/splash_screen_test.gd"
+  ],
+  "reused_assets": [
+    "res://assets/splash_ui/hero_board/clean_reference/palace.png",
+    "res://assets/splash_ui/hero_board/natural_ladder.png",
+    "res://assets/splash_ui/hero_board/loading_refinement/dice.svg",
+    "res://assets/splash_ui/hero_board/bar_track.svg",
+    "res://assets/fonts/BreeSerif-Regular.ttf",
+    "res://assets/fonts/Nunito-ExtraBold.tres"
+  ],
+  "typography_note": "Existing licensed fonts render editable native lettering. The original reference's exact typeface was not identified.",
+  "preservation": {
+    "nodes": "Existing hierarchy, node names, scripts and navigation hooks retained; no new nodes.",
+    "startup": "Nine-second minimum, fades, load retry, input guards and threaded Main Menu handoff retained.",
+    "audio": "Existing continuous music retained.",
+    "other_systems": "Main Menu, gameplay, progression, Settings, Hero Cards, certificate scene and actual player save/settings hashes preserved.",
+    "legacy_assets": "Older clean_reference assets preserved; new artwork stored in a sibling folder."
+  },
+  "verification": {
+    "engine": "Godot 4.7.1 stable, Windows Compatibility renderer, Dummy audio driver",
+    "suites": [
+      {
+        "name": "splash_screen_test",
+        "passed": 1392,
+        "failed": 0
+      },
+      {
+        "name": "antique_typography_test",
+        "passed": 320,
+        "failed": 0
+      },
+      {
+        "name": "scene_music_test",
+        "passed": 388,
+        "failed": 0
+      }
+    ],
+    "total_passed": 2100,
+    "total_failed": 0,
+    "intro_measured_seconds": 9.714,
+    "portrait_sizes": [
+      [
+        1024,
+        1536
+      ],
+      [
+        720,
+        1280
+      ],
+      [
+        1086,
+        1448
+      ],
+      [
+        1065,
+        1477
+      ],
+      [
+        1089,
+        1445
+      ],
+      [
+        1080,
+        1920
+      ],
+      [
+        1080,
+        2340
+      ],
+      [
+        1080,
+        2400
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        442,
+        663
+      ]
+    ],
+    "actual_mid_load_captures": [
+      "user://splash_polished_1024x1536.png",
+      "user://splash_polished_720x1280.png",
+      "user://splash_polished_1089x1445.png",
+      "user://splash_polished_442x663.png"
+    ],
+    "preview_method": "Temporary external capture script renders the actual scene; after its fade-in, it advances _elapsed to 3.6 only for a reproducible mid-fill preview. Real startup timing is measured separately by the regression suite. No capture helper or forced timer is included in normal gameplay.",
+    "visual_review": "Compared the actual 1089x1445 reference-size and 442x663 renders; verified clean hero transparency, no title/subtitle collisions, clear centered sequential tile numbers, visible props, rounded caption plates and smooth striped loading progress.",
+    "editor_preview": "Serialized the measured 1024x1536 runtime rectangles and label sizes onto the existing scene nodes so Godot's 2D Editor preview matches.",
+    "notes": [
+      "Final SVG stripes were imported and visually rendered after the functional suites passed; that last correction changes only SVG paths and a code comment.",
+      "Test/capture harnesses report ObjectDB/resource cleanup warnings at exit; no script parse errors were reported.",
+      "Editor import logs external text editor launch failures and falls back to the internal editor; project scripts/resources import successfully.",
+      "Physical Android device testing was not performed."
+    ]
+  },
+  "manual_check": "Run F5, watch the functional loading bar fill for the existing nine-second intro, then confirm Main Menu opens once with uninterrupted enabled music.",
+  "integrity": {
+    "protected_files_checked": 14,
+    "protected_files_changed": 0,
+    "existing_node_count": 16,
+    "node_hierarchy_unchanged": true,
+    "startup_logic_before_layout_unchanged": true,
+    "selected_pngs_copied_unchanged": true
+  }
+}
