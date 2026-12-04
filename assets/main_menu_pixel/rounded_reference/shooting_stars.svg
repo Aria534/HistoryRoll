@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="180" viewBox="0 0 1080 180">
+<defs>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#FFF8BB"/><stop offset=".4" stop-color="#FFE34A"/><stop offset="1" stop-color="#F4AA08"/></linearGradient>
+ <linearGradient id="trail"><stop stop-color="#FFF9C9"/><stop offset="1" stop-color="#FFD52A"/></linearGradient>
+ <g id="ornament">
+  <path d="M70 178Q94 103 164 78L173 99Q117 112 70 178Z" fill="url(#trail)"/>
+  <path d="M70 178Q99 108 164 78L166 85Q105 113 70 178Z" fill="#FFF8C0"/>
+  <g transform="translate(158 26) scale(.69)">
+   <path d="M64 6L82 42L122 49L93 79L100 120L64 101L28 120L35 79L6 49L46 42Z" fill="#9B4309" stroke="#722A07" stroke-width="6" stroke-linejoin="round"/>
+   <path d="M64 2L82 38L122 45L93 75L100 116L64 97L28 116L35 75L6 45L46 38Z" fill="url(#gold)" stroke="#B94B05" stroke-width="5" stroke-linejoin="round"/>
+   <path d="M64 9V62L14 47L48 42Z" fill="#FFF8B0"/>
+   <path d="M64 62L95 108L88 74L115 48Z" fill="#F5B50E"/>
+  </g>
+  <g fill="url(#gold)">
+   <path d="M112 60L117 69L127 74L117 79L112 89L107 79L97 74L107 69Z"/>
+   <path d="M141 38L146 47L156 52L146 57L141 67L136 57L126 52L136 47Z"/>
+   <path d="M254 78L259 88L269 92L259 97L254 107L249 97L239 92L249 88Z"/>
+   <path d="M149 111L154 121L164 126L154 131L149 141L144 131L134 126L144 121Z"/>
+   <path d="M230 116L233 122L239 125L233 128L230 135L227 128L220 125L227 122Z"/>
+  </g>
+ </g>
+</defs>
+<use href="#ornament"/><use href="#ornament" transform="translate(1080 0) scale(-1 1)"/>
+</svg>

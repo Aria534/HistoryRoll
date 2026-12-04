@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="275" viewBox="0 0 1000 275">
+<title>HistoryRoll rounded wood progress panel</title>
+<defs>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#FFF4AD"/><stop offset=".45" stop-color="#FFD331"/><stop offset="1" stop-color="#FF9C07"/></linearGradient>
+<linearGradient id="wood" x2="0" y2="1"><stop stop-color="#AE4B06"/><stop offset=".5" stop-color="#863205"/><stop offset="1" stop-color="#632304"/></linearGradient>
+<clipPath id="inside"><rect x="38" y="34" width="924" height="202" rx="98"/></clipPath>
+</defs>
+<rect x="5" y="13" width="990" height="256" rx="128" fill="#49200A"/>
+<rect x="7" y="5" width="986" height="256" rx="128" fill="url(#gold)" stroke="#49200A" stroke-width="10"/>
+<rect x="25" y="22" width="950" height="222" rx="110" fill="#FFF3B6"/>
+<rect x="37" y="34" width="926" height="200" rx="98" fill="url(#wood)" stroke="#F7AF26" stroke-width="6"/>
+<g clip-path="url(#inside)" fill="none" stroke="#4C2009" stroke-width="6" opacity=".24"><path d="M25 91Q170 72 335 92T720 91T990 90M20 163Q170 145 340 167T710 164T980 163M70 204Q240 183 430 205T930 200"/><path d="M650 130Q708 111 787 125T890 129Q828 146 753 138T650 130Z"/></g>
+<path d="M115 45H880" stroke="#FFEFC2" stroke-width="7" stroke-linecap="round" opacity=".70"/>
+</svg>
