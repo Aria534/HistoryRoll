@@ -91,6 +91,12 @@ func _apply_responsive_layout() -> void:
 	var button_top := top + 350.0 * ui_scale
 	var button_pitch := 188.0 * ui_scale
 	var buttons: Array[TextureButton] = [start_button, hero_cards_button, settings_button, quit_button]
+	# Fit every caption to the longest label once, keeping one text column and baseline.
+	var font := (start_button.get_node("Caption") as Label).get_theme_font("font")
+	var font_size := maxi(18, roundi(64.0 * ui_scale))
+	for caption_text: String in BUTTON_LABELS:
+		while font_size > 18 and (font.get_string_size(caption_text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > button_size.x * 0.61 or font.get_height(font_size) > button_size.y * 0.84):
+			font_size -= 1
 	for index: int in buttons.size():
 		var button := buttons[index]
 		var tween: Tween = _button_tweens.get(button)
@@ -104,10 +110,6 @@ func _apply_responsive_layout() -> void:
 		_button_rest_positions[button] = button.position
 		button.pivot_offset = button_size * 0.5
 		var label := button.get_node("Caption") as Label
-		var font := label.get_theme_font("font")
-		var font_size := maxi(18, roundi(64.0 * ui_scale))
-		while font_size > 18 and (font.get_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > button_size.x * 0.61 or font.get_height(font_size) > button_size.y * 0.84):
-			font_size -= 1
 		label.add_theme_font_size_override("font_size", font_size)
 		label.add_theme_constant_override("outline_size", maxi(1, roundi(5.0 * ui_scale)))
 		label.add_theme_constant_override("shadow_offset_y", maxi(1, roundi(4.0 * ui_scale)))
