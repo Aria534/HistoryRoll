@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="48" viewBox="0 0 1000 48">
+<defs>
+<linearGradient id="gold" x2="0" y2="1"><stop stop-color="#FFF45E"/><stop offset=".5" stop-color="#FFDC09"/><stop offset="1" stop-color="#FFC100"/></linearGradient>
+
+<clipPath id="pill"><rect width="1000" height="48" rx="24"/></clipPath>
+</defs>
+<g clip-path="url(#pill)"><rect width="1000" height="48" fill="url(#gold)"/><path d="M-96 48 -56 0H-32L-72 48Z M-24 48 16 0H40L0 48Z M48 48 88 0H112L72 48Z M120 48 160 0H184L144 48Z M192 48 232 0H256L216 48Z M264 48 304 0H328L288 48Z M336 48 376 0H400L360 48Z M408 48 448 0H472L432 48Z M480 48 520 0H544L504 48Z M552 48 592 0H616L576 48Z M624 48 664 0H688L648 48Z M696 48 736 0H760L720 48Z M768 48 808 0H832L792 48Z M840 48 880 0H904L864 48Z M912 48 952 0H976L936 48Z M984 48 1024 0H1048L1008 48Z" fill="#FFF379" opacity=".7"/><path d="M24 6H976" fill="none" stroke="#FFF8AB" stroke-width="3" stroke-linecap="round"/></g>
+</svg>

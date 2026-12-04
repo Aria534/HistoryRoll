@@ -229,12 +229,12 @@ func _update_layout() -> void:
 	bar_frame.size = Vector2(810.0 * factor, bar_height)
 	bar_frame.position = Vector2(center_x - bar_frame.size.x * 0.5,
 		explorers.position.y + explorers.size.y + bar_gap)
-	# Keep fill minimums proportional; fixed 10 px borders overflow phone bars.
+	# Scale the rounded fill caps while preserving the full-height stripe pattern.
 	var fill_style := loading_bar.get_theme_stylebox("fill") as StyleBoxTexture
-	fill_style.texture_margin_left = 20.0 * factor
-	fill_style.texture_margin_right = 20.0 * factor
-	fill_style.texture_margin_top = 10.0 * factor
-	fill_style.texture_margin_bottom = 10.0 * factor
+	fill_style.texture_margin_left = 24.0 * factor
+	fill_style.texture_margin_right = 24.0 * factor
+	fill_style.texture_margin_top = 0.0
+	fill_style.texture_margin_bottom = 0.0
 	var caption_style := tagline.get_theme_stylebox("normal") as StyleBoxTexture
 	caption_style.texture_margin_left = 0.0
 	caption_style.texture_margin_right = 0.0

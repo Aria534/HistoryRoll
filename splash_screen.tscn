@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/polished_reference/subject_plate.svg" id="7_subject"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/discovery/loading_banner.svg" id="8_loading"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/bar_track.svg" id="9_track"]
-[ext_resource type="Texture2D" path="res://assets/splash_ui/discovery/bar_fill.svg" id="10_fill"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/polished_reference/bar_fill.svg" id="10_fill"]
 
 [ext_resource type="Script" path="res://splash_board_art.gd" id="11_board"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/polished_reference/tagline_plate.svg" id="12_tagline"]
