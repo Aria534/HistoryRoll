@@ -188,46 +188,47 @@ func _update_layout() -> void:
 	var bar_frame := $Presentation/LoadingBarFrame as TextureRect
 	for control: Control in [logo, explorers, tagline, subject, loading_label, loading_bar, subject_banner, loading_banner, bar_frame]:
 		control.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-	# Fit the complete reference composition, keeping the two PNGs proportional.
-	# Lower the old font minimum before assigning smaller portrait rectangles.
+	# Keep the clean reference layers separate, crisp and proportional.
 	for caption: Label in [tagline, subject, loading_label]:
 		caption.add_theme_font_size_override("font_size", 12)
-	# Fit the reference from the available portrait height, preserving each asset's
-	# aspect ratio while reserving room for the complete road and loading controls.
 	var factor := safe.size.x / 1086.0
-	var board_width := 1120.0 * factor
+	var board_width := 940.0 * factor
 	var board_scale := board_width / BoardArtwork.ART_SIZE.x
 	var palace_to_road := (BoardArtwork.ROAD_TOP - BoardArtwork.CASTLE_RECT.position.y) * board_scale
 	var road_height := (BoardArtwork.ART_SIZE.y - BoardArtwork.ROAD_TOP) * board_scale
 	var bar_height := maxf(18.0, 46.0 * factor)
-	var other_height := 176.0 * factor + palace_to_road + road_height + bar_height
+	var bar_gap := 20.0 * factor
+	# Six + 56 + eight + 56 + eight gives the complete caption stack.
+	var caption_height := 134.0 * factor
+	var other_height := caption_height + palace_to_road + road_height + bar_gap + bar_height
+	var composition_height := safe.size.y - 56.0 * factor
 	var logo_texture_size := logo.texture.get_size()
-	var logo_fit := minf(950.0 * factor / logo_texture_size.x,
-		maxf(1.0, safe.size.y - other_height) / logo_texture_size.y)
+	var logo_fit := minf(880.0 * factor / logo_texture_size.x,
+		maxf(1.0, composition_height - other_height) / logo_texture_size.y)
 	logo.size = logo_texture_size * logo_fit
-	# Match the scenery horizon on tall phones while keeping the complete stack
-	# inside the safe area. The palace now stands on grass, without a reflection.
-	var latest_top := maxf(safe.position.y, safe.end.y - logo.size.y - other_height)
-	var desired_top := size.y * 0.60 - logo.size.y - 148.0 * factor - palace_to_road
-	var top := clampf(desired_top, safe.position.y, latest_top)
+	var spare_height := maxf(0.0, composition_height - logo.size.y - other_height)
+	var top := safe.position.y + minf(16.0 * factor, spare_height * 0.08)
 	var center_x := safe.get_center().x
 	logo.position = Vector2(center_x - logo.size.x * 0.5, top)
-	tagline.position = Vector2(center_x - 830.0 * factor * 0.5, logo.position.y + logo.size.y + 6.0 * factor)
-	tagline.size = Vector2(830.0, 68.0) * factor
-	_fit_caption(tagline, 52.0 * factor)
-	subject_banner.position = Vector2(center_x - 980.0 * factor * 0.5, tagline.position.y + tagline.size.y + 8.0 * factor)
-	subject_banner.size = Vector2(980.0, 64.0) * factor
+	tagline.position = Vector2(center_x - 600.0 * factor * 0.5, logo.position.y + logo.size.y + 6.0 * factor)
+	tagline.size = Vector2(600.0, 56.0) * factor
+	_fit_caption(tagline, 46.0 * factor)
+	subject_banner.position = Vector2(center_x - 700.0 * factor * 0.5, tagline.position.y + tagline.size.y + 8.0 * factor)
+	subject_banner.size = Vector2(700.0, 56.0) * factor
 	subject.position = subject_banner.position + Vector2(subject_banner.size.x * 0.03, 0.0)
 	subject.size = subject_banner.size * Vector2(0.94, 1.0)
 	_fit_caption(subject, 40.0 * factor)
-	# Keep the existing Explorers and Castle names for scene/script compatibility.
-	var palace_top := subject_banner.position.y + subject_banner.size.y + 2.0 * factor
+	# Anchor the palace to the garden horizon, reserving the full board and bar.
+	# Existing Explorers and Castle node names stay compatible with the scene.
+	var first_palace_top := subject_banner.position.y + subject_banner.size.y + 8.0 * factor
+	var last_palace_top := maxf(first_palace_top, safe.position.y + composition_height - palace_to_road - road_height - bar_gap - bar_height)
+	var palace_top := clampf(size.y * 0.58 - palace_to_road, first_palace_top, last_palace_top)
 	explorers.size = Vector2(board_width, BoardArtwork.ART_SIZE.y * board_scale)
 	explorers.position = Vector2(center_x - board_width * 0.5,
 		palace_top - BoardArtwork.CASTLE_RECT.position.y * board_scale)
 	bar_frame.size = Vector2(810.0 * factor, bar_height)
 	bar_frame.position = Vector2(center_x - bar_frame.size.x * 0.5,
-		explorers.position.y + explorers.size.y + 28.0 * factor)
+		explorers.position.y + explorers.size.y + bar_gap)
 	# Keep fill minimums proportional; fixed 10 px borders overflow phone bars.
 	var fill_style := loading_bar.get_theme_stylebox("fill") as StyleBoxTexture
 	fill_style.texture_margin_left = 20.0 * factor
@@ -235,10 +236,10 @@ func _update_layout() -> void:
 	fill_style.texture_margin_top = 10.0 * factor
 	fill_style.texture_margin_bottom = 10.0 * factor
 	var caption_style := tagline.get_theme_stylebox("normal") as StyleBoxTexture
-	caption_style.texture_margin_left = 32.0 * factor
-	caption_style.texture_margin_right = 32.0 * factor
-	caption_style.texture_margin_top = 8.0 * factor
-	caption_style.texture_margin_bottom = 8.0 * factor
+	caption_style.texture_margin_left = 0.0
+	caption_style.texture_margin_right = 0.0
+	caption_style.texture_margin_top = 0.0
+	caption_style.texture_margin_bottom = 0.0
 	var inset := maxf(2.0, bar_frame.size.y * 0.17)
 	loading_bar.size = bar_frame.size - Vector2.ONE * inset * 2.0
 	loading_bar.position = bar_frame.position + Vector2.ONE * inset

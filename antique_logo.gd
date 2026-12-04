@@ -18,7 +18,7 @@ func get_lettering_layout() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
 	if texture == null or size.x <= 0.0 or size.y <= 0.0:
 		return result
-	var art_size := Vector2(1536, 1024) if design in [1, 2] else ART_SIZE
+	var art_size := Vector2(1536, 896) if design == 2 else (Vector2(1536, 1024) if design == 1 else ART_SIZE)
 	var factor := minf(size.x / art_size.x, size.y / art_size.y)
 	var origin := (size - art_size * factor) * 0.5
 	var definitions: Array[Dictionary] = [
@@ -27,8 +27,8 @@ func get_lettering_layout() -> Array[Dictionary]:
 	]
 	if design == 2:
 		definitions = [
-			{"text": "HISTORYROLL", "rect": Rect2(180, 615, 1176, 220), "color": Color("842009")},
-			{"text": "Snake & Ladder", "rect": Rect2(430, 800, 676, 100), "color": Color("321508")}
+			{"text": "HistoryRoll", "rect": Rect2(140, 535, 1256, 245), "color": Color("351B08")},
+			{"text": "Snake & Ladder", "rect": Rect2(408, 720, 720, 100), "color": Color("321508")}
 		]
 	if design == 1:
 		definitions = [{"text": "HistoryRoll", "rect": Rect2(570, 150, 400, 72), "color": Color("FFE0A0")}]

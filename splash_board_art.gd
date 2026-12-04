@@ -9,12 +9,12 @@ const NUMBER_FONT := preload("res://assets/splash_ui/hero_board/clean_reference/
 const LADDER_TEXTURE := preload("res://assets/splash_ui/hero_board/natural_ladder.png")
 const LADDER_REGION := Rect2(48, 74, 628, 2031)
 # Reuse the Castle node for the upright building grounded on the garden lawn.
-const CASTLE_RECT := Rect2(158, -189, 1220, 406.666667)
-const DICE_RECT := Rect2(1410, 920, 132, 132)
+const CASTLE_RECT := Rect2(304, -90, 928, 309.333333)
+const DICE_RECT := Rect2(1420, 850, 122, 122)
 # Both ends rest within numbered road faces, away from the centered lettering.
 const LADDER_PLACEMENTS := [
-	{"bottom": Vector2(510, 850), "top": Vector2(570, 620), "width": 70.0},
-	{"bottom": Vector2(925, 850), "top": Vector2(995, 620), "width": 70.0},
+	{"bottom": Vector2(510, 850), "top": Vector2(570, 620), "width": 90.0},
+	{"bottom": Vector2(925, 850), "top": Vector2(995, 620), "width": 90.0},
 ]
 # Usable stone-top outlines in START-to-gate order. Keep lettering clear
 # of the snake and START sign; both right bends have visible divider seams.

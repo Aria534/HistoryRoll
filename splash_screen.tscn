@@ -1,19 +1,19 @@
 [gd_scene load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://splash_screen.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/clean_reference/hero_header.png" id="2_logo"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/polished_reference/hero_header.png" id="2_logo"]
 [ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="3_title"]
 [ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="4_body"]
 
-[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/clean_reference/background.png" id="5_background"]
-[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/clean_reference/board.png" id="6_explorers"]
-[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/subject_banner.svg" id="7_subject"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/polished_reference/background.png" id="5_background"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/polished_reference/board.png" id="6_explorers"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/polished_reference/subject_plate.svg" id="7_subject"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/discovery/loading_banner.svg" id="8_loading"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/bar_track.svg" id="9_track"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/discovery/bar_fill.svg" id="10_fill"]
 
 [ext_resource type="Script" path="res://splash_board_art.gd" id="11_board"]
-[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/waterfront_reference/tagline_plate.svg" id="12_tagline"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/polished_reference/tagline_plate.svg" id="12_tagline"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/clean_reference/palace.png" id="13_castle"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/loading_refinement/dice.svg" id="14_dice"]
 
@@ -24,7 +24,8 @@
 
 [sub_resource type="AtlasTexture" id="IntroLogoAtlas"]
 atlas = ExtResource("2_logo")
-region = Rect2(0, 0, 1536, 1024)
+region = Rect2(0, 0, 1536, 896)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="IntroExplorersAtlas"]
 atlas = ExtResource("6_explorers")
@@ -41,10 +42,10 @@ texture_margin_bottom = 10.0
 
 [sub_resource type="StyleBoxTexture" id="TaglinePlate"]
 texture = ExtResource("12_tagline")
-texture_margin_left = 32.0
-texture_margin_right = 32.0
-texture_margin_top = 8.0
-texture_margin_bottom = 8.0
+texture_margin_left = 0.0
+texture_margin_right = 0.0
+texture_margin_top = 0.0
+texture_margin_bottom = 0.0
 content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
@@ -99,13 +100,11 @@ mouse_filter = 2
 
 [node name="Logo" type="TextureRect" parent="Presentation"]
 unique_name_in_owner = true
-layout_mode = 1
-anchor_left = 0.1
-anchor_top = 0.015625
-anchor_right = 0.9
-anchor_bottom = 0.415
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 0
+offset_left = 115.37445
+offset_top = 36.95075
+offset_right = 908.62555
+offset_bottom = 499.68055
 mouse_filter = 2
 texture = SubResource("IntroLogoAtlas")
 expand_mode = 1
@@ -114,19 +113,17 @@ script = ExtResource("14_logo_font")
 design = 2
 
 [node name="Tagline" type="Label" parent="Presentation"]
-layout_mode = 1
-anchor_left = 0.191897
-anchor_top = 0.42
-anchor_right = 0.808103
-anchor_bottom = 0.454
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 0
+offset_left = 241.57349
+offset_top = 505.08908
+offset_right = 782.42651
+offset_bottom = 561.08911
 mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.95, 0.78, 1)
 theme_override_colors/font_outline_color = Color(0.27, 0.07, 0.015, 1)
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("tagline_font")
-theme_override_font_sizes/font_size = 46
+theme_override_font_sizes/font_size = 36
 text = "LEARN • PLAY • DISCOVER"
 horizontal_alignment = 1
 theme_override_styles/normal = SubResource("TaglinePlate")
@@ -135,39 +132,37 @@ vertical_alignment = 1
 
 [node name="SubjectBanner" type="TextureRect" parent="Presentation"]
 z_index = 1
-layout_mode = 1
-anchor_left = 0.147882
-anchor_top = 0.46
-anchor_right = 0.852118
-anchor_bottom = 0.495
+layout_mode = 0
+offset_left = 196.50241
+offset_top = 568.30048
+offset_right = 827.49753
+offset_bottom = 618.78009
 mouse_filter = 2
 texture = ExtResource("7_subject")
 expand_mode = 1
 
 [node name="Subject" type="Label" parent="Presentation"]
 z_index = 2
-layout_mode = 1
-anchor_left = 0.169009
-anchor_top = 0.46
-anchor_right = 0.830991
-anchor_bottom = 0.495
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 0
+offset_left = 215.43227
+offset_top = 568.30048
+offset_right = 808.56770
+offset_bottom = 618.78009
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.26, 0.07, 0.02, 1)
 theme_override_fonts/font = ExtResource("3_title")
-theme_override_font_sizes/font_size = 35
+theme_override_font_sizes/font_size = 33
 text = "Discover Heroes. Learn Our History."
 horizontal_alignment = 1
 clip_text = true
 vertical_alignment = 1
 
 [node name="Explorers" type="TextureRect" parent="Presentation"]
-layout_mode = 1
-anchor_left = 0.0785
-anchor_top = 0.545
-anchor_right = 0.9215
-anchor_bottom = 0.9197
+layout_mode = 0
+offset_left = 88.33180
+offset_top = 761.24194
+offset_right = 935.66823
+offset_bottom = 1326.13281
 mouse_filter = 2
 texture = SubResource("IntroExplorersAtlas")
 expand_mode = 1
@@ -177,10 +172,10 @@ script = ExtResource("11_board")
 [node name="Castle" type="TextureRect" parent="Presentation/Explorers"]
 show_behind_parent = true
 layout_mode = 0
-offset_left = 0.0
-offset_top = -62.0
-offset_right = 562.0
-offset_bottom = 125.3
+offset_left = 167.70200
+offset_top = -49.64862
+offset_right = 679.63440
+offset_bottom = 120.99552
 mouse_filter = 2
 texture = ExtResource("13_castle")
 expand_mode = 1
@@ -188,32 +183,32 @@ stretch_mode = 5
 
 [node name="Dice" type="TextureRect" parent="Presentation/Explorers"]
 layout_mode = 0
-offset_left = 793.0
-offset_top = 517.0
-offset_right = 867.0
-offset_bottom = 591.2
+offset_left = 783.34485
+offset_top = 468.90359
+offset_right = 850.64630
+offset_bottom = 536.20508
 mouse_filter = 2
 texture = ExtResource("14_dice")
 expand_mode = 1
 stretch_mode = 5
 
 [node name="LoadingBarFrame" type="TextureRect" parent="Presentation"]
-layout_mode = 1
-anchor_left = 0.143481
-anchor_top = 0.936
-anchor_right = 0.856519
-anchor_bottom = 0.963
+layout_mode = 0
+offset_left = 146.92422
+offset_top = 1344.16125
+offset_right = 877.07584
+offset_bottom = 1385.62671
 mouse_filter = 2
 texture = ExtResource("9_track")
 expand_mode = 1
 
 [node name="LoadingBar" type="ProgressBar" parent="Presentation"]
 unique_name_in_owner = true
-layout_mode = 1
-anchor_left = 0.150365
-anchor_top = 0.94059
-anchor_right = 0.849635
-anchor_bottom = 0.958411
+layout_mode = 0
+offset_left = 153.97336
+offset_top = 1351.21033
+offset_right = 870.02670
+offset_bottom = 1378.57751
 mouse_filter = 2
 theme_override_styles/background = SubResource("LoadingTrack")
 theme_override_styles/fill = SubResource("LoadingFill")
@@ -221,24 +216,22 @@ show_percentage = false
 
 [node name="LoadingBanner" type="TextureRect" parent="Presentation"]
 visible = false
-layout_mode = 1
-anchor_left = 0.22
-anchor_top = 0.91
-anchor_right = 0.78
-anchor_bottom = 0.965
+layout_mode = 0
+offset_left = 178.47397
+offset_top = 737.35168
+offset_right = 845.52597
+offset_bottom = 798.64838
 mouse_filter = 2
 texture = ExtResource("8_loading")
 expand_mode = 1
 
 [node name="LoadingLabel" type="Label" parent="Presentation"]
 visible = false
-layout_mode = 1
-anchor_left = 0.25
-anchor_top = 0.91
-anchor_right = 0.75
-anchor_bottom = 0.965
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 0
+offset_left = 205.15605
+offset_top = 737.35168
+offset_right = 818.84392
+offset_bottom = 798.64838
 mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.95, 0.78, 1)
 theme_override_colors/font_outline_color = Color(0.35, 0.075, 0.015, 1)

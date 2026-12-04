@@ -4,7 +4,7 @@ const SplashScene = preload("res://splash_screen.tscn")
 const MAIN_MENU := "res://main_menu_tscn.tscn"
 const VIEWPORTS := [
 	Vector2i(1024, 1536), Vector2i(720, 1280), Vector2i(1086, 1448), Vector2i(1065, 1477),
-	Vector2i(1080, 1920), Vector2i(1080, 2340), Vector2i(1080, 2400),
+	Vector2i(1089, 1445), Vector2i(1080, 1920), Vector2i(1080, 2340), Vector2i(1080, 2400),
 	Vector2i(390, 844), Vector2i(442, 663),
 ]
 
@@ -76,7 +76,7 @@ func _test_layout(viewport_size: Vector2i) -> void:
 	if not board_loaded:
 		await _dispose(fixture)
 		return
-	_check(_texture_path(splash.logo.texture).ends_with("/splash_ui/hero_board/clean_reference/hero_header.png"), "%s uses the six-hero HistoryRoll header" % label)
+	_check(_texture_path(splash.logo.texture).ends_with("/splash_ui/hero_board/polished_reference/hero_header.png"), "%s uses the six-hero HistoryRoll header" % label)
 	var logo_lines: Array[Dictionary] = splash.logo.get_lettering_layout()
 	_check(logo_lines.size() == 2, "%s loading logo draws its two native antique text lines" % label)
 	for line: Dictionary in logo_lines:
@@ -84,8 +84,8 @@ func _test_layout(viewport_size: Vector2i) -> void:
 		var measured := font.get_string_size(line.text, HORIZONTAL_ALIGNMENT_LEFT, -1, line.font_size)
 		_check(measured.x <= line.box.size.x and font.get_height(line.font_size) <= line.box.size.y, "%s loading logo fits %s" % [label, line.text])
 		_check(Rect2(Vector2.ZERO, splash.logo.size).encloses(line.box), "%s loading logo keeps lettering inside its artwork" % label)
-	_check(_texture_path(splash.explorers.texture).ends_with("/splash_ui/hero_board/clean_reference/board.png"), "%s uses the separate grounded stone-path artwork" % label)
-	_check(splash.get_node("Background").texture.resource_path.ends_with("/splash_ui/hero_board/clean_reference/background.png"), "%s uses the matching clear-sky garden scenery" % label)
+	_check(_texture_path(splash.explorers.texture).ends_with("/splash_ui/hero_board/polished_reference/board.png"), "%s uses the separate grounded stone-path artwork" % label)
+	_check(splash.get_node("Background").texture.resource_path.ends_with("/splash_ui/hero_board/polished_reference/background.png"), "%s uses the matching clear-sky garden scenery" % label)
 	_check(not splash.get_node("GlowBottom").visible, "%s retired gradient decoration is hidden" % label)
 	_check(splash.loading_bar.value == 100.0 and not splash.loading_bar.show_percentage, "%s actual menu load fills the yellow bar without a percentage overlay" % label)
 	_check(splash.tagline.text == "LEARN • PLAY • DISCOVER", "%s tagline matches the reference" % label)
@@ -118,7 +118,7 @@ func _test_layout(viewport_size: Vector2i) -> void:
 	_check(splash.loading_bar.is_visible_in_tree(), "%s progress bar remains visible without the caption banner" % label)
 	var frame := splash.get_node("Presentation/LoadingBarFrame") as TextureRect
 	_check(frame.get_global_rect().position.y - splash.explorers.get_global_rect().end.y <= frame.size.y, "%s loading bar stays close to the compact board" % label)
-	_check(splash.explorers.size.x >= viewport_size.x * 0.90, "%s winding board fills the available portrait width" % label)
+	_check(splash.explorers.size.x >= viewport_size.x * 0.78 and splash.explorers.size.x <= viewport_size.x * 0.88, "%s winding board leaves clean side gutters for the props" % label)
 	_check(frame.get_global_rect().encloses(splash.loading_bar.get_global_rect()), "%s progress fill stays inside its white/brown frame" % label)
 	await RenderingServer.frame_post_draw
 	var capture: Image = fixture.viewport.get_texture().get_image()
