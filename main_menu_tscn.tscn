@@ -422,9 +422,9 @@ stretch_mode = 5
 [node name="ScoreLabel" type="Label" parent="ProgressHUD/ScorePanel"]
 layout_mode = 1
 anchor_left = 0.32
-anchor_top = 0.16
+anchor_top = 0.10
 anchor_right = 0.93
-anchor_bottom = 0.84
+anchor_bottom = 0.78
 mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.95, 0.78, 1)
 theme_override_colors/font_outline_color = Color(0.18, 0.055, 0.015, 1)
@@ -432,7 +432,7 @@ theme_override_constants/outline_size = 2
 theme_override_fonts/font = SubResource("Font_pixel_bold")
 theme_override_font_sizes/font_size = 39
 text = "Score: 0"
-horizontal_alignment = 0
+horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="HeroesPanel" type="Panel" parent="ProgressHUD"]
