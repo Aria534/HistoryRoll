@@ -5,7 +5,7 @@
 [ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="3_title"]
 [ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="4_body"]
 
-[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/polished_reference/background.png" id="5_background"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/foreground_refinement/background.png" id="5_background"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/polished_reference/board.png" id="6_explorers"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/polished_reference/subject_plate.svg" id="7_subject"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/discovery/loading_banner.svg" id="8_loading"]
@@ -183,10 +183,10 @@ stretch_mode = 5
 
 [node name="Dice" type="TextureRect" parent="Presentation/Explorers"]
 layout_mode = 0
-offset_left = 783.34485
-offset_top = 468.90359
-offset_right = 850.64630
-offset_bottom = 536.20508
+offset_left = 744.72928
+offset_top = 493.72793
+offset_right = 824.71873
+offset_bottom = 573.71737
 mouse_filter = 2
 texture = ExtResource("14_dice")
 expand_mode = 1

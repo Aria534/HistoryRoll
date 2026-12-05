@@ -10,7 +10,10 @@ const LADDER_TEXTURE := preload("res://assets/splash_ui/hero_board/natural_ladde
 const LADDER_REGION := Rect2(48, 74, 628, 2031)
 # Reuse the Castle node for the upright building grounded on the garden lawn.
 const CASTLE_RECT := Rect2(304, -90, 928, 309.333333)
-const DICE_RECT := Rect2(1420, 850, 122, 122)
+const DICE_RECT := Rect2(1350, 895, 145, 145)
+# Draw the full book stack after the board; the existing Dice child stays in front.
+const BOOKS_TEXTURE := preload("res://assets/splash_ui/hero_board/foreground_refinement/books.png")
+const BOOKS_RECT := Rect2(1335, 725, 330, 330)
 # Both ends rest within numbered road faces, away from the centered lettering.
 const LADDER_PLACEMENTS := [
 	{"bottom": Vector2(510, 850), "top": Vector2(570, 620), "width": 90.0},
@@ -202,6 +205,9 @@ func _draw() -> void:
 		var layout := get_number_layout(index)
 		draw_string(_number_font, layout.baseline, layout.text, HORIZONTAL_ALIGNMENT_LEFT,
 			-1, layout.font_size, Color("#261006"))
+
+	var books_size := Vector2(BOOKS_RECT.size.x, BOOKS_RECT.size.x / BOOKS_TEXTURE.get_size().aspect())
+	draw_texture_rect(BOOKS_TEXTURE, Rect2(origin + BOOKS_RECT.position * factor, books_size * factor), false)
 
 
 func _draw_start_sign(origin: Vector2, factor: float) -> void:

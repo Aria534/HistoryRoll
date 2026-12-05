@@ -85,7 +85,7 @@ func _test_layout(viewport_size: Vector2i) -> void:
 		_check(measured.x <= line.box.size.x and font.get_height(line.font_size) <= line.box.size.y, "%s loading logo fits %s" % [label, line.text])
 		_check(Rect2(Vector2.ZERO, splash.logo.size).encloses(line.box), "%s loading logo keeps lettering inside its artwork" % label)
 	_check(_texture_path(splash.explorers.texture).ends_with("/splash_ui/hero_board/polished_reference/board.png"), "%s uses the separate grounded stone-path artwork" % label)
-	_check(splash.get_node("Background").texture.resource_path.ends_with("/splash_ui/hero_board/polished_reference/background.png"), "%s uses the matching clear-sky garden scenery" % label)
+	_check(splash.get_node("Background").texture.resource_path.ends_with("/splash_ui/hero_board/foreground_refinement/background.png"), "%s uses the matching clear-sky garden scenery" % label)
 	_check(not splash.get_node("GlowBottom").visible, "%s retired gradient decoration is hidden" % label)
 	_check(splash.loading_bar.value == 100.0 and not splash.loading_bar.show_percentage, "%s actual menu load fills the yellow bar without a percentage overlay" % label)
 	_check(splash.tagline.text == "LEARN • PLAY • DISCOVER", "%s tagline matches the reference" % label)
