@@ -1,16 +1,18 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="FontFile" path="res://assets/fonts/vintage_headings/IMFeENsc28P.ttf" id="heading_font"]
 [ext_resource type="Script" path="res://curved_title_label.gd" id="heading_fit"]
 
 [ext_resource type="Script" path="res://hero_cards.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/hero_cards_ui/heritage_village/background.png" id="2_background"]
+[ext_resource type="Texture2D" path="res://assets/hero_cards_ui/gallery_reference/background.png" id="2_background"]
 [ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="3_title_font"]
-[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="4_body_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="4_body_font"]
 
 [ext_resource type="Shader" path="res://assets/hero_cards_ui/heritage_village/title_curve.gdshader" id="7_curve"]
 
 [ext_resource type="Theme" path="res://assets/fonts/antique/theme.tres" id="antique_theme"]
+
+[ext_resource type="Texture2D" path="res://assets/hero_cards_ui/gallery_reference/footer.svg" id="footer_art"]
 
 [sub_resource type="ShaderMaterial" id="HeroTitleCurve"]
 resource_local_to_scene = true
@@ -81,6 +83,7 @@ layout_mode = 2
 theme_override_constants/separation = 16
 
 [node name="TitleLabel" type="Label" parent="SafeArea/WoodFrame/FrameMargin/Content"]
+visible = false
 material = SubResource("HeroTitleCurve")
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 126)
@@ -107,6 +110,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("4_body_font")
 theme_override_font_sizes/font_size = 25
 text = "Selected Hero: HistoryRoll Explorer"
+clip_text = true
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -121,11 +125,19 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 18
 
-[node name="BackButton" type="Button" parent="SafeArea/WoodFrame/FrameMargin/Content"]
+[node name="BackButton" type="Button" parent="SafeArea/WoodFrame/FrameMargin/Content/StatusLabel"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(390, 86)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_fonts/font = ExtResource("3_title_font")
-theme_override_font_sizes/font_size = 34
-text = "←  BACK"
+custom_minimum_size = Vector2(72, 72)
+layout_mode = 0
+offset_left = 9.0
+offset_top = 8.0
+offset_right = 81.0
+offset_bottom = 80.0
+tooltip_text = "Back to Main Menu"
+
+[node name="FooterOrnament" type="TextureRect" parent="."]
+layout_mode = 0
+mouse_filter = 2
+texture = ExtResource("footer_art")
+expand_mode = 1
+stretch_mode = 5

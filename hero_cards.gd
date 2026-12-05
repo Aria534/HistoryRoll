@@ -1,17 +1,29 @@
+@tool
 extends Control
 
 const MAIN_MENU_SCENE: String = "res://main_menu_tscn.tscn"
 const STORY_MODE_SCENE: String = "res://hero_story_video_player.tscn"
 const HERO_CARDS_MUSIC: String = "res://assets/audio/music/main_menu.ogg"
 const LevelCatalog = preload("res://level_catalog.gd")
-const TITLE_FONT = preload("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
-const STORY_FONT = preload("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
+const TITLE_FONT = preload("res://assets/fonts/BreeSerif-Regular.ttf")
+const STORY_FONT = preload("res://assets/fonts/BreeSerif-Regular.ttf")
 const FRAME_ART = preload("res://assets/hero_cards_ui/heritage_village/frame.png")
-const TITLE_ART = preload("res://assets/hero_cards_ui/heritage_village/title_leaf_free.png")
+const TITLE_ART = preload("res://assets/hero_cards_ui/gallery_reference/header.svg")
+const PORTRAIT_ATLAS = preload("res://assets/hero_cards_ui/gallery_reference/gallery_chibi.png")
 const CARD_ART = preload("res://assets/hero_cards_ui/heritage_village/card.png")
-const BACK_ART = preload("res://assets/hero_cards_ui/heritage_village/back_leaf_free.png")
-const STORY_ARROW = preload("res://assets/main_menu_pixel/responsive/selection_arrow.svg")
-const BODY_FONT = preload("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
+const BACK_ART = preload("res://assets/hero_cards_ui/gallery_reference/back_circle.svg")
+const WATCH_ART = preload("res://assets/hero_cards_ui/gallery_reference/watch_story.svg")
+const STORY_ARROW = preload("res://assets/hero_cards_ui/gallery_reference/play_arrow.svg")
+const PORTRAIT_SOCKET = preload("res://assets/hero_cards_ui/gallery_reference/portrait_socket.svg")
+const BODY_FONT = preload("res://assets/fonts/BreeSerif-Regular.ttf")
+
+# Measured alpha > 16/255 bounds plus 8 px feather padding, one region per
+# 512 px atlas cell. Excludes invisible generator padding, never crops a body.
+const GALLERY_PORTRAIT_REGIONS: Array[Rect2] = [
+	Rect2(108, 25, 276, 468), Rect2(659, 26, 229, 460),
+	Rect2(141, 526, 228, 482), Rect2(653, 524, 239, 482),
+	Rect2(139, 1047, 245, 472), Rect2(670, 1038, 202, 484),
+]
 
 const GOLD := Color("F5B83B")
 const GOLD_LIGHT := Color("FFE09A")
@@ -36,6 +48,12 @@ var _portrait_textures: Dictionary[String, Texture2D] = {}
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		_apply_scene_theme()
+		resized.connect(_refresh_responsive_layout)
+		hero_list.resized.connect(_fit_card_heights)
+		_refresh_collection()
+		return
 	if progress_manager == null:
 		progress_manager = get_node("/root/ProgressManager")
 	_apply_scene_theme()
@@ -48,65 +66,76 @@ func _ready() -> void:
 
 
 func _apply_scene_theme() -> void:
-	var compact := get_viewport_rect().size.x < 800.0
-	var safe_margin := 18 if compact else 28
+	# Keep the reference proportions at every portrait resolution. Labels stay
+	# native, and cards grow vertically when the complete biography needs room.
+	var viewport_size := get_viewport_rect().size
+	var factor := maxf(0.1, viewport_size.x / 1024.0)
 	var safe_area: MarginContainer = $SafeArea
-	safe_area.offset_left = safe_margin
-	safe_area.offset_top = safe_margin
-	safe_area.offset_right = -safe_margin
-	safe_area.offset_bottom = -safe_margin
+	safe_area.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	safe_area.scale = Vector2.ONE * factor
+	safe_area.position = Vector2(48.0, 78.0) * factor
+	safe_area.size = Vector2(928.0, maxf(800.0, viewport_size.y / factor - 104.0))
 	var frame_margin: MarginContainer = $SafeArea/WoodFrame/FrameMargin
-	for side: String in ["left", "top", "right", "bottom"]:
-		frame_margin.add_theme_constant_override("margin_" + side, 10 if compact else 14)
-	# Keep Back centered above the lower gold rim, clear of the scrolling cards.
-	frame_margin.add_theme_constant_override("margin_bottom", 44 if compact else 48)
+	frame_margin.add_theme_constant_override("margin_left", 12)
+	frame_margin.add_theme_constant_override("margin_right", 12)
+	frame_margin.add_theme_constant_override("margin_top", 16)
+	frame_margin.add_theme_constant_override("margin_bottom", 62)
 	var content: VBoxContainer = $SafeArea/WoodFrame/FrameMargin/Content
 	content.add_theme_constant_override("separation", 12)
 	hero_list.add_theme_constant_override("separation", 14)
-	var width := get_viewport_rect().size.x - safe_margin * 2.0 - 44.0
-	var title_height := clampf(width * 0.25, 164.0, 240.0)
-	var frame := _make_texture_style(FRAME_ART, 8.0)
-	frame.content_margin_top = 0.0
-	frame.expand_margin_top = -title_height * 0.82
+	var frame := _make_texture_style(FRAME_ART, 10.0)
 	frame.texture_margin_left = 64.0
 	frame.texture_margin_right = 64.0
 	frame.texture_margin_top = 64.0
 	frame.texture_margin_bottom = 64.0
 	wood_frame.add_theme_stylebox_override("panel", frame)
-	var title := _make_texture_style(TITLE_ART, 0.0)
-	title.content_margin_left = width * 0.12
-	title.content_margin_right = width * 0.12
-	title.content_margin_top = title_height * 0.46
-	title.content_margin_bottom = title_height * 0.10
-	title_label.custom_minimum_size.y = title_height
-	title_label.add_theme_stylebox_override("normal", title)
-	title_label.set("maximum_font_size", clampi(int(width * 0.078), 44, 76))
-	title_label.set("curve_height", clampf(width * 0.04, 12.0, 36.0))
+	# Preserve the existing node, but the selected-hero strip is the reference header.
+	title_label.hide()
 
-	status_label.custom_minimum_size.y = 52.0 if compact else 56.0
+	status_label.custom_minimum_size.y = 88.0
 	status_label.add_theme_font_override("font", TITLE_FONT)
-	status_label.add_theme_font_size_override("font_size", 22 if compact else 27)
-	status_label.add_theme_stylebox_override("normal", _make_style(Color("FFF0C8"), GOLD, 3, 24, Color("2B120878"), 3))
 	status_label.add_theme_color_override("font_color", INK)
 	status_label.add_theme_constant_override("outline_size", 0)
+	var header := _make_texture_style(TITLE_ART, 10.0)
+	header.texture_margin_left = 48.0
+	header.texture_margin_right = 48.0
+	header.texture_margin_top = 20.0
+	header.texture_margin_bottom = 20.0
+	header.content_margin_left = 98.0
+	header.content_margin_right = 24.0
+	status_label.add_theme_stylebox_override("normal", header)
 
-	back_button.custom_minimum_size = Vector2(440, 96) if compact else Vector2(560, 104)
-	back_button.add_theme_font_override("font", TITLE_FONT)
-	back_button.add_theme_font_size_override("font_size", 36 if compact else 44)
-	back_button.add_theme_color_override("font_color", Color("FFF3D2"))
-	back_button.add_theme_color_override("font_hover_color", Color.WHITE)
-	back_button.add_theme_color_override("font_pressed_color", GOLD_LIGHT)
-	back_button.add_theme_color_override("font_outline_color", WOOD_DARK)
-	back_button.add_theme_constant_override("outline_size", 3)
-	for state: String in ["normal", "hover", "pressed"]:
-		var back := _make_texture_style(BACK_ART, 12.0)
-		back.content_margin_left = 32.0
-		back.content_margin_right = 32.0
-		if state == "hover":
-			back.modulate_color = Color(1.12, 1.08, 1.0)
+	back_button.text = ""
+	back_button.tooltip_text = "Back to Main Menu"
+	back_button.custom_minimum_size = Vector2(72, 72)
+	back_button.size = Vector2(72, 72)
+	back_button.set_anchors_preset(Control.PRESET_CENTER_LEFT)
+	back_button.position = Vector2(9, 8)
+	back_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	for state: String in ["normal", "hover", "pressed", "focus"]:
+		var back := _make_texture_style(BACK_ART, 0.0)
+		if state == "hover" or state == "focus":
+			back.modulate_color = Color(1.1, 1.08, 1.0)
 		elif state == "pressed":
 			back.modulate_color = Color(0.86, 0.82, 0.72)
 		back_button.add_theme_stylebox_override(state, back)
+	call_deferred("_fit_selected_header")
+
+
+func _fit_selected_header() -> void:
+	if not is_inside_tree():
+		return
+	var available := status_label.size.x - 122.0
+	var font_size := 34
+	while font_size > 18 and TITLE_FONT.get_string_size(status_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > available:
+		font_size -= 1
+	status_label.add_theme_font_size_override("font_size", font_size)
+	back_button.position = Vector2(9, (status_label.size.y - 72.0) * 0.5)
+	var factor := maxf(0.1, get_viewport_rect().size.x / 1024.0)
+	var footer: TextureRect = $FooterOrnament
+	footer.scale = Vector2.ONE * factor
+	footer.size = Vector2(wood_frame.size.x - 184.0, 45.0)
+	footer.position = wood_frame.global_position + Vector2(92.0, wood_frame.size.y - 61.0) * factor
 
 
 func _make_texture_style(texture: Texture2D, margin: float) -> StyleBoxTexture:
@@ -127,7 +156,7 @@ func _refresh_responsive_layout() -> void:
 func _fit_card_heights() -> void:
 	if not is_inside_tree():
 		return
-	var compact := get_viewport_rect().size.x < 800.0
+	var compact := false
 	for child: Node in hero_list.get_children():
 		var button := child as Button
 		if button == null or button.get_child_count() == 0:
@@ -135,10 +164,10 @@ func _fit_card_heights() -> void:
 		var margin := button.get_child(0) as MarginContainer
 		var row := margin.get_child(0) as HBoxContainer
 		var required := row.get_combined_minimum_size().y
-		var height := maxf(400.0 if compact else 310.0, ceilf(required / 0.80))
+		var height := maxf(400.0 if compact else 310.0, ceilf(required / 0.83))
 		# Keep live content inside the painted parchment, clear of its gold rim.
-		margin.add_theme_constant_override("margin_top", ceili(height * 0.10))
-		margin.add_theme_constant_override("margin_bottom", ceili(height * 0.10))
+		margin.add_theme_constant_override("margin_top", ceili(height * 0.085))
+		margin.add_theme_constant_override("margin_bottom", ceili(height * 0.085))
 		if not is_equal_approx(button.custom_minimum_size.y, height):
 			button.custom_minimum_size.y = height
 
@@ -152,6 +181,7 @@ func _refresh_collection() -> void:
 		hero_list.add_child(_build_hero_card(character))
 
 	status_label.text = "Selected Hero: %s" % _get_selected_hero_name()
+	call_deferred("_fit_selected_header")
 	call_deferred("_fit_card_heights")
 	call_deferred("_focus_selected_story_card")
 
@@ -159,14 +189,14 @@ func _refresh_collection() -> void:
 func _build_hero_card(character: Dictionary) -> Button:
 	var character_id := str(character.get("id", ""))
 	var level_id := int(character.get("source_level", 0))
-	var unlocked: bool = bool(progress_manager.is_character_unlocked(character_id))
-	var compact := get_viewport_rect().size.x < 800.0
+	var unlocked: bool = progress_manager != null and bool(progress_manager.is_character_unlocked(character_id))
+	var compact := false
 
 	var button := Button.new()
 	button.name = "HeroCard%d" % level_id
 	button.set_meta("character_id", character_id)
 	button.set_meta("source_level", level_id)
-	button.custom_minimum_size = Vector2(0, 400 if compact else 310)
+	button.custom_minimum_size = Vector2(0, 370)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	# Story films remain available while the associated gameplay token is locked.
 	button.disabled = false
@@ -193,13 +223,13 @@ func _build_hero_card(character: Dictionary) -> Button:
 	button.add_child(margin)
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	margin.add_theme_constant_override("margin_left", 16)
+	margin.add_theme_constant_override("margin_left", 20)
 	margin.add_theme_constant_override("margin_top", 16)
-	margin.add_theme_constant_override("margin_right", 16)
+	margin.add_theme_constant_override("margin_right", 20)
 	margin.add_theme_constant_override("margin_bottom", 16)
 
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 12)
+	row.add_theme_constant_override("separation", 16)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin.add_child(row)
 
@@ -207,18 +237,18 @@ func _build_hero_card(character: Dictionary) -> Button:
 
 	var details := VBoxContainer.new()
 	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	details.add_theme_constant_override("separation", 4 if compact else 2)
+	details.add_theme_constant_override("separation", 2)
 	details.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(details)
 
-	var name_label := _make_label(str(character.get("name", "Hero")), 24 if compact else 26, Color("FFF4D3"), TITLE_FONT)
+	var name_label := _make_label(str(character.get("name", "Hero")).to_upper(), 28, Color("FFF4D3"), TITLE_FONT)
 	name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	name_label.custom_minimum_size.y = 44 if compact else 40
 	name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	name_label.add_theme_color_override("font_outline_color", WOOD_DARK)
-	name_label.add_theme_constant_override("outline_size", 4)
-	var name_style := _make_style(BANNER_RED, GOLD, 3, 12)
+	name_label.add_theme_constant_override("outline_size", 0)
+	var name_style := _make_style(Color("981F17"), Color("B05524"), 1, 20)
 	name_style.content_margin_top = 4.0
 	name_style.content_margin_bottom = 4.0
 	name_label.add_theme_stylebox_override("normal", name_style)
@@ -234,7 +264,7 @@ func _build_hero_card(character: Dictionary) -> Button:
 	theme_label.custom_minimum_size.y = 36 if compact else 32
 	theme_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	theme_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var theme_style := _make_style(Color("E7B755"), Color("B87520"), 2, 9)
+	var theme_style := _make_style(Color("FFD264"), Color("C38A29"), 2, 9)
 	theme_style.content_margin_top = 4.0
 	theme_style.content_margin_bottom = 4.0
 	theme_label.add_theme_stylebox_override("normal", theme_style)
@@ -262,24 +292,39 @@ func _build_hero_card(character: Dictionary) -> Button:
 
 func _build_portrait(character: Dictionary, unlocked: bool, compact: bool) -> PanelContainer:
 	var portrait_frame := PanelContainer.new()
-	portrait_frame.custom_minimum_size = Vector2(108, 0) if compact else Vector2(150, 0)
+	portrait_frame.custom_minimum_size = Vector2(156, 0)
 	portrait_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	portrait_frame.add_theme_stylebox_override(
-		"panel",
-		_make_style(Color("7E241E"), GOLD, 5, 18, Color("2D100A78"), 4)
-	)
+	var socket := _make_texture_style(PORTRAIT_SOCKET, 10.0)
+	socket.texture_margin_left = 28.0
+	socket.texture_margin_right = 28.0
+	socket.texture_margin_top = 28.0
+	socket.texture_margin_bottom = 28.0
+	portrait_frame.add_theme_stylebox_override("panel", socket)
 
 	var portrait := TextureRect.new()
 	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	portrait.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	portrait.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	var portrait_path := str(character.get("portrait_path", ""))
 	if not portrait_path.is_empty() and ResourceLoader.exists(portrait_path):
-		portrait.texture = _get_full_body_portrait(portrait_path)
+		portrait.texture = _get_gallery_portrait(int(character.get("source_level", 0)), portrait_path)
 	portrait.modulate = Color.WHITE
 	portrait_frame.add_child(portrait)
 	return portrait_frame
+
+
+func _get_gallery_portrait(level_id: int, fallback_path: String) -> Texture2D:
+	if level_id < 1 or level_id > 6:
+		return _get_full_body_portrait(fallback_path)
+	var key := "gallery_%d" % level_id
+	if _portrait_textures.has(key):
+		return _portrait_textures[key]
+	var atlas := AtlasTexture.new()
+	atlas.atlas = PORTRAIT_ATLAS
+	atlas.region = GALLERY_PORTRAIT_REGIONS[level_id - 1]
+	_portrait_textures[key] = atlas
+	return atlas
 
 
 func _get_full_body_portrait(path: String) -> Texture2D:
@@ -307,12 +352,12 @@ func _build_status_badges(_unlocked: bool, compact: bool, horizontal: bool, leve
 		badges = HBoxContainer.new()
 	else:
 		badges = VBoxContainer.new()
-	badges.custom_minimum_size.x = 0 if horizontal else (110 if compact else 150)
+	badges.custom_minimum_size.x = 0 if horizontal else 156
 	badges.add_theme_constant_override("separation", 12)
 	badges.alignment = BoxContainer.ALIGNMENT_CENTER
 	badges.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	var watched: bool = progress_manager.has_method("is_story_watched") and bool(progress_manager.is_story_watched(level_id))
+	var watched: bool = progress_manager != null and progress_manager.has_method("is_story_watched") and bool(progress_manager.is_story_watched(level_id))
 	var story_badge := _make_badge("STORY\nWATCHED" if watched else "WATCH\nSTORY", GREEN, GOLD, compact)
 	story_badge.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	badges.add_child(story_badge)
@@ -320,14 +365,18 @@ func _build_status_badges(_unlocked: bool, compact: bool, horizontal: bool, leve
 
 
 func _make_badge(text_value: String, fill: Color, border: Color, compact: bool) -> Label:
-	var label := _make_label(text_value, 14 if compact else 18, Color.WHITE, STORY_FONT)
-	label.custom_minimum_size.y = 64 if compact else 80
+	var label := _make_label(text_value, 22, Color("FFF9E0"), STORY_FONT)
+	label.custom_minimum_size.y = 94
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.add_theme_color_override("font_outline_color", Color("26140D"))
 	label.add_theme_constant_override("outline_size", 2)
-	var style := _make_style(fill, border, 4, 15, Color("2A120A66"), 3)
-	style.content_margin_left = 38.0 if compact else 46.0
+	var style := _make_texture_style(WATCH_ART, 10.0)
+	style.texture_margin_left = 28.0
+	style.texture_margin_right = 28.0
+	style.texture_margin_top = 26.0
+	style.texture_margin_bottom = 26.0
+	style.content_margin_left = 40.0
 	style.content_margin_right = 8.0
 	label.add_theme_stylebox_override("normal", style)
 	var arrow := TextureRect.new()
@@ -339,14 +388,21 @@ func _make_badge(text_value: String, fill: Color, border: Color, compact: bool) 
 	arrow.anchor_top = 0.5
 	arrow.anchor_bottom = 0.5
 	arrow.offset_left = 10.0
-	arrow.offset_right = 32.0 if compact else 38.0
+	arrow.offset_right = 35.0
 	arrow.offset_top = -17.0
 	arrow.offset_bottom = 17.0
 	return label
 
 
 func _fact_label(text_value: String, compact: bool, description := false) -> Label:
-	var label := _make_label(text_value, 16 if compact else 14, INK, BODY_FONT)
+	var label := _make_label(text_value, 18, INK, BODY_FONT)
+	if not description:
+		var divider := StyleBoxFlat.new()
+		divider.bg_color = Color.TRANSPARENT
+		divider.border_color = Color("D49B4F")
+		divider.border_width_top = 1
+		divider.content_margin_top = 4.0
+		label.add_theme_stylebox_override("normal", divider)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -356,6 +412,8 @@ func _fact_label(text_value: String, compact: bool, description := false) -> Lab
 func _make_label(text_value: String, font_size: int, color: Color, font: Font) -> Label:
 	var label := Label.new()
 	label.text = text_value
+	# Avoid inherited Editor label padding changing biography wraps in previews.
+	label.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
 	label.add_theme_font_override("font", font)
 	label.add_theme_font_size_override("font_size", font_size)
 	label.add_theme_color_override("font_color", color)
@@ -408,6 +466,8 @@ func _make_style(
 
 
 func _get_selected_hero_name() -> String:
+	if progress_manager == null:
+		return "HistoryRoll Explorer"
 	for character: Dictionary in LevelCatalog.get_all_characters():
 		if str(character.get("id", "")) == progress_manager.selected_hero:
 			return str(character.get("name", "Hero"))
@@ -440,6 +500,8 @@ func _play_background_music() -> void:
 
 
 func _on_character_pressed(source_level: int, character_id: String) -> void:
+	if Engine.is_editor_hint():
+		return
 	if progress_manager.is_character_unlocked(character_id):
 		progress_manager.select_hero(character_id)
 	if progress_manager.select_story_level(source_level):
@@ -450,6 +512,8 @@ func _on_character_pressed(source_level: int, character_id: String) -> void:
 
 
 func _on_back_pressed() -> void:
+	if Engine.is_editor_hint():
+		return
 	if scene_change_handler.is_valid():
 		scene_change_handler.call(MAIN_MENU_SCENE)
 	else:
