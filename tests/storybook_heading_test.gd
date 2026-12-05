@@ -44,7 +44,7 @@ func _run() -> void:
 			_check(label != null, filename + " keeps existing heading " + path)
 			if label != null:
 				var rounded_entry := filename == "player_name_entry.tscn"
-				var expected_font: Font = load("res://assets/fonts/CherryBombOne-Regular.ttf") if rounded_entry else ACTIVE_FONT
+				var expected_font: Font = load("res://assets/fonts/BreeSerif-Regular.ttf") if rounded_entry else ACTIVE_FONT
 				_check(label.get_theme_font("font") == expected_font, filename + " assigns its screen heading font")
 				_check(label.get_theme_constant("outline_size") == (6 if rounded_entry else 0), filename + " uses the outline appropriate to its heading font")
 		scene.free()

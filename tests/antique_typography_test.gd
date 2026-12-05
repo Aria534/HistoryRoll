@@ -70,9 +70,9 @@ func _audit_fonts(node: Node, context: String) -> void:
 			if node.has_method("_fit_heading"):
 				is_heading = node.get("heading_font") == null
 			var expected: Font = TITLE_FONT if is_heading else FONT
-			# Name Entry deliberately restores its original rounded local theme.
+			# Name Entry uses reference serif headings/body and rounded action buttons.
 			if context.begins_with("player_name_entry") or context.begins_with("editor/player_name_entry"):
-				expected = NAME_ENTRY_FONT
+				expected = load("res://assets/fonts/Nunito-Variable.ttf") if node is Button else load("res://assets/fonts/BreeSerif-Regular.ttf")
 			if context.begins_with("main_menu_tscn"):
 				expected = NAME_ENTRY_FONT
 			if context.begins_with("splash_screen"):

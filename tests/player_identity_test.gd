@@ -109,7 +109,7 @@ func _test_entry() -> void:
 	await _capture(viewport, "identity_entry_fresh_720x1280.png")
 	_check(screen.name_input.max_length == 30 and screen.name_input.virtual_keyboard_enabled, "input enables native Android keyboard and a 30-character limit")
 	_check(screen.get_node("%WelcomeHeading").visible and screen.get_node("%WelcomeHeading").text == "ENTER YOUR NAME" and screen.get_node("%Subtitle").text == "Enter your name to begin your journey.", "name entry shows the editable reference heading and journey prompt")
-	_check(screen.get_node("Presentation/Artwork").texture.resource_path.ends_with("rounded_entry/panel.png"), "name entry uses the rounded red-and-gold panel artwork")
+	_check(screen.get_node("Presentation/Artwork").texture.resource_path.ends_with("study_reference/panel.png"), "name entry uses the study reference red-and-gold parchment artwork")
 	_check(screen.name_input.size.x >= screen.form.size.x * 0.9 and screen.name_input.size.x <= screen.form.size.x and screen.name_input.get_global_rect().size.y >= 44.0, "wide name field remains inside the form with a touch-friendly height")
 	viewport.gui_release_focus()
 	_click(viewport, screen.name_input.get_global_rect().get_center())
@@ -120,6 +120,12 @@ func _test_entry() -> void:
 	await _frames()
 	_check(screen.name_input.text == "Ana" and screen.character_count.text == "3 / 30" and not screen.continue_button.disabled, "real keyboard typing after one click updates the name and Continue")
 	await _capture(viewport, "identity_entry_focused_720x1280.png")
+	# Exercise the native clear hit target after replacing its decorative icon.
+	var clear_point: Vector2 = screen.name_input.get_global_rect().end - Vector2(46.0, screen.name_input.size.y * 0.5) * screen.presentation.scale
+	_click(viewport, clear_point)
+	await _frames()
+	_check(screen.name_input.text.is_empty() and screen.character_count.text == "0 / 30" and screen.continue_button.disabled, "gold clear icon clears the live field, count and validation state")
+
 	viewport.gui_release_focus()
 	_input(screen, "")
 	_tap(viewport, screen.name_input.get_global_rect().get_center())
@@ -242,7 +248,8 @@ func _test_layout(dimensions: Vector2i) -> void:
 	_check(panel.position.x >= dimensions.x * 0.045 and panel.end.x <= dimensions.x * 0.955, "%s name panel leaves comfortable side margins" % dimensions)
 	_check(panel.get_center().distance_to(Vector2(dimensions) * 0.5) < 1.0, "%s inset panel stays centered" % dimensions)
 	for text_control: Control in [entry.get_node("%WelcomeHeading"), entry.get_node("%Subtitle"), entry.name_input, entry.character_count, entry.back_button, entry.continue_button]:
-		_check(text_control.get_theme_font("font").resource_path == "res://assets/fonts/CherryBombOne-Regular.ttf", "%s %s restores the original rounded font" % [dimensions, text_control.name])
+		var expected_font := "res://assets/fonts/Nunito-ExtraBold.tres" if text_control is Button else "res://assets/fonts/BreeSerif-Regular.ttf"
+		_check(text_control.get_theme_font("font").resource_path == expected_font, "%s %s keeps its reference serif or bold button font" % [dimensions, text_control.name])
 	var title: Label = entry.get_node("%WelcomeHeading")
 	var title_size: Vector2 = title.get_theme_font("font").get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, title.get_theme_font_size("font_size"))
 	_check(title_size.x <= title.size.x and title_size.y + 36.0 <= title.size.y, "%s curved title fits its banner" % dimensions)
