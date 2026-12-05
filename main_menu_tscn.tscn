@@ -474,9 +474,9 @@ vertical_alignment = 1
 [node name="HeroSegments" type="HBoxContainer" parent="ProgressHUD/HeroesPanel"]
 layout_mode = 1
 anchor_left = 0.32
-anchor_top = 0.70
+anchor_top = 0.65
 anchor_right = 0.93
-anchor_bottom = 0.85
+anchor_bottom = 0.80
 mouse_filter = 2
 theme_override_constants/separation = 3
 
