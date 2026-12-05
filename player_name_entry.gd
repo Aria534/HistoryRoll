@@ -2,8 +2,8 @@
 extends Control
 
 const ProgressScript = preload("res://progress_manager.gd")
-const DESIGN_SIZE := Vector2(1024, 1536)
-const NAME_ENTRY_BACKGROUND: Texture2D = preload("res://assets/player_identity/rounded_entry/panel.png")
+const DESIGN_SIZE := Vector2(1024, 1280)
+const NAME_ENTRY_BACKGROUND: Texture2D = preload("res://assets/player_identity/study_reference/panel.png")
 const LEVEL_SELECTION_SCENE := "res://level_selection.tscn"
 const MAIN_MENU_SCENE := "res://main_menu_tscn.tscn"
 const CERTIFICATE_SCENE := "res://certificate.tscn"
@@ -31,7 +31,7 @@ var _keyboard_height := 0
 
 func _ready() -> void:
 	$Presentation/Artwork.texture = NAME_ENTRY_BACKGROUND
-	name_input.custom_minimum_size = Vector2(744.0, 150.0)
+	name_input.custom_minimum_size = Vector2(764.0, 136.0)
 	name_input.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	name_input.mouse_default_cursor_shape = Control.CURSOR_IBEAM
 	name_input.focus_mode = Control.FOCUS_ALL
@@ -92,10 +92,10 @@ func _apply_layout() -> void:
 	%WelcomeHeading.visible = not keyboard_open
 	%Subtitle.visible = not keyboard_open
 	var minimum_height := form.get_combined_minimum_size().y
-	form.size = Vector2(800.0, minimum_height if keyboard_open else maxf(1040.0, minimum_height))
-	var form_bottom := presentation.position.y + (170.0 + form.size.y) * ui_scale
+	form.size = Vector2(820.0, minimum_height if keyboard_open else maxf(934.0, minimum_height))
+	var form_bottom := presentation.position.y + (214.0 + form.size.y) * ui_scale
 	var lift := maxf(0.0, form_bottom - keyboard_top + 24.0 * ui_scale) if _keyboard_height > 0 else 0.0
-	form.position = Vector2((DESIGN_SIZE.x - form.size.x) * 0.5, 170.0 - lift / ui_scale)
+	form.position = Vector2((DESIGN_SIZE.x - form.size.x) * 0.5, 214.0 - lift / ui_scale)
 
 func _on_name_editing_toggled(editing: bool) -> void:
 	# Keep the ready-to-type marker clear even before the first typed character.

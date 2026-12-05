@@ -1,27 +1,29 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://player_name_entry.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/player_identity/rounded_entry/panel.png" id="2_art"]
-[ext_resource type="Theme" path="res://assets/player_identity/rounded_entry/entry_theme.tres" id="3_theme"]
-[ext_resource type="FontFile" path="res://assets/fonts/CherryBombOne-Regular.ttf" id="4_font"]
-[ext_resource type="Texture2D" path="res://assets/player_identity/rounded_entry/continue.svg" id="5_green"]
+[ext_resource type="Texture2D" path="res://assets/player_identity/study_reference/panel.png" id="2_art"]
+[ext_resource type="Theme" path="res://assets/player_identity/study_reference/entry_theme.tres" id="3_theme"]
+[ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="4_font"]
+[ext_resource type="Texture2D" path="res://assets/player_identity/study_reference/continue.svg" id="5_green"]
 [ext_resource type="Texture2D" path="res://assets/player_identity/rounded_entry/back_arrow.svg" id="6_back"]
 [ext_resource type="Texture2D" path="res://assets/player_identity/rounded_entry/continue_arrow.svg" id="7_next"]
+
+[ext_resource type="Texture2D" path="res://assets/player_identity/study_reference/room.png" id="9_room"]
 
 [ext_resource type="Shader" path="res://assets/level_selection_pixel/rounded_reference/curved_title.gdshader" id="8_curve"]
 
 [sub_resource type="ShaderMaterial" id="NameTitleCurve"]
 resource_local_to_scene = true
 shader = ExtResource("8_curve")
-shader_parameter/label_width = 800.0
+shader_parameter/label_width = 820.0
 shader_parameter/curve_height = 36.0
 
 [sub_resource type="StyleBoxTexture" id="Green"]
 texture = ExtResource("5_green")
-texture_margin_left = 84.0
-texture_margin_right = 84.0
-texture_margin_top = 74.0
-texture_margin_bottom = 74.0
+texture_margin_left = 90.0
+texture_margin_right = 90.0
+texture_margin_top = 0.0
+texture_margin_bottom = 0.0
 content_margin_left = 44.0
 content_margin_right = 44.0
 content_margin_top = 28.0
@@ -29,10 +31,10 @@ content_margin_bottom = 28.0
 
 [sub_resource type="StyleBoxTexture" id="GreenHover"]
 texture = ExtResource("5_green")
-texture_margin_left = 84.0
-texture_margin_right = 84.0
-texture_margin_top = 74.0
-texture_margin_bottom = 74.0
+texture_margin_left = 90.0
+texture_margin_right = 90.0
+texture_margin_top = 0.0
+texture_margin_bottom = 0.0
 content_margin_left = 44.0
 content_margin_right = 44.0
 content_margin_top = 28.0
@@ -41,10 +43,10 @@ modulate_color = Color(1.08, 1.06, 1, 1)
 
 [sub_resource type="StyleBoxTexture" id="GreenPressed"]
 texture = ExtResource("5_green")
-texture_margin_left = 84.0
-texture_margin_right = 84.0
-texture_margin_top = 74.0
-texture_margin_bottom = 74.0
+texture_margin_left = 90.0
+texture_margin_right = 90.0
+texture_margin_top = 0.0
+texture_margin_bottom = 0.0
 content_margin_left = 44.0
 content_margin_right = 44.0
 content_margin_top = 28.0
@@ -75,7 +77,7 @@ grow_vertical = 2
 script = ExtResource("1_script")
 theme = ExtResource("3_theme")
 
-[node name="Backdrop" type="ColorRect" parent="."]
+[node name="Backdrop" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -83,12 +85,14 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.12, 0.035, 0.01, 1)
+texture = ExtResource("9_room")
+expand_mode = 1
+stretch_mode = 6
 
 [node name="Presentation" type="Control" parent="."]
 layout_mode = 0
 offset_right = 1024.0
-offset_bottom = 1536.0
+offset_bottom = 1280.0
 mouse_filter = 2
 
 [node name="Artwork" type="TextureRect" parent="Presentation"]
@@ -106,19 +110,19 @@ stretch_mode = 5
 [node name="Form" type="VBoxContainer" parent="Presentation"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 112.0
-offset_top = 170.0
-offset_right = 912.0
-offset_bottom = 1210.0
-theme_override_constants/separation = 22
+offset_left = 102.0
+offset_top = 214.0
+offset_right = 922.0
+offset_bottom = 1148.0
+theme_override_constants/separation = 18
 alignment = 0
 
 [node name="WelcomeHeading" type="Label" parent="Presentation/Form"]
 material = SubResource("NameTitleCurve")
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0, 148)
-theme_override_font_sizes/font_size = 70
+custom_minimum_size = Vector2(0, 156)
+theme_override_font_sizes/font_size = 76
 theme_override_fonts/font = ExtResource("4_font")
 theme_override_colors/font_color = Color(1, 0.95, 0.8, 1)
 theme_override_colors/font_outline_color = Color(0.20, 0.035, 0.005, 1)
@@ -134,7 +138,7 @@ mouse_filter = 2
 [node name="Subtitle" type="Label" parent="Presentation/Form"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(704, 252)
+custom_minimum_size = Vector2(740, 176)
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 54
 text = "Enter your name to begin your journey."
@@ -147,7 +151,7 @@ mouse_filter = 2
 [node name="NameInput" type="LineEdit" parent="Presentation/Form"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(744, 150)
+custom_minimum_size = Vector2(764, 136)
 size_flags_horizontal = 4
 placeholder_text = "Enter your name..."
 max_length = 30
@@ -160,7 +164,7 @@ caret_blink = false
 [node name="CharacterCount" type="Label" parent="Presentation/Form"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0, 68)
+custom_minimum_size = Vector2(0, 72)
 theme_override_font_sizes/font_size = 48
 text = "0 / 30"
 horizontal_alignment = 1
@@ -170,7 +174,7 @@ mouse_filter = 2
 [node name="ValidationLabel" type="Label" parent="Presentation/Form"]
 unique_name_in_owner = true
 layout_mode = 2
-custom_minimum_size = Vector2(0, 64)
+custom_minimum_size = Vector2(0, 62)
 theme_override_font_sizes/font_size = 27
 theme_override_colors/font_color = Color(0.55, 0.035, 0.01, 1)
 horizontal_alignment = 1
@@ -181,7 +185,7 @@ mouse_filter = 2
 
 [node name="Buttons" type="HBoxContainer" parent="Presentation/Form"]
 layout_mode = 2
-custom_minimum_size = Vector2(0, 168)
+custom_minimum_size = Vector2(0, 154)
 theme_override_constants/separation = 32
 
 [node name="BackButton" type="Button" parent="Presentation/Form/Buttons"]
