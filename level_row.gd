@@ -19,7 +19,7 @@ const LOCKED_FRAME := preload("res://assets/level_selection_pixel/level_row_lock
 			portrait_rect.texture = value
 @export var row_texture: Texture2D
 @export var use_embedded_artwork: bool = true
-# Keep the separately framed pixel portrait when using editable row lettering.
+# Keep the separately framed portrait when using editable row lettering.
 @export var use_separate_portrait: bool = false:
 	set(value):
 		use_separate_portrait = value
@@ -71,7 +71,7 @@ func _update_portrait_layout() -> void:
 	frame_rect.offset_left = size.x * (200.0 / 1168.0) if separate else 0.0
 	portrait_rect.position = Vector2.ZERO
 	portrait_rect.size = Vector2(frame_rect.offset_left + 12.0, size.y) if separate else Vector2(180.0, 148.0)
-	portrait_rect.stretch_mode = TextureRect.STRETCH_SCALE if separate else TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	portrait_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	var framed_material := portrait_rect.material as ShaderMaterial
 	if framed_material != null:
 		framed_material.set_shader_parameter("framed", separate)

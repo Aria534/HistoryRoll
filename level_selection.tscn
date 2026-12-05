@@ -5,12 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://dsed8h1y1rn4w" path="res://assets/level_selection_pixel/rounded_reference/back.svg" id="3_back"]
 [ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="4_font"]
 [ext_resource type="PackedScene" path="res://level_row.tscn" id="5_row"]
-[ext_resource type="Texture2D" uid="uid://crso6usgfeo1r" path="res://assets/level_selection_pixel/lapulapu.png" id="6_lapulapu"]
-[ext_resource type="Texture2D" uid="uid://cjs4rfbp0bdq1" path="res://assets/level_selection_pixel/bonifacio.png" id="7_bonifacio"]
-[ext_resource type="Texture2D" uid="uid://b1h56krfonq08" path="res://assets/level_selection_pixel/rizal.png" id="8_rizal"]
-[ext_resource type="Texture2D" uid="uid://e52rtyhfslkx" path="res://assets/level_selection_pixel/luna.png" id="9_luna"]
-[ext_resource type="Texture2D" uid="uid://dnb4scenw3w2w" path="res://assets/level_selection_pixel/aquino.png" id="10_aquino"]
-[ext_resource type="Texture2D" uid="uid://bsje3efmemqv1" path="res://assets/level_selection_pixel/mabini.png" id="11_mabini"]
 [ext_resource type="Texture2D" uid="uid://vqxn85bluepf" path="res://assets/fonts/storybook/level_banner_blank.png" id="12_title_frame"]
 [ext_resource type="Texture2D" path="res://assets/level_selection_pixel/rounded_reference/play_blank.png" id="13_play_frame"]
 [ext_resource type="Texture2D" uid="uid://xmu4a7amehd5" path="res://assets/level_selection_pixel/rounded_reference/icon_base.svg" id="14_help"]
@@ -19,7 +13,7 @@
 [ext_resource type="Script" uid="uid://dn7p550u6nijw" path="res://how_to_play_panel.gd" id="17_help_layout"]
 [ext_resource type="Texture2D" uid="uid://dvg655oabashr" path="res://assets/how_to_play_ui/library/frame.png" id="18_help_art"]
 [ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="19_help_body"]
-[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="20_round_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="20_round_font"]
 [ext_resource type="Script" uid="uid://1une6qq2i245" path="res://curved_title_label.gd" id="21_curve_label"]
 [ext_resource type="Shader" uid="uid://xkg7a4mrsawe" path="res://assets/level_selection_pixel/rounded_reference/curved_title.gdshader" id="22_curve_shader"]
 [ext_resource type="Texture2D" uid="uid://i0ofebakg1ap" path="res://assets/level_selection_pixel/parchment_forest/back.svg" id="23_i3sc1"]
@@ -27,6 +21,8 @@
 [ext_resource type="FontFile" path="res://assets/fonts/vintage_headings/IMFeENsc28P.ttf" id="heading_font"]
 
 [ext_resource type="Theme" path="res://assets/fonts/antique/theme.tres" id="antique_theme"]
+[ext_resource type="Texture2D" path="res://assets/level_selection_pixel/serif_reference/portraits.png" id="24_reference_portraits"]
+[ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="25_reference_serif"]
 
 [sub_resource type="AtlasTexture" id="SkyStrip"]
 atlas = ExtResource("2_background")
@@ -44,12 +40,12 @@ filter_clip = true
 [sub_resource type="ShaderMaterial" id="Material_curved_title"]
 resource_local_to_scene = true
 shader = ExtResource("22_curve_shader")
-shader_parameter/label_width = 840.0
-shader_parameter/curve_height = 36.0
+shader_parameter/label_width = 760.0
+shader_parameter/curve_height = 18.0
 
 [sub_resource type="AtlasTexture" id="Atlas_level1"]
-atlas = ExtResource("6_lapulapu")
-region = Rect2(0, 0, 1254, 1254)
+atlas = ExtResource("24_reference_portraits")
+region = Rect2(24, 24, 464, 464)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_row"]
@@ -58,8 +54,8 @@ region = Rect2(245, 27, 968, 208)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_level2"]
-atlas = ExtResource("7_bonifacio")
-region = Rect2(0, 0, 1254, 1254)
+atlas = ExtResource("24_reference_portraits")
+region = Rect2(536, 24, 464, 464)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_row2"]
@@ -68,8 +64,8 @@ region = Rect2(245, 236, 968, 208)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_level3"]
-atlas = ExtResource("8_rizal")
-region = Rect2(0, 0, 1254, 1254)
+atlas = ExtResource("24_reference_portraits")
+region = Rect2(24, 536, 464, 464)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_row3"]
@@ -78,8 +74,8 @@ region = Rect2(245, 445, 968, 203)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_level4"]
-atlas = ExtResource("9_luna")
-region = Rect2(0, 0, 1254, 1254)
+atlas = ExtResource("24_reference_portraits")
+region = Rect2(536, 536, 464, 464)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_row4"]
@@ -88,8 +84,8 @@ region = Rect2(245, 644, 968, 204)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_level5"]
-atlas = ExtResource("10_aquino")
-region = Rect2(0, 0, 1254, 1254)
+atlas = ExtResource("24_reference_portraits")
+region = Rect2(24, 1048, 464, 464)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_row5"]
@@ -98,8 +94,8 @@ region = Rect2(245, 845, 968, 201)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_level6"]
-atlas = ExtResource("11_mabini")
-region = Rect2(0, 0, 1254, 1254)
+atlas = ExtResource("24_reference_portraits")
+region = Rect2(536, 1048, 464, 464)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas_row6"]
@@ -391,8 +387,8 @@ theme_override_colors/font_shadow_color = Color(0.35, 0.13, 0.025, 1)
 theme_override_colors/font_outline_color = Color(0.25, 0.1, 0.03, 1)
 theme_override_constants/shadow_offset_y = 3
 theme_override_constants/outline_size = 3
-theme_override_fonts/font = SubResource("Font_heading")
-theme_override_font_sizes/font_size = 72
+theme_override_fonts/font = ExtResource("25_reference_serif")
+theme_override_font_sizes/font_size = 68
 text = "?"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -404,10 +400,10 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -380.0
+offset_left = -440.0
 offset_top = 12.0
-offset_right = 380.0
-offset_bottom = 298.0
+offset_right = 440.0
+offset_bottom = 322.0
 grow_horizontal = 2
 mouse_filter = 2
 texture = SubResource("Atlas_title")
@@ -419,38 +415,39 @@ texture_filter = 2
 material = SubResource("Material_curved_title")
 layout_mode = 1
 anchors_preset = -1
-anchor_top = 0.53
+anchor_top = 0.50
 anchor_right = 1.0
-anchor_bottom = 0.87
-offset_left = -40.0
-offset_right = 40.0
+anchor_bottom = 0.90
+offset_left = 60.0
+offset_right = -60.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.8, 1)
-pivot_offset = Vector2(420, 48.62001)
+scale = Vector2(1, 1)
+pivot_offset = Vector2(400, 62)
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(1, 1, 1, 0)
 theme_override_colors/font_outline_color = Color(0.18, 0.045, 0.005, 1)
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 0
 theme_override_constants/outline_size = 0
-theme_override_fonts/font = ExtResource("heading_font")
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 58
 text = "CHOOSE YOUR LEVEL"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 script = ExtResource("21_curve_label")
-curve_height = 36.0
-maximum_font_size = 76
+curve_height = 18.0
+maximum_font_size = 72
+heading_font = ExtResource("25_reference_serif")
 
 [node name="LevelButtonsArea" type="Control" parent="UIRoot" unique_id=1400040509]
 unique_name_in_owner = true
 layout_mode = 1
 anchor_left = 0.1
-anchor_top = 0.2145
-anchor_right = 0.896
-anchor_bottom = 0.82
+anchor_top = 0.235
+anchor_right = 0.91
+anchor_bottom = 0.83
 mouse_filter = 1
 
 [node name="Level1Button" parent="UIRoot/LevelButtonsArea" unique_id=1076678431 instance=ExtResource("5_row")]
@@ -504,7 +501,7 @@ anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_top = -4.0
+offset_top = 0.0
 offset_bottom = 140.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -553,10 +550,10 @@ unique_name_in_owner = true
 texture_filter = 4
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.286
-anchor_top = 0.94
-anchor_right = 0.69
-anchor_bottom = 0.94
+anchor_left = 0.27
+anchor_top = 0.95
+anchor_right = 0.73
+anchor_bottom = 0.95
 offset_top = -154.0
 mouse_default_cursor_shape = 2
 disabled = true
@@ -573,10 +570,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 175.0
+offset_left = 160.0
 offset_top = 22.0
 offset_bottom = -22.0
-offset_right = -52.0
+offset_right = -44.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(1, 0.94, 0.77, 1)
@@ -590,7 +587,7 @@ vertical_alignment = 1
 
 mouse_filter = 2
 script = ExtResource("heading_fit")
-maximum_font_size = 82
+maximum_font_size = 94
 heading_font = ExtResource("20_round_font")
 
 [node name="HelpOverlay" type="Control" parent="UIRoot" unique_id=1676897280]

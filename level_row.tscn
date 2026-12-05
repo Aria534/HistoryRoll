@@ -1,15 +1,10 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://level_row.gd" id="1_row"]
-[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="2_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="2_font"]
 [ext_resource type="Texture2D" path="res://assets/level_selection_pixel/rounded_reference/padlock.svg" id="3_lock"]
-[ext_resource type="Shader" path="res://assets/level_selection_pixel/pixel_portraits/framed_portrait.gdshader" id="4_cutout"]
 
 [ext_resource type="Theme" path="res://assets/fonts/antique/theme.tres" id="antique_theme"]
-
-[sub_resource type="ShaderMaterial" id="Material_pixel_cutout"]
-resource_local_to_scene = true
-shader = ExtResource("4_cutout")
 
 [sub_resource type="StyleBoxEmpty" id="Style_empty"]
 
@@ -53,8 +48,7 @@ offset_bottom = 148.0
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
-texture_filter = 1
-material = SubResource("Material_pixel_cutout")
+texture_filter = 2
 
 [node name="Name" type="Label" parent="."]
 layout_mode = 1
