@@ -1,0 +1,193 @@
+{
+  "task": "Hero Cards gallery reference",
+  "generation_mode": "built-in imagegen",
+  "background": {
+    "prompt": "Use case: historical-scene. Asset type: full-bleed background illustration for a Filipino educational game's Hero Cards screen, portrait 1024 x 1536. Reference images: the user-provided Hero Cards mockup is the visual style reference; the two blank gold UI panel images are only palette references. Generate ONLY the indoor historical wooden gallery room behind the UI, with NO UI panel, NO cards, NO lettering, NO portraits or foreground people. Warm rich reddish-brown polished carved wood walls and floor, arched wooden ceiling beams, soft amber hanging lanterns at upper left and upper right, tall sunlit capiz-style windows along side walls, a few framed sepia Philippine historical landscapes along the side walls, shelves and old books near lower sides, symmetrical front-facing perspective, welcoming educational museum/library atmosphere. The central 85 percent will be covered by UI, so keep detailed windows and frames visible at the extreme left and right and the floor below. Polished colorful illustrated 2D mobile game art matching the user's reference, bold clean edges, warm golden light, no pixel grid, no chibi characters, no watermark, no text, no buttons. Fill every pixel with the room, no borders or black margins.",
+    "selected_file": "exec-f87bf9fc-6fc5-44e0-8d39-71480b99cd43.png"
+  },
+  "portraits": {
+    "prompt": "Use case: stylized-concept. Asset type: production transparent character sprite atlas for HistoryRoll Hero Cards. The user-provided Hero Cards reference with Lapu-Lapu, Andres Bonifacio and Jose Rizal is the character-style reference; ignore blank UI panels and the empty room picture. Create ONE 1024x1536 RGBA atlas with a precise 2-column x 3-row grid of six 512x512 cells. One full-body standing Filipino historical hero per cell, centered in their own cell with at least 36px transparent margin on every side, all heads, hair, hats, arms and toes fully visible. Same polished illustrated chibi style as reference, approximately head-to-body 1:2.3, clean dark outlines, soft warm highlights, detailed expressive faces, consistent lighting and scale, not pixel art. Reading order: TOP LEFT Lapulapu: red headband tied at left, shoulder-length dark hair, warm brown skin, gold earrings and necklace, red patterned cloth and traditional sandals, no weapon; TOP RIGHT Andres Bonifacio: short side-parted dark hair, white long-sleeved shirt, red neckerchief, dark trousers, black shoes, determined friendly expression; MIDDLE LEFT Jose Rizal: neat swept dark hair, small mustache, dark navy late-19th-century suit, white shirt, dark tie, black shoes, a small closed book in one hand; MIDDLE RIGHT Antonio Luna: dark mustache, navy officer's uniform with gold trim and epaulettes, white peaked cap, black boots; BOTTOM LEFT Melchora Aquino: elderly Filipina, silver hair in bun, cream shawl over modest maroon skirt and blouse, gentle smile; BOTTOM RIGHT Apolinario Mabini: slim Filipino man, swept side-parted black hair, formal dark coat and trousers, white shirt, black shoes, calm face. These are stylized game collection icons, not documentary likenesses. No labels, lettering, frames, sockets, backplates, ground, shadows extending outside characters, weapons, scenery, grid lines or watermarks. Real transparent alpha outside each individual character, not a checkerboard or solid background. Keep each sprite strictly within its own 512x512 cell.",
+    "selected_file": "exec-9e697cd7-8cda-4321-a1cf-64674bd22842.png",
+    "grid": {
+      "columns": 2,
+      "rows": 3,
+      "cell_size": 512
+    },
+    "order": [
+      "lapulapu",
+      "andres_bonifacio",
+      "jose_rizal",
+      "antonio_luna",
+      "melchora_aquino",
+      "apolinario_mabini"
+    ],
+    "regions": [
+      [
+        108,
+        25,
+        276,
+        468
+      ],
+      [
+        659,
+        26,
+        229,
+        460
+      ],
+      [
+        141,
+        526,
+        228,
+        482
+      ],
+      [
+        653,
+        524,
+        239,
+        482
+      ],
+      [
+        139,
+        1047,
+        245,
+        472
+      ],
+      [
+        670,
+        1038,
+        202,
+        484
+      ]
+    ],
+    "padding_note": "Regions measured from alpha >16/255 plus 8 pixels of feather padding. PNG pixels were not edited."
+  },
+  "reused_art": [
+    "../heritage_village/card.png",
+    "../heritage_village/frame.png"
+  ],
+  "font": {
+    "path": "res://assets/fonts/BreeSerif-Regular.ttf",
+    "license": "res://assets/fonts/BreeSerif-OFL.txt"
+  },
+  "content": "Existing canonical hero database retained without factual edits.",
+  "verification": {
+    "status": "completed",
+    "engine": "Godot 4.7.1.stable.official.a13da4feb",
+    "date": "2026-12-05",
+    "test_suites": [
+      {
+        "name": "hero_cards_design_test",
+        "mode": "runtime",
+        "passed": 1375,
+        "failed": 0
+      },
+      {
+        "name": "hero_cards_design_test",
+        "mode": "actual Editor preview",
+        "passed": 1189,
+        "failed": 0
+      },
+      {
+        "name": "hero_story_video_player_test",
+        "passed": 206,
+        "failed": 0
+      },
+      {
+        "name": "phase5_content_test (final-roster branch)",
+        "passed": 5,
+        "failed": 0
+      },
+      {
+        "name": "antique_typography_test",
+        "passed": 319,
+        "failed": 0
+      },
+      {
+        "name": "storybook_heading_test",
+        "passed": 229,
+        "failed": 0
+      },
+      {
+        "name": "scene_music_test",
+        "passed": 388,
+        "failed": 0
+      }
+    ],
+    "total_passed": 3711,
+    "total_failed": 0,
+    "render_sizes": [
+      [
+        1024,
+        1536
+      ],
+      [
+        442,
+        663
+      ],
+      [
+        1188,
+        1324
+      ],
+      [
+        720,
+        1280
+      ],
+      [
+        1080,
+        1920
+      ],
+      [
+        1080,
+        2400
+      ]
+    ],
+    "visually_inspected": [
+      "hero_cards_1024x1536.png",
+      "hero_cards_442x663.png",
+      "hero_cards_1024x1536_last_heroes.png",
+      "editor_hero_cards_1024x1536.png"
+    ],
+    "coverage": [
+      "all six heroes",
+      "complete biography, contribution dates, death and legacy",
+      "full-body portraits and alpha bounds",
+      "three initial cards fit at 1024x1536",
+      "scroll to sixth hero",
+      "all six Watch Story routes and Main Menu Back",
+      "locked story browsing does not select a gameplay token",
+      "watched-story indicator",
+      "long selected-hero names fit without enlarging frame",
+      "Music ON/OFF preserved"
+    ],
+    "notes": [
+      "No real Android device test performed.",
+      "Existing external-editor launch warnings and Editor renderer shutdown resource warnings remain; no GDScript or parse errors in final suites.",
+      "At shorter portrait aspect ratios, scroll to read remaining cards; historical information is retained.",
+      "No progress save reset or changes to gameplay, hero database, progression, or audio systems."
+    ]
+  },
+  "created_files": [
+    "assets/hero_cards_ui/gallery_reference/background.png",
+    "assets/hero_cards_ui/gallery_reference/gallery_chibi.png",
+    "assets/hero_cards_ui/gallery_reference/header.svg",
+    "assets/hero_cards_ui/gallery_reference/back_circle.svg",
+    "assets/hero_cards_ui/gallery_reference/watch_story.svg",
+    "assets/hero_cards_ui/gallery_reference/portrait_socket.svg",
+    "assets/hero_cards_ui/gallery_reference/play_arrow.svg",
+    "assets/hero_cards_ui/gallery_reference/footer.svg",
+    "assets/hero_cards_ui/gallery_reference/source.json"
+  ],
+  "modified_files": [
+    "hero_cards.gd",
+    "hero_cards.tscn",
+    "tests/hero_cards_design_test.gd",
+    "tests/antique_typography_test.gd"
+  ],
+  "native_ui": "SVG header, circular Back, portrait sockets, Watch Story skin/arrow and footer ornament; all educational text remains native Godot Labels.",
+  "manual_check": [
+    "Open hero_cards.tscn in the 2D Editor; cards should appear without running the game.",
+    "Run F5, open Hero Cards, scroll through all six heroes.",
+    "Click Watch Story to open the matching existing video player.",
+    "Use the small red Back arrow in the top selected-hero strip to return to Main Menu."
+  ]
+}
