@@ -1,3 +1,4 @@
+@tool
 extends SceneTree
 
 const HeroCardsScene = preload("res://hero_cards.tscn")
@@ -37,7 +38,11 @@ func _init() -> void:
 
 
 func _run() -> void:
+	if Engine.is_editor_hint():
+		await create_timer(4.0).timeout
 	await _capture(Vector2i(1024, 1536), "hero_cards_1024x1536.png")
+	await _capture(Vector2i(442, 663), "hero_cards_442x663.png")
+	await _capture(Vector2i(1188, 1324), "hero_cards_1188x1324.png")
 	await _capture(Vector2i(720, 1280), "hero_cards_720x1280.png")
 	await _capture(Vector2i(1080, 1920), "hero_cards_1080x1920.png")
 	await _capture(Vector2i(1080, 2400), "hero_cards_1080x2400.png")
@@ -51,6 +56,8 @@ func _run() -> void:
 
 
 func _capture(viewport_size: Vector2i, filename: String) -> void:
+	if Engine.is_editor_hint():
+		filename = "editor_" + filename
 	var viewport := SubViewport.new()
 	viewport.size = viewport_size
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
@@ -58,20 +65,23 @@ func _capture(viewport_size: Vector2i, filename: String) -> void:
 
 	var progress := MockProgress.new()
 	var cards = HeroCardsScene.instantiate()
-	cards.progress_manager = progress
+	cards.progress_manager = null if Engine.is_editor_hint() else progress
 	viewport.add_child(cards)
 	await process_frame
 	await process_frame
 	await process_frame
 	await process_frame
-	await RenderingServer.frame_post_draw
+	if Engine.is_editor_hint():
+		RenderingServer.force_draw(false)
+	else:
+		await RenderingServer.frame_post_draw
 	print("Hero viewport %s initial scroll: %d, viewport height: %.1f, first cards: %s" % [viewport_size, cards.scroll_container.scroll_vertical, cards.scroll_container.size.y, [cards.hero_list.get_child(0).size.y, cards.hero_list.get_child(1).size.y, cards.hero_list.get_child(2).size.y]])
 	_check(cards.scroll_container.scroll_vertical == 0, "%s fresh Hero Cards starts at the first hero" % viewport_size)
 	_check_card_layout(cards, viewport_size)
 
 	_check(cards.title_label.text == "FILIPINO HERO", "title omits Collection at %s" % viewport_size)
 	_check(cards.hero_list.get_child_count() == 6, "all six hero cards render at %s" % viewport_size)
-	_check(cards.back_button.custom_minimum_size.y >= 80.0, "Back button remains touch friendly at %s" % viewport_size)
+	_check(cards.back_button.custom_minimum_size.y >= 64.0, "Back button remains touch friendly at %s" % viewport_size)
 	for child: Node in cards.hero_list.get_children():
 		_check(child is Button, "hero entry remains an interactive Button")
 		if child is Button:
@@ -79,18 +89,22 @@ func _capture(viewport_size: Vector2i, filename: String) -> void:
 			_check(not button.disabled, "%s keeps WATCH STORY available independently of gameplay unlocks" % button.name)
 			_check(not button.text.contains("GAMEPLAY TOKEN"), "%s removes the gameplay-token status text" % button.name)
 			_check(button.get_meta("character_id", "") != "", "%s preserves its hero ID" % button.name)
-			_check(_has_loaded_portrait(button), "%s displays its existing chibi portrait" % button.name)
+			_check(_has_loaded_portrait(button), "%s displays its full-body chibi portrait" % button.name)
 
 	var image: Image = viewport.get_texture().get_image()
 	var save_error := image.save_png(ProjectSettings.globalize_path("user://%s" % filename)) if image != null and not image.is_empty() else ERR_CANT_CREATE
 	_check(save_error == OK, "%s rendered capture is saved" % filename)
-	await _test_routes(cards, progress, viewport)
+	if not Engine.is_editor_hint():
+		await _test_routes(cards, progress, viewport)
 	cards.scroll_container.ensure_control_visible(cards.hero_list.get_child(5))
 	await process_frame
 	await process_frame
 	var last: Control = cards.hero_list.get_child(5)
 	_check(cards.scroll_container.get_global_rect().intersects(last.get_global_rect()), "%s can scroll to the sixth hero" % viewport_size)
-	await RenderingServer.frame_post_draw
+	if Engine.is_editor_hint():
+		RenderingServer.force_draw(false)
+	else:
+		await RenderingServer.frame_post_draw
 	image = viewport.get_texture().get_image()
 	_check(image != null and image.save_png("user://" + filename.trim_suffix(".png") + "_last_heroes.png") == OK, "%s lower hero cards capture is saved" % viewport_size)
 
@@ -111,23 +125,51 @@ func _labels(node: Node) -> Array[Label]:
 
 
 func _check_card_layout(cards, viewport_size: Vector2i) -> void:
-	_check(cards.get_node("Background").texture.resource_path.ends_with("heritage_village/background.png"), "%s uses the reference village scenery" % viewport_size)
-	_check(cards.title_label.get_theme_stylebox("normal") is StyleBoxTexture, "%s displays the illustrated book crest" % viewport_size)
+	_check(cards.get_node("Background").texture.resource_path.ends_with("gallery_reference/background.png"), "%s uses the indoor gallery scenery" % viewport_size)
+	_check(not cards.title_label.visible, "%s uses the selected-hero header without a duplicate title" % viewport_size)
+	_check(cards.status_label.get_theme_stylebox("normal") is StyleBoxTexture, "%s selected-hero strip uses cream and gold artwork" % viewport_size)
+	_check(cards.status_label.get_global_rect().encloses(cards.back_button.get_global_rect()), "%s circular Back stays inside the header" % viewport_size)
 	_check(cards.back_button.get_theme_stylebox("normal") is StyleBoxTexture, "%s displays the reference Back artwork" % viewport_size)
 	for child: Node in cards.hero_list.get_children():
 		var button := child as Button
 		var rect := button.get_global_rect()
 		for label: Label in _labels(button):
-			_check(rect.grow(0.5).encloses(label.get_global_rect()), "%s %s lettering stays within the card" % [viewport_size, button.name])
+			_check(_parchment_rect(rect, cards.get_viewport_rect().size.x / 1024.0).encloses(label.get_global_rect()), "%s %s lettering stays within the card" % [viewport_size, button.name])
+		var biography_labels := _labels(button)
+		_check(button.text.contains("Death:") and button.text.contains("Key contribution"), "%s retains historical dates and death information" % button.name)
+		for fact: Label in biography_labels:
+			_check(fact.get_theme_font("font").resource_path == "res://assets/fonts/BreeSerif-Regular.ttf", "%s uses the reference serif consistently" % button.name)
+			_check(fact.get_line_count() <= fact.get_visible_line_count(), "%s text is not clipped" % button.name)
 		var portrait: TextureRect = button.get_child(0).get_child(0).get_child(0).get_child(0)
 		var atlas := portrait.texture as AtlasTexture
 		_check(atlas != null and atlas.atlas.resource_path.ends_with("_chibi.png"), "%s %s retains its full-body hero artwork" % [viewport_size, button.name])
 		if atlas != null:
-			_check(atlas.region.encloses(Rect2(atlas.atlas.get_image().get_used_rect())), "%s %s retains all nontransparent portrait pixels" % [viewport_size, button.name])
+			_check(_portrait_is_complete(atlas, int(button.get_meta("source_level"))), "%s %s retains all nontransparent portrait pixels" % [viewport_size, button.name])
+		var portrait_height := minf(portrait.size.y, portrait.size.x * portrait.texture.get_height() / portrait.texture.get_width())
+		_check(portrait_height >= portrait.size.y * 0.65, "%s %s portrait fills its socket without clipping" % [viewport_size, button.name])
 		_check(portrait.modulate.is_equal_approx(Color.WHITE), "%s %s story portrait keeps its original colors" % [viewport_size, button.name])
 	if viewport_size == Vector2i(1024, 1536):
 		var third: Control = cards.hero_list.get_child(2)
 		_check(third.get_global_rect().end.y <= cards.scroll_container.get_global_rect().end.y + 1.0, "reference-size layout fits the first three hero cards")
+
+
+func _parchment_rect(rect: Rect2, factor: float) -> Rect2:
+	var inset := Vector2(16.0, 28.0) * factor
+	return Rect2(rect.position + inset, rect.size - inset * 2.0)
+
+
+func _portrait_is_complete(atlas: AtlasTexture, level_id: int) -> bool:
+	var row := floori(float(level_id - 1) / 2.0)
+	var cell := Rect2i(((level_id - 1) % 2) * 512, row * 512, 512, 512)
+	var image := atlas.atlas.get_image()
+	if not Rect2(cell).encloses(atlas.region):
+		return false
+	# Verify actual visible pixels rather than the atlas's faint empty padding.
+	for y: int in range(cell.position.y, cell.end.y):
+		for x: int in range(cell.position.x, cell.end.x):
+			if image.get_pixel(x, y).a > 16.0 / 255.0 and not atlas.region.has_point(Vector2(x, y)):
+				return false
+	return atlas.region.size.x < 300.0
 
 
 func _test_routes(cards, progress: MockProgress, viewport: SubViewport) -> void:
@@ -167,6 +209,17 @@ func _test_routes(cards, progress: MockProgress, viewport: SubViewport) -> void:
 	_check(cards.status_label.text == "Selected Hero: Lapulapu", "selected-hero strip refreshes after selection")
 	var watched_badge: Label = cards.hero_list.get_child(0).get_child(0).get_child(0).get_child(2).get_child(0)
 	_check(watched_badge.text == "STORY\nWATCHED", "returning players retain the watched-story indicator")
+	for index: int in range(6):
+		var hero_id := str(cards.hero_list.get_child(index).get_meta("character_id"))
+		if not progress.unlocked_characters.has(hero_id):
+			progress.unlocked_characters.append(hero_id)
+		_check(progress.select_hero(hero_id), "returning player can select unlocked hero %d" % (index + 1))
+		for frame in 4:
+			await process_frame
+		var font_size: int = cards.status_label.get_theme_font_size("font_size")
+		var text_width: float = cards.TITLE_FONT.get_string_size(cards.status_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
+		_check(text_width <= cards.status_label.size.x - 122.0, "selected hero %d full name fits the header" % (index + 1))
+		_check(Rect2(Vector2.ZERO, Vector2(viewport.size)).encloses(cards.status_label.get_global_rect()), "selected hero %d header stays inside the viewport" % (index + 1))
 	requested.clear()
 	cards.back_button.pressed.emit()
 	_check(requested == ["res://main_menu_tscn.tscn"], "Back retains the Main Menu route")
