@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-05",
+  "request": "Match the supplied illustrated, serif CHOOSE YOUR LEVEL screen while retaining existing HistoryRoll progression and navigation.",
+  "artwork": {
+    "mode": "built-in image_gen",
+    "created_asset": "res://assets/level_selection_pixel/serif_reference/portraits.png",
+    "dimensions": [
+      1024,
+      1536
+    ],
+    "grid": "2 columns x 3 rows of 512x512 cells",
+    "order": [
+      "Lapulapu",
+      "Andres Bonifacio",
+      "Jose Rizal",
+      "Antonio Luna",
+      "Melchora Aquino",
+      "Apolinario Mabini"
+    ],
+    "prompt": "Use case: ui-mockup / illustration-story. Create a production portrait sprite atlas for HistoryRoll Level Selection. Reference role: the user's latest complete CHOOSE YOUR LEVEL image with ADULT ILLUSTRATED hero portraits and serif lettering is the character/style reference; the other background/blank banner/chibi-row images are existing project context, do NOT copy the chibi characters. Exact canvas 1024x1536, TWO equal columns and THREE equal rows, six square 512x512 cells aligned exactly with no gutters between cell boundaries. In EACH cell center ONE complete gold octagonal portrait medallion, outer frame bounding x30..482 and y30..482 relative to that cell. Genuine transparent background around every medallion. Each medallion has the same thick cream/gold beveled octagonal border and dark brown outline, flat warm dark brown inset. Fill inset with a bust portrait with historically appropriate clothing, head and shoulders, mature natural adult proportions, small realistic eyes, dignified gentle expression, polished clean illustrated semi-realistic cartoon shading, crisp outlines. No chibi proportions, no huge eyes. All characters face slightly toward the right, consistent light from upper left. Keep faces entirely inside inner octagon; include full head/hair with a little space above.\nCell order is CRITICAL: TOP LEFT Lapulapu, mature Filipino man with shoulder-length black hair, plain red headband, clean-shaven face, traditional warm cream/gold draped clothing at shoulders; TOP RIGHT Andres Bonifacio, adult Filipino man with short side-parted black hair, clean-shaven, white camisa and tied red neckerchief; MIDDLE LEFT Jose Rizal, adult Filipino man with neatly side-parted black hair, thin short mustache, black suit, white high collar and black bow tie; MIDDLE RIGHT General Antonio Luna, adult Filipino man with a thick curled black mustache, blue military uniform with gold collar details and matching historical blue/cream peaked cap with small gold badge; BOTTOM LEFT Melchora Aquino, elderly Filipina with silver hair in a low bun, gentle wrinkles, cream shawl over dark red blouse; BOTTOM RIGHT Apolinario Mabini, adult Filipino man with short black hair, slender face, small thin mustache, black coat, white shirt and dark bow tie.\nEvery cell has ONLY its single framed portrait. No lettering, no names, no numbers, no UI cards, no locks, no banner, no scenery, no objects outside medallions. Do not add figures, duplicate any hero, or swap the order. No extra outer grid or separators. The atlas will be cropped into six independent Godot AtlasTexture resources, so keep every full frame inside its own 512px square with clear 30px transparent padding. Match the adult character rendering of the user's reference and the project's warm illustrated courtyard. Actual transparent alpha outside the six framed silhouettes, no black matte.",
+    "original_generated_file": "exec-5b95b126-59fc-4941-a189-7c88a1a5362d.png",
+    "processing": "Selected PNG copied unchanged. Godot AtlasTexture resources select each framed portrait at (24 + column*512,24 + row*512,464,464); no raster cropping or pixel editing.",
+    "transparency": "Genuine exterior alpha verified: sampled canvas corners and cell boundary alpha 0. Portraits are rendered by native TextureRects with aspect preservation and linear filtering.",
+    "historical_note": "Stylized illustrative likenesses matching the supplied reference; no claim that they are authenticated contemporary portraits. Hero biographies and historical data were not changed."
+  },
+  "reused_artwork": [
+    "res://assets/level_selection_pixel/heritage_courtyard/background.png",
+    "res://assets/fonts/storybook/level_banner_blank.png",
+    "res://assets/fonts/antique/rows_blank.png",
+    "res://assets/level_selection_pixel/rounded_reference/play_blank.png",
+    "res://assets/level_selection_pixel/rounded_reference/back.svg",
+    "res://assets/level_selection_pixel/rounded_reference/icon_base.svg",
+    "res://assets/level_selection_pixel/rounded_reference/padlock.svg"
+  ],
+  "typography": {
+    "font": "Bree Serif",
+    "font_path": "res://assets/fonts/BreeSerif-Regular.ttf",
+    "license": "res://assets/fonts/BreeSerif-OFL.txt",
+    "roles": [
+      "CHOOSE YOUR LEVEL",
+      "Complete level and hero names",
+      "PLAY",
+      "Help question-mark glyph"
+    ],
+    "heading": "Larger illustrated title with a gentle 18px arch, uniform glyph proportions and added inner padding; maximum font size 72.",
+    "names": "Existing font fitting preserves the complete names on one line at all nine tested portrait sizes, shrinking when necessary.",
+    "match": "Consistent serif recreation with the existing bundled licensed font. Exact reference typeface unidentified."
+  },
+  "integration": {
+    "modified_files": [
+      "level_selection.tscn",
+      "level_row.gd",
+      "level_row.tscn",
+      "tests/level_selection_test.gd",
+      "tests/level_selection_layout_test.gd",
+      "tests/antique_typography_test.gd",
+      "tests/storybook_heading_test.gd"
+    ],
+    "created_files": [
+      "portraits.png",
+      "portraits.png.import",
+      "source.json"
+    ],
+    "layout": [
+      "Title banner width 880 on the existing 1086x1448 design canvas",
+      "Rows retain native independently adjustable controls and complete live labels",
+      "Existing layout anchors adjusted slightly for title/list spacing and consistent fourth-row alignment",
+      "PLAY centered at anchors 0.27-0.73 with its existing red/gold artwork",
+      "New already-framed portraits use keep-aspect rendering; old procedural pixel socket material removed from the shared row scene to avoid a duplicate frame"
+    ],
+    "preserved": [
+      "All existing scene nodes, node names, and hierarchy",
+      "Existing level_selection.gd controller and button animations",
+      "ProgressManager unlock, save, returning-player and completion behavior",
+      "Existing locked-level access checks and dynamic removal of locks",
+      "Existing PLAY, Back, Help and GOT IT signal handlers",
+      "Existing visible How to Play content",
+      "Main Menu, gameplay, Hero Cards, story, settings and audio systems",
+      "All previous portrait and background assets retained at their original paths"
+    ],
+    "save_handling": "No actual progress reset or hardcoded locked levels. Fresh-player and returning-player verification uses isolated test save paths."
+  },
+  "verification": {
+    "engine": "Godot 4.7.1 stable a13da4feb, desktop Compatibility renderer, Dummy audio",
+    "runtime_suites": {
+      "level_selection_layout": {
+        "passed": 1477,
+        "failed": 0
+      },
+      "level_selection": {
+        "passed": 97,
+        "failed": 0
+      },
+      "antique_typography": {
+        "passed": 320,
+        "failed": 0
+      },
+      "storybook_headings": {
+        "passed": 229,
+        "failed": 0
+      }
+    },
+    "runtime_checks_passed": 2123,
+    "editor_typography_checks": {
+      "passed": 486,
+      "failed": 0
+    },
+    "total_checks_passed": 2609,
+    "failed": 0,
+    "viewport_sizes": [
+      [
+        1024,
+        1536
+      ],
+      [
+        720,
+        1280
+      ],
+      [
+        1086,
+        1448
+      ],
+      [
+        1124,
+        1399
+      ],
+      [
+        1080,
+        1920
+      ],
+      [
+        1080,
+        2340
+      ],
+      [
+        1080,
+        2400
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        442,
+        663
+      ]
+    ],
+    "visually_reviewed": [
+      "Actual 1086x1448 Level Selection render compared to the user reference",
+      "Actual 442x663 phone render",
+      "Actual 1024x1536 Editor-mode typography preview"
+    ],
+    "functional_checks": [
+      "Fresh Level 1 unlocked, Levels 2-6 disabled with five visible padlocks",
+      "Completing Level 1 removes Level 2 lock via existing ProgressManager",
+      "Completing Level 2 removes Level 3 lock via existing ProgressManager",
+      "Unlocked states survive save reload",
+      "Returning-player states retain legitimate unlocks",
+      "Full hero names fit one line and do not overlap padlocks",
+      "Adult portrait frames and faces preserve their proportions",
+      "Level buttons stay independently positionable in Godot's 2D Editor",
+      "Real PLAY pointer hit test routes to existing gameplay",
+      "Duplicate PLAY cannot request two transitions",
+      "Back returns to actual Main Menu",
+      "Help opens the existing populated How to Play overlay and GOT IT closes it",
+      "Real Main Menu Start opens the actual selection path and locks follow actual saved progress"
+    ],
+    "notes": [
+      "Existing shared test/Editor harnesses emit ObjectDB/resource and renderer cleanup warnings at shutdown; all listed checks exited successfully.",
+      "Editor import reports the existing external-editor launch issue and falls back to the internal editor.",
+      "No physical Android device testing was performed."
+    ],
+    "screenshots": [
+      "user://level_selection_reference_1086x1448.png",
+      "user://level_selection_442x663.png",
+      "user://level_selection_720x1280.png",
+      "user://antique_editor_level_selection_1024x1536.png"
+    ],
+    "manual_check": "Stop the old running game, press F5, open Start Game and continue to Level Selection. Confirm portrait/serif design, select an unlocked level and press PLAY. Check Back and the populated ? help overlay. No Inspector configuration or signal wiring is required."
+  }
+}
