@@ -17,6 +17,7 @@ func _init() -> void: call_deferred("_run")
 func _run() -> void:
 	for level_id: int in range(1, 7):
 		await _capture_level(level_id, Vector2i(1024, 1536), "gameplay_level_%d_1024x1536.png" % level_id)
+	await _capture_level(1, Vector2i(1182, 1330), "gameplay_cream_reference_1182x1330.png")
 	await _capture_level(1, Vector2i(720, 1280), "gameplay_level_1_720x1280.png")
 	await _capture_level(1, Vector2i(1080, 1920), "gameplay_level_1_1080x1920.png")
 	await _capture_level(1, Vector2i(1080, 2400), "gameplay_level_1_1080x2400.png")
@@ -50,10 +51,10 @@ func _capture_level(level_id: int, viewport_size: Vector2i, filename: String) ->
 	_check(_rect_inside(game.roll_button.get_global_rect(), viewport_size), "Level %d bottom Roll Dice stays within the portrait safe area" % level_id)
 	_check(not game.turn_message_label.visible and not game.feedback_label.visible, "Level %d removes the old instruction descriptions" % level_id)
 	if level_id == 1:
-		_check(game.background.texture.resource_path.ends_with("forest_parchment/background.png"), "Level 1 uses the reference pixel-art forest background")
+		_check(game.background.texture.resource_path.ends_with("cream_reference/background.png"), "Level 1 uses the reference illustrated meadow background")
 		var quiz_style := game.quiz_panel.get_theme_stylebox("panel") as StyleBoxTexture
 		_check(
-			quiz_style != null and quiz_style.texture.resource_path.ends_with("quiz_gold/frame.png"),
+			quiz_style != null and quiz_style.texture.resource_path.ends_with("cream_reference/frame.png"),
 			"Level 1 uses the leaf-free cream-and-gold quiz frame"
 		)
 		_check(game.get_node("%DiceLabel").get_parent().has_node("DiceIcon"), "Die Result card includes its decorative die icon")
@@ -75,12 +76,12 @@ func _capture_level(level_id: int, viewport_size: Vector2i, filename: String) ->
 	var roll_title: Label = game.get_node("BottomRollArea/RollButton/RollVisual/RollContents/RollTitle")
 	var die_icon: TextureRect = game.get_node("BottomRollArea/RollButton/RollVisual/RollContents/DieIcon")
 	var roll_style := game.roll_button.get_theme_stylebox("normal") as StyleBoxTexture
-	_check(roll_style != null and roll_style.texture.resource_path.ends_with("forest_parchment/roll_base.png"), "Level %d keeps the existing leaf-free Roll Dice artwork" % level_id)
+	_check(roll_style != null and roll_style.texture.resource_path.ends_with("cream_reference/roll.png"), "Level %d keeps the existing leaf-free Roll Dice artwork" % level_id)
 	_check(die_icon.get_global_rect().end.x <= roll_title.get_global_rect().position.x, "Level %d Roll Dice lettering does not overlap the die icon" % level_id)
 	_check(game.roll_button.get_global_rect().encloses(roll_title.get_global_rect()), "Level %d Roll Dice lettering fits inside its button" % level_id)
 	_check(not game.state_label.visible, "Level %d status bar contains only Position, Score and Shield" % level_id)
 	_check(back_button.icon != null and back_button.text.is_empty(), "Level %d Back uses the wooden reference icon" % level_id)
-	_check(game.quiz_panel.size.y >= 390.0, "Level %d compact popup has sufficient vertical space" % level_id)
+	_check(game.quiz_panel.size.y >= 250.0, "Level %d compact popup has sufficient vertical space" % level_id)
 	_check(_rect_inside(back_button.get_global_rect(), viewport_size), "Level %d Back button respects portrait safe bounds" % level_id)
 	_check(_rect_inside(game.board_panel.get_global_rect(), viewport_size), "Level %d board remains fully visible" % level_id)
 	_check(_rect_inside(game.quiz_panel.get_global_rect(), viewport_size), "Level %d question controls remain fully visible" % level_id)
@@ -145,8 +146,10 @@ func _check_quiz_content(game, label: String) -> void:
 	_check(panel_rect.size.x >= game.get_viewport_rect().size.x * 0.975, "%s popup uses the wider portrait bounds" % label)
 	_check(panel_rect.encloses(game.question_label.get_global_rect()), "%s question stays inside the illustrated frame" % label)
 	_check(panel_rect.encloses(game.answers_grid.get_global_rect()), "%s answers stay inside the illustrated frame" % label)
-	_check(game.question_label.get_global_rect().position.y >= panel_rect.position.y + panel_rect.size.y * 0.23, "%s question clears the sun crest" % label)
-	_check(game.answers_grid.get_global_rect().end.y <= panel_rect.end.y - panel_rect.size.y * 0.29, "%s choices clear the bottom curls and footer" % label)
+	var status_row: Control = game.get_node("MarginContainer/Content/BodyCenter/Body/StatusRow")
+	_check(panel_rect.end.y < status_row.get_global_rect().position.y, "%s question popup keeps the score/shield bar visible" % label)
+	_check(game.question_label.get_global_rect().position.y >= panel_rect.position.y + panel_rect.size.y * 0.14, "%s question clears the top rail" % label)
+	_check(game.answers_grid.get_global_rect().end.y <= panel_rect.end.y - panel_rect.size.y * 0.14, "%s choices clear the bottom curls and footer" % label)
 	_check(game.question_label.get_global_rect().end.y <= game.answers_grid.get_global_rect().position.y, "%s question does not overlap its answers" % label)
 	_check(not game.question_label.text.begins_with("\n"), "%s question has no obsolete spacer line" % label)
 	var question_style: StyleBox = game.question_label.get_theme_stylebox("normal")
@@ -164,8 +167,8 @@ func _check_quiz_content(game, label: String) -> void:
 		var lettering_at_phone_width: float = button.get_theme_font_size("font_size") * 433.0 / game.get_viewport_rect().size.x
 		_check(lettering_at_phone_width >= 15.0, "%s choice %d keeps readable lettering at the screenshot width" % [label, index + 1])
 		var text_height := font.get_multiline_string_size(button.text, HORIZONTAL_ALIGNMENT_CENTER, available_width, button.get_theme_font_size("font_size")).y
-		_check(text_height <= button.size.y * 0.58 + 1.0, "%s choice %d lettering fits within the green inset" % [label, index + 1])
-		_check(style is StyleBoxTexture and style.texture.resource_path.ends_with("quiz_gold/answer.png"), "%s choice %d uses the leaf-free illustrated button" % [label, index + 1])
+		_check(text_height <= button.size.y * 0.64 + 1.0, "%s choice %d lettering fits within the cream face" % [label, index + 1])
+		_check(style is StyleBoxTexture and style.texture.resource_path.ends_with("cream_reference/answer.svg"), "%s choice %d uses the leaf-free illustrated button" % [label, index + 1])
 
 
 func _capture_reference_quizzes() -> void:
@@ -182,6 +185,7 @@ func _capture_reference_quizzes() -> void:
 	# Display-only fixtures exercise each supported layout. They do not alter
 	# the approved question bank or submit answers to the active QuizSession.
 	var fixtures := [
+		{"id": "reference_shrine", "question": "A large bronze statue of Lapu-Lapu stands at the Mactan Shrine.", "choices": ["True", "False"]},
 		{"id": "true_false", "question": "The Battle of Mactan took place in 1521.", "choices": ["True", "False"]},
 		{"id": "reference_true_false", "question": "Lapu-Lapu's victory delayed Spanish colonization of the Philippines for over 40 years.", "choices": ["True", "False"]},
 		{"id": "readable_reference", "question": "Why do we remember Lapu-Lapu today?", "choices": ["He was a famous writer", "He was the first hero to defend Philippine independence", "He built the first stone church"]},
