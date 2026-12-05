@@ -61,7 +61,7 @@ func _test_viewport(viewport_size: Vector2i, capture_name: String) -> void:
 	_check(_rect_is_inside(screen.title_banner.get_global_rect(), viewport_size), "%s title banner stays on-screen" % size_label)
 	var title_label: Label = screen.title_banner.get_node("TitleLabel")
 	var title_art := screen.title_banner.texture as AtlasTexture
-	_check(title_label.get_theme_font("font").resource_path.ends_with("vintage_headings/IMFeENsc28P.ttf"), "%s title uses the shared vintage display font" % size_label)
+	_check(title_label.get_theme_font("font").resource_path.ends_with("BreeSerif-Regular.ttf"), "%s title uses the reference serif display font" % size_label)
 	_check(title_label.get_theme_font("font").get_string_size(title_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, title_label.get_theme_font_size("font_size")).x <= title_label.size.x, "%s title lettering fits its plaque" % size_label)
 	_check(title_label.visible and title_label.text == "CHOOSE YOUR LEVEL", "%s reference crest uses one visible storybook heading" % size_label)
 	_check(title_art != null and title_art.region == Rect2(Vector2.ZERO, title_art.atlas.get_size()), "%s title atlas includes the complete book and banner artwork" % size_label)
@@ -87,12 +87,14 @@ func _test_viewport(viewport_size: Vector2i, capture_name: String) -> void:
 		var button: LevelSelectionRow = screen.level_buttons[level_id]
 		var button_rect := button.get_global_rect()
 		_check(_rect_is_inside(button_rect, viewport_size), "%s Level %d stays on-screen" % [size_label, level_id])
-		_check(not button.use_embedded_artwork and button.use_separate_portrait and button.name_label.visible and button.portrait_rect.visible, "%s Level %d draws a separate pixel portrait and the editable antique lettering once" % [size_label, level_id])
+		_check(not button.use_embedded_artwork and button.use_separate_portrait and button.name_label.visible and button.portrait_rect.visible, "%s Level %d draws a separate illustrated portrait and editable serif lettering once" % [size_label, level_id])
 		_check(button.frame_rect.texture == button.row_texture, "%s Level %d preserves its full-color reference artwork in both states" % [size_label, level_id])
 		var row_atlas := button.row_texture as AtlasTexture
 		_check(row_atlas != null and row_atlas.atlas.resource_path.ends_with("antique/rows_blank.png"), "%s Level %d uses its independently assigned atlas row" % [size_label, level_id])
 		_check(row_atlas != null and is_equal_approx(row_atlas.region.position.x, 245.0), "%s Level %d excludes the baked chibi portrait" % [size_label, level_id])
-		_check(button.portrait_rect.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST, "%s Level %d keeps its pixel portrait crisp" % [size_label, level_id])
+		_check(button.portrait_rect.texture_filter == CanvasItem.TEXTURE_FILTER_LINEAR, "%s Level %d keeps its illustrated portrait smooth" % [size_label, level_id])
+		_check(button.portrait_rect.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED and button.portrait_rect.material == null, "%s Level %d preserves the illustrated frame and face proportions" % [size_label, level_id])
+		_check(button.name_label.get_line_count() == 1, "%s Level %d complete name stays on one reference line" % [size_label, level_id])
 		_check(button.lock_icon.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED and button.lock_icon.size.y <= button.size.y * 0.65, "%s Level %d lock keeps its proportions and fits comfortably" % [size_label, level_id])
 		_check(button.name_label.text.replace("\n", " ") == button.level_title, "%s Level %d retains its complete textual name" % [size_label, level_id])
 		_check(button.name_label.get_line_count() == button.name_label.text.count("\n") + 1, "%s Level %d has only the fitted line breaks" % [size_label, level_id])

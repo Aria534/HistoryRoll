@@ -53,7 +53,7 @@ func _test_pixel_art_fresh_state() -> void:
 		_check(row.level_title == expected_names[level_id], "Level %d title is exact" % level_id)
 		_check(row.get_node_or_null("Row/Text/Subtitle") == null, "Level %d has no subtitle" % level_id)
 		_check(row.row_texture is AtlasTexture and row.row_texture.atlas.resource_path.ends_with("antique/rows_blank.png"), "Level %d uses the shared parchment artwork" % level_id)
-		_check(row.portrait is AtlasTexture and row.portrait.atlas.resource_path.ends_with("level_selection_pixel/%s.png" % expected_portraits[level_id]), "Level %d uses the existing pixel-art hero portrait" % level_id)
+		_check(row.portrait is AtlasTexture and row.portrait.atlas.resource_path.ends_with("serif_reference/portraits.png") and row.portrait.region == Rect2(24 + ((level_id - 1) % 2) * 512, 24 + floori(float(level_id - 1) / 2.0) * 512, 464, 464), "Level %d uses the corresponding illustrated hero portrait" % level_id)
 		_check(not row.use_embedded_artwork and row.use_separate_portrait and row.portrait_rect.visible and row.name_label.visible and row.name_label.text.replace("\n", " ") == expected_names[level_id], "Level %d keeps its complete name and draws editable antique lettering once" % level_id)
 		_check(not row.level_title.contains("★"), "Level %d contains no star rating" % level_id)
 		if row.is_lock_visible():
