@@ -1,15 +1,15 @@
-[gd_scene load_steps=52 format=3]
+[gd_scene load_steps=53 format=3]
 
 [ext_resource type="FontFile" path="res://assets/fonts/vintage_headings/IMFeENsc28P.ttf" id="heading_font"]
 
 [ext_resource type="Script" path="res://gameplay_placeholder.gd" id="1_gameplay"]
-[ext_resource type="Texture2D" path="res://assets/gameplay_ui/forest_parchment/background.png" id="2_background"]
+[ext_resource type="Texture2D" path="res://assets/gameplay_ui/cream_reference/background.png" id="2_background"]
 [ext_resource type="Script" path="res://board_view.gd" id="3_board"]
 [ext_resource type="Texture2D" path="res://assets/gameplay_ui/terrace_blue/logo.png" id="4_logo"]
 [ext_resource type="Texture2D" path="res://assets/gameplay_ui/level_parchment.png" id="5_level_banner"]
-[ext_resource type="Texture2D" path="res://assets/gameplay_ui/quiz_gold/frame.png" id="6_quiz_scroll"]
+[ext_resource type="Texture2D" path="res://assets/gameplay_ui/cream_reference/frame.png" id="6_quiz_scroll"]
 [ext_resource type="Texture2D" path="res://assets/gameplay_ui/board_frame.png" id="7_board_frame"]
-[ext_resource type="Texture2D" path="res://assets/gameplay_ui/forest_parchment/roll_base.png" id="8_roll"]
+[ext_resource type="Texture2D" path="res://assets/gameplay_ui/cream_reference/roll.png" id="8_roll"]
 [ext_resource type="Texture2D" path="res://assets/gameplay_ui/forest_parchment/status_base.svg" id="9_status"]
 [ext_resource type="Texture2D" path="res://assets/gameplay_ui/forest_parchment/back.svg" id="10_back"]
 [ext_resource type="Texture2D" path="res://assets/gameplay_ui/forest_parchment/die.svg" id="11_die"]
@@ -23,7 +23,8 @@
 
 [ext_resource type="Script" path="res://level_completion_card.gd" id="18_completion"]
 [ext_resource type="Texture2D" path="res://assets/gameplay_ui/level_completion/card.png" id="19_completion_art"]
-[ext_resource type="Texture2D" path="res://assets/gameplay_ui/quiz_gold/answer.png" id="20_quiz_answer"]
+[ext_resource type="Texture2D" path="res://assets/gameplay_ui/cream_reference/answer.svg" id="20_quiz_answer"]
+[ext_resource type="FontVariation" path="res://assets/gameplay_ui/cream_reference/serif.tres" id="21_quiz_font"]
 
 [ext_resource type="Theme" path="res://assets/fonts/antique/theme.tres" id="antique_theme"]
 
@@ -83,8 +84,8 @@ content_margin_bottom = 18.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_question_inset"]
 bg_color = Color(0, 0, 0, 0)
-content_margin_left = 64.0
-content_margin_right = 64.0
+content_margin_left = 30.0
+content_margin_right = 30.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_brand"]
 bg_color = Color(0.32, 0.118, 0.047, 0.98)
@@ -134,33 +135,41 @@ content_margin_left = 38.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBox_answer"]
 texture = ExtResource("20_quiz_answer")
-content_margin_left = 18.0
+texture_margin_left = 90.0
+texture_margin_right = 90.0
+content_margin_left = 28.0
 content_margin_top = 12.0
-content_margin_right = 18.0
+content_margin_right = 28.0
 content_margin_bottom = 14.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBox_answer_hover"]
 texture = ExtResource("20_quiz_answer")
-modulate_color = Color(1.12, 1.12, 1.04, 1)
-content_margin_left = 18.0
+texture_margin_left = 90.0
+texture_margin_right = 90.0
+modulate_color = Color(1.05, 1.03, 1, 1)
+content_margin_left = 28.0
 content_margin_top = 12.0
-content_margin_right = 18.0
+content_margin_right = 28.0
 content_margin_bottom = 14.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBox_answer_pressed"]
 texture = ExtResource("20_quiz_answer")
-modulate_color = Color(0.82, 0.9, 0.75, 1)
-content_margin_left = 18.0
+texture_margin_left = 90.0
+texture_margin_right = 90.0
+modulate_color = Color(0.92, 0.88, 0.8, 1)
+content_margin_left = 28.0
 content_margin_top = 12.0
-content_margin_right = 18.0
+content_margin_right = 28.0
 content_margin_bottom = 14.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBox_disabled"]
 texture = ExtResource("20_quiz_answer")
-modulate_color = Color(0.82, 0.86, 0.78, 1)
-content_margin_left = 18.0
+texture_margin_left = 90.0
+texture_margin_right = 90.0
+modulate_color = Color(0.92, 0.91, 0.87, 1)
+content_margin_left = 28.0
 content_margin_top = 12.0
-content_margin_right = 18.0
+content_margin_right = 28.0
 content_margin_bottom = 14.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_feedback_backing"]
@@ -473,7 +482,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.96, 0.97, 1, 1)
 theme_override_font_sizes/font_size = 22
-theme_override_fonts/font = SubResource("Font_reference")
+theme_override_fonts/font = ExtResource("21_quiz_font")
 theme_override_constants/outline_size = 4
 theme_override_colors/font_outline_color = Color(0.19, 0.08, 0.03, 1)
 theme_override_styles/normal = SubResource("StyleBox_status_item")
@@ -498,7 +507,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(1, 0.84, 0.38, 1)
 theme_override_font_sizes/font_size = 22
-theme_override_fonts/font = SubResource("Font_reference")
+theme_override_fonts/font = ExtResource("21_quiz_font")
 theme_override_constants/outline_size = 4
 theme_override_colors/font_outline_color = Color(0.19, 0.08, 0.03, 1)
 theme_override_styles/normal = SubResource("StyleBox_status_item")
@@ -523,7 +532,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.72, 0.86, 0.96, 1)
 theme_override_font_sizes/font_size = 21
-theme_override_fonts/font = SubResource("Font_reference")
+theme_override_fonts/font = ExtResource("21_quiz_font")
 theme_override_constants/outline_size = 4
 theme_override_colors/font_outline_color = Color(0.19, 0.08, 0.03, 1)
 theme_override_styles/normal = SubResource("StyleBox_status_item")
@@ -614,7 +623,7 @@ stretch_mode = 5
 [node name="RollTitle" type="Label" parent="BottomRollArea/RollButton/RollVisual/RollContents"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_fonts/font = SubResource("Font_roll")
+theme_override_fonts/font = ExtResource("21_quiz_font")
 theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
 theme_override_colors/font_outline_color = Color(0.19, 0.08, 0.03, 1)
 theme_override_constants/outline_size = 5
@@ -642,7 +651,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.008, 0.024, 0.04, 0.58)
+color = Color(0.08, 0.04, 0.01, 0.12)
 
 [node name="QuizPanel" type="PanelContainer" parent="QuestionPopupLayer"]
 unique_name_in_owner = true
@@ -687,7 +696,7 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.19, 0.08, 0.025, 1)
 theme_override_colors/font_outline_color = Color(1, 0.91, 0.68, 0.75)
 theme_override_constants/outline_size = 0
-theme_override_fonts/font = ExtResource("12_font")
+theme_override_fonts/font = ExtResource("21_quiz_font")
 theme_override_font_sizes/font_size = 29
 theme_override_styles/normal = SubResource("StyleBox_question_inset")
 text = "Question"
@@ -707,10 +716,13 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.23, 0.065, 0.012, 1)
+theme_override_colors/font_hover_color = Color(0.29, 0.08, 0.015, 1)
+theme_override_colors/font_pressed_color = Color(0.19, 0.04, 0.005, 1)
+theme_override_colors/font_disabled_color = Color(0.23, 0.065, 0.012, 1)
 theme_override_colors/font_outline_color = Color(0.05, 0.16, 0.025, 0.75)
-theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("12_font")
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("21_quiz_font")
 theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBox_answer")
 theme_override_styles/hover = SubResource("StyleBox_answer_hover")
@@ -724,10 +736,13 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.23, 0.065, 0.012, 1)
+theme_override_colors/font_hover_color = Color(0.29, 0.08, 0.015, 1)
+theme_override_colors/font_pressed_color = Color(0.19, 0.04, 0.005, 1)
+theme_override_colors/font_disabled_color = Color(0.23, 0.065, 0.012, 1)
 theme_override_colors/font_outline_color = Color(0.05, 0.16, 0.025, 0.75)
-theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("12_font")
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("21_quiz_font")
 theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBox_answer")
 theme_override_styles/hover = SubResource("StyleBox_answer_hover")
@@ -741,10 +756,13 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.23, 0.065, 0.012, 1)
+theme_override_colors/font_hover_color = Color(0.29, 0.08, 0.015, 1)
+theme_override_colors/font_pressed_color = Color(0.19, 0.04, 0.005, 1)
+theme_override_colors/font_disabled_color = Color(0.23, 0.065, 0.012, 1)
 theme_override_colors/font_outline_color = Color(0.05, 0.16, 0.025, 0.75)
-theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("12_font")
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("21_quiz_font")
 theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBox_answer")
 theme_override_styles/hover = SubResource("StyleBox_answer_hover")
@@ -758,10 +776,13 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.23, 0.065, 0.012, 1)
+theme_override_colors/font_hover_color = Color(0.29, 0.08, 0.015, 1)
+theme_override_colors/font_pressed_color = Color(0.19, 0.04, 0.005, 1)
+theme_override_colors/font_disabled_color = Color(0.23, 0.065, 0.012, 1)
 theme_override_colors/font_outline_color = Color(0.05, 0.16, 0.025, 0.75)
-theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("12_font")
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("21_quiz_font")
 theme_override_font_sizes/font_size = 22
 theme_override_styles/normal = SubResource("StyleBox_answer")
 theme_override_styles/hover = SubResource("StyleBox_answer_hover")

@@ -20,8 +20,8 @@ const QuizSession = preload("res://quiz_session.gd")
 const QuizQuestionBank = preload("res://quiz_question_bank.gd")
 const LevelCompletionCard = preload("res://level_completion_card.gd")
 const HeroReactionSkin = preload("res://hero_reaction_skin.gd")
-const ROLL_PIXEL_FONT: Font = preload("res://assets/gameplay_ui/forest_parchment/roll_font.tres")
-const TERRACE_BACKGROUND: Texture2D = preload("res://assets/gameplay_ui/forest_parchment/background.png")
+const ROLL_PIXEL_FONT: Font = preload("res://assets/gameplay_ui/cream_reference/serif.tres")
+const TERRACE_BACKGROUND: Texture2D = preload("res://assets/gameplay_ui/cream_reference/background.png")
 
 @export var shuffle_questions: bool = true
 @export var dice_animation_steps: int = 8
@@ -237,11 +237,11 @@ func _apply_question_typography(choices: Array) -> void:
 	var question_text := question_label.text.strip_edges()
 	var question_length := question_text.length()
 	var text_scale := clampf(get_viewport_rect().size.x / 1024.0, 0.65, 1.25)
-	var question_font_size := clampi(roundi(40.0 * text_scale), 28, 50)
+	var question_font_size := clampi(roundi(44.0 * text_scale), 30, 55)
 	if question_length > 55:
-		question_font_size = clampi(roundi(38.0 * text_scale), 27, 48)
+		question_font_size = clampi(roundi(42.0 * text_scale), 29, 52)
 	if question_length > 95:
-		question_font_size = clampi(roundi(36.0 * text_scale), 26, 45)
+		question_font_size = clampi(roundi(40.0 * text_scale), 28, 50)
 	question_label.text = question_text
 	question_label.add_theme_font_size_override("font_size", question_font_size)
 	var panel_width := get_viewport_rect().size.x * (quiz_panel.anchor_right - quiz_panel.anchor_left)
@@ -255,7 +255,7 @@ func _apply_question_typography(choices: Array) -> void:
 
 	# Preserve readable lettering for long answers too: wrap and enlarge their
 	# boxes instead of shrinking the font to fit a narrow row.
-	var answer_font_size := clampi(roundi(38.0 * text_scale), 28, 48)
+	var answer_font_size := clampi(roundi((50.0 if choices.size() == 2 else 40.0) * text_scale), 28, 62)
 	var answer_columns := choices.size() if choices.size() <= 3 else 2
 	var column_width := (content_width - answers_grid.get_theme_constant("h_separation") * (answer_columns - 1)) / maxi(1, answer_columns)
 	# Keep short choices together, but give long answers the full parchment width
@@ -280,9 +280,8 @@ func _apply_question_typography(choices: Array) -> void:
 		var answer_text := str(choices[index]) if index < choices.size() else ""
 		var answer_font := answer_button.get_theme_font("font")
 		var answer_text_height := answer_font.get_multiline_string_size(answer_text, HORIZONTAL_ALIGNMENT_CENTER, answer_width, answer_font_size).y
-		# Keep wrapped lettering inside the illustrated green inset, including
-		# its transparent top/bottom padding and thick golden rim.
-		answer_button.custom_minimum_size.y = maxf(84.0 * maxf(1.0, text_scale), maxf(112.0 * text_scale, ceilf(answer_text_height / 0.58) + 16.0))
+		# Keep wrapped lettering within the cream face and thick golden rim.
+		answer_button.custom_minimum_size.y = maxf(84.0 * maxf(1.0, text_scale), maxf(112.0 * text_scale, ceilf(answer_text_height / 0.64) + 18.0))
 
 
 func _on_answer_pressed(choice_index: int) -> void:
@@ -635,6 +634,11 @@ func _update_question_popup_layout() -> void:
 	# overshoot; controls and artwork share the same responsive bounds.
 	quiz_panel.anchor_left = 0.01
 	quiz_panel.anchor_right = 0.99
+	var side_margin := clampf(get_viewport_rect().size.x * 0.065, 28.0, 80.0)
+	var side_style := quiz_panel.get_theme_stylebox("panel").duplicate() as StyleBoxTexture
+	side_style.content_margin_left = side_margin
+	side_style.content_margin_right = side_margin
+	quiz_panel.add_theme_stylebox_override("panel", side_style)
 	_apply_question_typography(choices)
 	var answer_columns := answers_grid.columns
 	var answer_rows := ceili(float(choices.size()) / answer_columns)
@@ -653,13 +657,23 @@ func _update_question_popup_layout() -> void:
 	content_height += $QuestionPopupLayer/QuizPanel/QuizMargin/QuizContent.get_theme_constant("separation")
 	if fixture_notice.visible:
 		content_height += fixture_notice.get_minimum_size().y + 12.0
-	# The crest occupies the top 24%; the footer/curls occupy the bottom 30%.
-	# Reserve those proportions even when a four-choice or long-text popup grows.
-	var popup_height := maxf(520.0 if choices.size() >= 4 else 450.0, ceilf((content_height + 8.0) / 0.46))
+	# Reserve the reference's top rail and lower curls; the middle 64% is
+	# usable parchment. Grow for wrapped questions and supported 2-4 choices.
+	var text_scale := clampf(get_viewport_rect().size.x / 1024.0, 0.65, 1.25)
+	var popup_height := maxf((480.0 if choices.size() >= 4 else 390.0) * text_scale, ceilf((content_height + 8.0) / 0.64))
 	popup_height = minf(popup_height, get_viewport_rect().size.y - 100.0)
 	var style := quiz_panel.get_theme_stylebox("panel").duplicate() as StyleBoxTexture
-	style.content_margin_top = popup_height * 0.24 + 4.0
-	style.content_margin_bottom = popup_height * 0.30 + 4.0
+	style.content_margin_top = popup_height * 0.17 + 4.0
+	style.content_margin_bottom = popup_height * 0.19 + 4.0
+	var status_row := $MarginContainer/Content/BodyCenter/Body/StatusRow as Control
+	var available_height := status_row.get_global_rect().position.y - 56.0
+	# A wide, shorter portrait can fit the same lettering with less decorative
+	# padding. Keep the frame rail/footer clear and the entire HUD uncovered.
+	if available_height > 0.0 and popup_height > available_height and content_height + 8.0 <= available_height * 0.72:
+		popup_height = available_height
+		var decorative_space := popup_height - content_height - 8.0
+		style.content_margin_top = decorative_space * 0.47 + 4.0
+		style.content_margin_bottom = decorative_space * 0.53 + 4.0
 	quiz_panel.add_theme_stylebox_override("panel", style)
 	_set_popup_height(popup_height)
 
@@ -672,7 +686,7 @@ func _update_gameplay_layout() -> void:
 	var content_margin: MarginContainer = $MarginContainer
 	content_margin.offset_left = margin
 	content_margin.offset_right = -margin
-	content_margin.offset_top = screen_size.y * 0.175
+	content_margin.offset_top = screen_size.y * 0.125
 	content_margin.offset_bottom = -screen_size.y * 0.245
 	var width := screen_size.x - margin * 2.0
 	var logo: TextureRect = $MarginContainer/Content/HistoryRollBrand
@@ -734,8 +748,17 @@ func _align_status_icons() -> void:
 
 func _set_popup_height(popup_height: float) -> void:
 	quiz_panel.custom_minimum_size.y = popup_height
-	quiz_panel.offset_top = -popup_height * 0.5
-	quiz_panel.offset_bottom = popup_height * 0.5
+	var viewport_height := get_viewport_rect().size.y
+	var center_y := viewport_height * 0.5
+	var status_row := $MarginContainer/Content/BodyCenter/Body/StatusRow as Control
+	# Keep the score/shield bar below the modal whenever the content fits.
+	if status_row.get_global_rect().position.y > viewport_height * 0.4:
+		center_y = minf(center_y, status_row.get_global_rect().position.y - 12.0 - popup_height * 0.5)
+	center_y = maxf(center_y, popup_height * 0.5 + 40.0)
+	quiz_panel.anchor_top = 0.0
+	quiz_panel.anchor_bottom = 0.0
+	quiz_panel.offset_top = center_y - popup_height * 0.5
+	quiz_panel.offset_bottom = center_y + popup_height * 0.5
 
 
 func _show_question_popup() -> void:
