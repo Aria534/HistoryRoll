@@ -1,0 +1,164 @@
+{
+  "date": "2026-12-05",
+  "request": "Recreate the supplied bright-meadow gameplay UI with a cream/gold question popup, cream True/False choices, bold brown serif text, visible status bar and a red Roll Dice button.",
+  "scope": "Shared gameplay presentation for all six existing levels. No question-bank, scoring, dice, movement, progression, saving or navigation rule changes.",
+  "artwork": {
+    "mode": "built-in image_gen",
+    "reference": "Latest user-supplied full gameplay screenshot, 1182x1330",
+    "assets": [
+      {
+        "file": "frame.png",
+        "original_generated_file": "exec-b4a74735-3211-4494-83a8-c01045537cd8.png",
+        "prompt": "Use case: ui-mockup. Asset: isolated blank HistoryRoll quiz popup frame on genuine transparent alpha, landscape 1536x700. The latest USER full-gameplay reference with cream True / False buttons is the design target. The old standalone sun-crest frame and green button images are existing assets for context only: replace that old frame design. Reproduce the target popup's warm cream parchment body, polished thick gold border with dark brown outline, small curled gold ornaments on both TOP corners, and larger inward gold curls on both BOTTOM corners. Slim golden horizontal rod along the top, thin dark wooden strip behind the bottom rim; two narrow red hanging pennants with simple gold fleur-shaped ornaments just inside the left and right top corners. NO central sun crest, NO leaves, NO plants, NO flowers. Exact layout: frame silhouette inside x18..1518 y20..685; parchment rectangle x90..1446 y90..610. Top rail occupies y65..110. Top corner curls x25..180 and x1356..1511, y20..125; pennants x65..175 and x1361..1471, y95..300. Lower corner curls x25..195 and x1341..1511, y540..680. Keep an unbroken broad BLANK cream interior especially x190..1346 y125..580, large enough for a centered question and live answer buttons. Do NOT draw text, labels, answer buttons, dice, character portraits, board, background scenery, shadows outside the silhouette, or watermarks. Match the reference's clean cartoon illustration, gentle parchment grain, vibrant gold bevels, soft comfortable colors. All typography and choices will be drawn by actual Godot controls. Fully transparent exterior, not a black matte. Deliver just this one blank frame.",
+        "transparent_background": true
+      },
+      {
+        "file": "background.png",
+        "original_generated_file": "exec-89bd3e44-06d6-47ad-8a89-b9ae274036bd.png",
+        "prompt": "Use case: ui-mockup / illustration-story. Create only the full-bleed portrait 1024x1536 background scenery matching the latest USER gameplay screenshot with cream True and False buttons. The other images are standalone frame/button assets for context, do NOT include any UI. A bright warm illustrated Philippine countryside clearing, clear vivid blue sky with soft white cartoon clouds in the upper quarter, leafy old tree canopy and trunk entering only from the upper left, soft green mountain silhouettes near the upper horizon, dense gentle green hills and open grass lawn filling the center and lower area. Along bottom corners put a few lush dark-green plants and small white yellow-centered flowers, some rounded grey stones, a faint warm dirt path through the center bottom. Keep the entire central 90% of the canvas uncluttered and reasonably uniform light grassy green for a large board and popup overlay. Clean polished hand-painted cartoon mobile game style with soft natural shading and crisp details matching reference, not pixel art and not photorealistic. No nipa huts, lanterns, houses, signs, waterfalls, terraces, book stacks, flags, characters or extra objects. Most importantly NO board, NO numbered tiles, NO snake, NO ladder, NO buttons, NO frame, NO text or watermark. The game draws all functional UI separately. Match reference tropical brightness, comfortable contrast and clean composition.",
+        "transparent_background": false
+      },
+      {
+        "file": "roll.png",
+        "original_generated_file": "exec-3e047a89-5df7-4108-aba1-efb1d2bff499.png",
+        "prompt": "Use case: precise-object-edit. Edit target: this existing HistoryRoll blank wooden Roll Dice button. Keep its wide horizontal eight-sided/clipped-corner silhouette, gold/cream double beveled rim, dark brown outer outline, and fully transparent surrounding canvas. Recreate it as a clean polished illustrated mobile-game button with a vivid deep RED lacquered wooden face instead of brown, soft natural red wood-grain streaks, warm golden yellow bevels and bright cream inner highlights. Smooth crisp cartoon illustration instead of blocky pixel art, subtle lower-right shadow confined to the silhouette. Preserve the target's overall proportions. No text, no die, no icon, no leaves, no laurels, no flowers, no stars or extra ornaments. Blank red inner face will receive actual Godot 'Roll Dice' text and its existing die icon. Deliver one fully isolated transparent button.",
+        "edit_target": "res://assets/gameplay_ui/forest_parchment/roll_base.png",
+        "transparent_background": true
+      }
+    ],
+    "raster_processing": "Generated PNGs copied unchanged into this sibling folder. Previous artwork remains available at its original paths.",
+    "native_assets": {
+      "answer_svg": "Cream/gold capsule derived from the project's existing study_reference/back.svg; palette, gradient units and lower stroke adjusted in native SVG. No text baked into the graphic.",
+      "serif_tres": "Local Bree Serif FontVariation with embolden 0.8; all lettering stays native/editable.",
+      "font_license": "res://assets/fonts/BreeSerif-OFL.txt",
+      "font_match": "Reference-style recreation. Exact typeface in the user image is unidentified."
+    }
+  },
+  "integration": {
+    "modified_files": [
+      "gameplay_placeholder.gd",
+      "gameplay_placeholder.tscn",
+      "tests/gameplay_redesign_layout_test.gd",
+      "tests/antique_typography_test.gd"
+    ],
+    "created_files": [
+      "frame.png",
+      "background.png",
+      "roll.png",
+      "answer.svg",
+      "serif.tres",
+      "source.json",
+      "Godot texture import descriptors"
+    ],
+    "preserved_node_definitions": 78,
+    "unchanged_nonpresentation_gameplay_functions": 33,
+    "changed_functions": [
+      "_apply_question_typography",
+      "_update_question_popup_layout",
+      "_update_gameplay_layout",
+      "_set_popup_height"
+    ],
+    "presentation": [
+      "Bright meadow, clean gold/red popup and red blank Roll Dice plate",
+      "Brown bold serif question/choice text and cream/gold native answer controls",
+      "Existing Position, Score and Shield nodes retain their data/icons with reference typography",
+      "Existing grid retains short 2/3-choice rows, 2x2 four-choice layouts and full-width wrapped long answers",
+      "Responsive top/footer clearance and additional usable padding at wide portrait sizes",
+      "Popup positioned above the score/shield HUD when the content fits",
+      "Existing entrance/exit tweens, correct/incorrect tints, sounds and happy/sad reactions retained"
+    ],
+    "reused": [
+      "Current board, tile numbers, snakes and ladders",
+      "Current hero face tokens and finish greeting",
+      "Existing Back icon and Roll Dice control/signals",
+      "Existing common background music request and saved Music/SFX settings",
+      "Existing results, story/unlock sequence and post-level answer review"
+    ]
+  },
+  "verification": {
+    "engine": "Godot 4.7.1 stable a13da4feb, desktop Compatibility renderer, Dummy audio",
+    "suites": {
+      "gameplay_redesign_layout": {
+        "passed": 875,
+        "failed": 0
+      },
+      "question_popup": {
+        "passed": 12,
+        "failed": 0
+      },
+      "question_first_redesign": {
+        "passed": 115,
+        "failed": 0
+      },
+      "antique_typography": {
+        "passed": 320,
+        "failed": 0
+      },
+      "answer_review": {
+        "passed": 223,
+        "failed": 0
+      }
+    },
+    "checks_passed": 1545,
+    "checks_failed": 0,
+    "level_coverage": "All six levels at 1024x1536; additional Level 1 and Level 6 portrait captures",
+    "viewport_sizes": [
+      [
+        1024,
+        1536
+      ],
+      [
+        1182,
+        1330
+      ],
+      [
+        720,
+        1280
+      ],
+      [
+        1080,
+        1920
+      ],
+      [
+        1080,
+        2400
+      ]
+    ],
+    "visual_review": [
+      "Reference shrine True/False popup at 720x1280",
+      "Normal three-choice question at 720x1280",
+      "Four-choice grid at 720x1280",
+      "Wrapped long-choice popup at 720x1280",
+      "Wide 1182x1330 three-choice popup after spacing correction"
+    ],
+    "functional_checks": [
+      "Question remains modal and accepts one answer",
+      "Correct/incorrect answer feedback and scoring",
+      "Answer enables one roll; popup dismisses before dice movement",
+      "Rapid pointer clicks cannot duplicate a roll",
+      "On-board die face matches the movement result",
+      "Real pointer Back opens Level Selection",
+      "Question and choice lettering fits inside their controls",
+      "Questions clear the top rail and answers clear footer/curls",
+      "Score/shield bar remains visible in the tested layouts",
+      "All levels retain their board configuration, hero token and finish animation",
+      "Post-level incorrect-answer review remains functional"
+    ],
+    "fixture_note": "The shrine sentence is a display-only UI test fixture copied from the user's reference. The production quiz bank was not altered.",
+    "integrity_audit": "Compared against Git HEAD: only four existing presentation functions changed; the other 33 gameplay functions and all 78 scene node definitions match.",
+    "notes": [
+      "Initial wide-portrait overlap was caught by a new HUD-clearance assertion and corrected before the final successful render run.",
+      "One intermediate full-render run reached the 110-second runner timeout without assertion/script errors. A longer rendering timeout completed the final suite successfully.",
+      "Existing test harnesses report ObjectDB/resources-in-use cleanup warnings at shutdown; no new script parse errors were found.",
+      "Editor import reports the pre-existing external editor launch issue and falls back to the internal editor.",
+      "Physical Android device input, safe areas and performance were not tested."
+    ],
+    "screenshots": [
+      "user://quiz_gold_reference_shrine_720x1280.png",
+      "user://quiz_gold_four_choices_720x1280.png",
+      "user://quiz_gold_long_choices_720x1280.png",
+      "user://gameplay_cream_reference_1182x1330.png"
+    ],
+    "manual_check": "Stop the previous running game, press F5, select an available level, answer once, check the happy/sad reaction, roll once and verify movement and the next question. Repeat with a multiple-choice question."
+  }
+}
