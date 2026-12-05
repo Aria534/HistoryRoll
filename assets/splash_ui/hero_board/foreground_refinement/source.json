@@ -1,0 +1,78 @@
+{
+  "title": "HistoryRoll — foreground loading props and raised Heroes progress",
+  "date": "2026-12-05",
+  "request": "Bring the loading-screen books and die slightly into the foreground so they remain clearly visible; raise the six Heroes progress segments slightly.",
+  "mode": "Built-in image_gen for extracting/removing raster books; existing Godot drawing layer and Dice node for integration.",
+  "assets": [
+    {
+      "path": "res://assets/splash_ui/hero_board/foreground_refinement/books.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "generated_original": "C:/Users/user/.codex/generated_images/01a12b7b-b7b4-7872-9547-afcc7e838a11/exec-281259fc-2ea0-474f-b923-f9358808386f.png",
+      "prompt": "Use case: background-extraction. Asset type: isolated foreground book-stack PNG for HistoryRoll's existing loading screen. Extract/recreate ONLY the two closed books at the lower-right of this supplied scenery: glossy warm red book on top, deep blue book below, cream page edges, thin gold corner/binding accents, the same three-quarter angle and clean illustrated cartoon shading/outlines. Preserve their original design, color, proportions and relative arrangement. Show BOTH complete books, with no part hidden, cut off or behind any other object. A square 1024x1024 transparent canvas, book stack centered and filling 94% of the width and about 80% of height, only a very small clear margin. Genuine TRANSPARENT alpha directly around the crisp book silhouette; no scenery, grass, green halo, matte, blurry aura or large drop shadow. No die (the existing Godot Dice node is drawn separately), no new book, no text/letters, no person, no other objects. This is a clean standalone cutout to be drawn in front of the board.",
+      "sha256": "494d8003b5ff0b837e7c8131affea4b2f9eee2ddcfa384df195860ed068e2772"
+    },
+    {
+      "path": "res://assets/splash_ui/hero_board/foreground_refinement/background.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "generated_original": "C:/Users/user/.codex/generated_images/01a12b7b-b7b4-7872-9547-afcc7e838a11/exec-3aeeba6f-7a6a-432f-8184-9ce600be78c9.png",
+      "prompt": "Use case: precise-object-edit. Edit ONLY the red-and-blue book stack at the lower-right of this existing 1024x1536 HistoryRoll garden background. Remove the entire stack and its small shadow, filling its footprint seamlessly with the same surrounding green lawn. Preserve EVERYTHING else exactly: the complete sky, clouds, shrub/lawn horizon, hourglass, rocks, flowers and bottom foliage, all colors, positions and the full canvas. No other object movement or alteration. No new objects, no books or dice left in the background, no text, no UI. The existing game will draw the extracted books and its separate die in a foreground layer, so the old baked-in stack must be fully removed to avoid duplication.",
+      "sha256": "14f00543df912346156240921a52960c4b25311f3d17cb26d7dc5de1cc2de0d8"
+    }
+  ],
+  "modified_files": [
+    "main_menu_tscn.tscn",
+    "splash_board_art.gd",
+    "splash_screen.tscn",
+    "tests/splash_screen_test.gd"
+  ],
+  "implementation": {
+    "heroes": "Existing HeroSegments anchors move from 0.70–0.85 to 0.65–0.80, preserving row height, six segments, colors, spacing and live progress behavior.",
+    "books": "Full transparent stack is drawn after the loading board artwork and native numbers in the existing splash_board_art.gd draw layer; no new nodes. BOOKS_RECT = Rect2(1335,725,330,330); original image aspect ratio preserved.",
+    "die": "Existing separate Dice TextureRect and SVG retained. DICE_RECT = Rect2(1350,895,145,145), keeping the die visibly in front of the books. Default Editor offsets synchronized.",
+    "background": "The baked book stack is removed from a sibling background image to prevent duplication; prior polished_reference artwork remains preserved.",
+    "preserved": "Loading duration, music, transition logic, gameplay, navigation and saved progress remain unchanged."
+  },
+  "verification": {
+    "engine": "Godot 4.7.1 Windows Compatibility renderer, Dummy audio driver",
+    "tests": [
+      {
+        "name": "main_menu_redesign_test",
+        "passed": 858,
+        "failed": 0
+      },
+      {
+        "name": "splash_screen_test",
+        "passed": 1392,
+        "failed": 0
+      }
+    ],
+    "total_passed": 2250,
+    "total_failed": 0,
+    "measured_intro_seconds": 9.696,
+    "portrait_sizes": "Nine Main Menu sizes and ten loading-screen sizes, including 442x663, 720x1280, 1024x1536, and 1089x1445.",
+    "visual_review": "Actual 442x663 loading render confirms full books and die visible in front, tile 6 remains readable, loading bar remains clear. Actual 720x1280 Main Menu render confirms the raised progress row without label overlap.",
+    "captures": [
+      "user://splash_hero_board_442x663.png",
+      "user://splash_hero_board_1024x1536.png",
+      "user://main_menu_720x1280.png"
+    ],
+    "notes": [
+      "Existing test harnesses may emit ObjectDB/resource cleanup warnings at exit; assertions pass.",
+      "Editor import may report external text editor launch failures and use the internal editor.",
+      "Physical Android device testing was not performed."
+    ]
+  },
+  "manual_test": "Run F5. On the loading screen, confirm the complete red/blue book stack and larger die stay visible beside the board. In Main Menu, confirm the six Heroes segments sit slightly higher without touching the label.",
+  "integrity": {
+    "protected_files_checked": 14,
+    "protected_files_changed": 0,
+    "existing_scene_hierarchies_preserved": true,
+    "png_files_copied_unchanged_from_generated_originals": true
+  }
+}
