@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-05",
+  "purpose": "Match the supplied wooden-study ENTER YOUR NAME reference in the existing player-name entry scene.",
+  "generation": {
+    "mode": "built-in image_gen",
+    "reference": "Latest user-provided 1208x1302 ENTER YOUR NAME wooden-room reference",
+    "assets": [
+      {
+        "file": "room.png",
+        "prompt": "Use case: ui-mockup / historical-scene. Reference role: the attached ENTER YOUR NAME screenshot is the visual reference for the illustrated room only. Produce a portrait 1024x1536 illustrated Filipino historical wooden study background for HistoryRoll, matching the reference's polished warm cartoon painting, crisp dark brown outlines, golden sunset lighting and rich wood grain. Remove the entire central parchment interface, red header, book/sun crest, all writing, all input fields and buttons. The center must be a quiet unadorned wooden wall where a separate large game panel will be overlaid. Keep sunset-lit square capiz-window lattice along the left side; deep red curtain at upper right; warm horizontal wooden ceiling beams; a large glowing old brass lantern near the right edge at lower-middle height; tabletop across the bottom, stacked red and blue leather books at bottom left, rolled parchment and loose blank papers along bottom, quill and small dark inkwell at lower right. Place all tabletop props in the bottom 20% or outer 10% so the central 84% width is clear. Bright enough for a comfortable educational game, no characters, no plants, no text, no watermarks. Full bleed opaque background. Match reference closely.",
+        "original_generated_file": "exec-4915a015-b18d-4a06-83da-808be40a8be8.png",
+        "transparent_background": false
+      },
+      {
+        "file": "panel.png",
+        "prompt": "Use case: ui-mockup. Generate a production game UI asset on true transparent alpha: ONLY the blank parchment panel plus red curved header, gold sun and open book crest matching the user's ENTER YOUR NAME reference. The other room image is context only; do NOT include any room or scene behind the panel. Canvas exactly1024x1280 portrait. Entire silhouette fully inside canvas with 12px margins. Cream warm parchment body x28..996 y215..1200 with very thick glossy rounded gold double border, deep brown outer outline, orange curled corner ornaments, and pointed ornamental bottom center reaching y1260. Broad red curved title plaque x80..944 y158..350, gold beveled edging and burgundy shadow, subtle lower center gold flourish. Plaque center rises gently, both ends slightly lower. Behind top center put open cream book at x342..682 y85..195 with a bright stylized Philippine gold sun and eight rays reaching y15. Faithfully match reference materials, hand illustrated mobile game UI, rich gold and ivory, dark brown crisp outline. Header must have EMPTY solid red interior, enough clean space x125..899 y205..295 for Godot to draw ENTER YOUR NAME. Body entirely EMPTY with clean flat cream center x100..924 y375..1135. NO text whatsoever, NO glyphs, NO names, NO field, NO counter, NO buttons, NO arrows, NO leaves, NO scenery, NO drop shadow outside silhouette. The native Godot UI will draw all text and controls. Isolated single asset, no grid, no watermark. Preserve genuine alpha transparency outside silhouette, do not add black matte.",
+        "original_generated_file": "exec-63b53460-1962-4f51-8440-9a57a2781e90.png",
+        "transparent_background": true
+      }
+    ],
+    "processing": "Generated PNGs copied unchanged. Previous rounded_entry assets preserved. All text and controls are native editable Godot nodes."
+  },
+  "integration": {
+    "modified": [
+      "player_name_entry.gd",
+      "player_name_entry.tscn",
+      "tests/player_identity_test.gd",
+      "tests/antique_typography_test.gd",
+      "tests/storybook_heading_test.gd"
+    ],
+    "created": [
+      "room.png",
+      "panel.png",
+      "entry_theme.tres",
+      "back.svg",
+      "continue.svg",
+      "clear.svg",
+      "source.json"
+    ],
+    "preserved": [
+      "Existing node names and hierarchy",
+      "ProgressManager name validation, normalization, 30-character limit and save handling",
+      "Back, Continue, keyboard-submit and earned-certificate navigation",
+      "Input caret and native Android keyboard hooks with keyboard-avoidance geometry",
+      "Existing scene BGM and saved audio preference",
+      "Unrelated scenes, gameplay, progression and player data"
+    ],
+    "layout": {
+      "design_size": [
+        1024,
+        1280
+      ],
+      "presentation_scale": 0.9,
+      "background": "Existing Backdrop node becomes a full-viewport cover TextureRect; foreground panel fits uniformly inside the safe area.",
+      "buttons": "Horizontal three-slice local capsule textures preserve rounded caps; original arrows reused."
+    }
+  },
+  "typography": {
+    "title_and_body": {
+      "font": "Bree Serif",
+      "file": "res://assets/fonts/BreeSerif-Regular.ttf",
+      "license": "res://assets/fonts/BreeSerif-OFL.txt"
+    },
+    "action_buttons": {
+      "font": "Nunito ExtraBold (weight 800)",
+      "file": "res://assets/fonts/Nunito-ExtraBold.tres",
+      "license": "res://assets/fonts/Nunito-OFL.txt"
+    },
+    "match": "Visual recreation using bundled licensed fonts. The exact reference typeface is unidentified."
+  },
+  "verification": {
+    "engine": "Godot 4.7.1 stable a13da4feb, desktop Compatibility renderer, Dummy audio",
+    "suites": {
+      "player_identity": {
+        "passed": 315,
+        "failed": 0
+      },
+      "antique_typography": {
+        "passed": 320,
+        "failed": 0
+      },
+      "storybook_headings": {
+        "passed": 229,
+        "failed": 0
+      },
+      "scene_music": {
+        "passed": 388,
+        "failed": 0
+      },
+      "editor_name_entry_preview": {
+        "passed": 6,
+        "failed": 0
+      }
+    },
+    "unique_checks_passed": 1258,
+    "failed": 0,
+    "viewport_sizes": [
+      [
+        1024,
+        1536
+      ],
+      [
+        720,
+        1280
+      ],
+      [
+        1080,
+        2400
+      ],
+      [
+        442,
+        663
+      ],
+      [
+        390,
+        844
+      ]
+    ],
+    "visually_reviewed": [
+      "Runtime live typed-name capture at 720x1280",
+      "Runtime long-name/earned-certificate capture at 442x663",
+      "Actual Editor-mode Name Entry capture at 1024x1536"
+    ],
+    "functional_checks": [
+      "Empty/invalid input disables Continue",
+      "Live mouse click and touchscreen tap enter typing mode",
+      "Gold native clear icon clears the field, count and Continue state",
+      "Character count and 30-character limit",
+      "Name normalization, save/reload and corrupt-save recovery",
+      "Real Main Menu Start -> Name Entry -> Level Selection -> Main Menu navigation",
+      "Back does not save unconfirmed edits",
+      "Duplicate transition prevention",
+      "Simulated Android keyboard geometry keeps input and Continue above keyboard",
+      "Saved Music ON/OFF behavior and scene BGM"
+    ],
+    "notes": [
+      "Identity suite deliberately exercises failed/corrupt test saves and emits expected warnings.",
+      "Shared typography/editor harnesses emit existing cleanup/leaked-resource and unrelated row-size warnings at shutdown.",
+      "Editor import reports the existing external-text-editor launch issue and falls back to the internal editor; no new script parse errors were found."
+    ],
+    "limitations": [
+      "No physical Android device testing",
+      "Keyboard avoidance verified with simulated keyboard heights, not a physical Android keyboard"
+    ],
+    "screenshots": [
+      "user://identity_entry_focused_720x1280.png",
+      "user://identity_entry_442x663.png",
+      "user://identity_editor_PlayerNameEntry.png"
+    ]
+  }
+}
