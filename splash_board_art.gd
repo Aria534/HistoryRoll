@@ -9,7 +9,8 @@ const NUMBER_FONT := preload("res://assets/splash_ui/hero_board/clean_reference/
 const LADDER_TEXTURE := preload("res://assets/splash_ui/hero_board/natural_ladder.png")
 const LADDER_REGION := Rect2(48, 74, 628, 2031)
 # Reuse the Castle node for the upright building grounded on the garden lawn.
-const CASTLE_RECT := Rect2(304, -90, 928, 309.333333)
+# Enlarge from the centered ground line so the facade stays upright on the lawn.
+const CASTLE_RECT := Rect2(224, -143.333333, 1088, 362.666667)
 const DICE_RECT := Rect2(1350, 895, 145, 145)
 # Draw the full book stack after the board; the existing Dice child stays in front.
 const BOOKS_TEXTURE := preload("res://assets/splash_ui/hero_board/foreground_refinement/books.png")

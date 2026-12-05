@@ -172,9 +172,9 @@ script = ExtResource("11_board")
 [node name="Castle" type="TextureRect" parent="Presentation/Explorers"]
 show_behind_parent = true
 layout_mode = 0
-offset_left = 167.70200
-offset_top = -49.64862
-offset_right = 679.63440
+offset_left = 123.56990
+offset_top = -79.07002
+offset_right = 723.76653
 offset_bottom = 120.99552
 mouse_filter = 2
 texture = ExtResource("13_castle")
