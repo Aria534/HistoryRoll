@@ -1,0 +1,86 @@
+﻿{
+  "asset": "frame.png",
+  "generation": {
+    "mode": "built-in image_gen",
+    "intent": "edit",
+    "prompt": "Use case: precise-object-edit. Asset type: 1086x1448 portrait mobile game How to Play background, for the existing HistoryRoll Godot project. Input images: Image 1 is the user's NEW target reference with HOW TO PLAY, eleven rules, back/help icons and GOT IT; use its composition, craftsmanship, warm historical library, gold-trimmed parchment and red title plaque as the visual target. Image 2 is the existing blank library background; preserve its usable native UI geometry and fully visible edges. Image 3 is the existing blank green/gold confirmation button, which will be reused separately and must NOT be baked into this background. Recreate Image 1's polished illustrated wooden Filipino historical library: arched left window with Philippine flag and stone tower, bookshelves and glowing lantern on left, two sepia historical paintings and globe on right, wooden desk with parchment/map on left and feather/ink and stacked red/blue books on right, warm gold lighting and dark blue wall. Top center open book over a rich red gold-edged title plaque, with the small elegant gold floral divider low on the plaque as in Image 1. Keep title plaque x=235..880,y=120..280, and keep x=265..850,y=135..235 EMPTY red for native heading lettering. Large rounded cream parchment panel, gold border and restrained gold corner flourishes, spanning x=170..930,y=280..1080. Its whole central area x=235..865,y=315..1015 must remain clean, blank light parchment for eleven live numbered instructions. NO printed rules, NO numbers, NO lines across the parchment; native UI will draw those. Leave the desk/wall area x=300..790,y=1020..1175 clear so the separate green GOT IT button can be placed there. IMPORTANT remove ALL text, ALL digits, ALL back/help icons and ALL buttons from the reference; do NOT print HOW TO PLAY, GOT IT, a question mark, or any instruction. Do not draw blank button placeholders either. Top corner regions x=55..180,y=45..170 and x=900..1030,y=45..170 must have solid opaque library/window/painting background behind the separately rendered Back and question icons, with enough room inside the canvas. All edges of the complete library frame and bottom gold flourish remain visible. No stars, no PLAY button, no extra title, no leaves around the title or confirmation area, no new characters. Crisp detailed storybook illustration with clean confident outlines, rich red, gold and cream, matching the reference. Full rectangular portrait composition, no transparency, no black margin, no watermark.",
+    "reference": "User-supplied library How to Play reference",
+    "generated_source": "C:/Users/user/.codex/generated_images/01a12b7b-b7b4-7872-9547-afcc7e838a11/exec-9edcf453-12c8-429a-8129-8fc0ba68d54b.png",
+    "actual_pixels": [
+      1055,
+      1491
+    ]
+  },
+  "integration": {
+    "consumers": [
+      "res://settings.tscn",
+      "res://level_selection.tscn"
+    ],
+    "shared_layout": "res://how_to_play_panel.gd",
+    "live_content": "All eleven existing rules, title, number coins, Back/help controls and GOT IT remain native controls.",
+    "reused_confirm_art": "res://assets/how_to_play_ui/library/got_it.png",
+    "fonts": [
+      "res://assets/fonts/BreeSerif-Regular.ttf",
+      "res://assets/fonts/Nunito-ExtraBold.tres"
+    ],
+    "gameplay_and_saved_progress": "Unchanged",
+    "text_layout": "Reference serif title/body, dark digits on gold coins, thin row separators and rounded bold GOT IT. Compact previews retain a 12-pixel body text floor; final button bounds are applied after theme sizing to preserve centering."
+  },
+  "verification": {
+    "engine": "Godot 4.7.1.stable.official.a13da4feb",
+    "date": "2026-12-06",
+    "suites": [
+      {
+        "name": "tests/how_to_play_design_test.gd",
+        "mode": "runtime rendered; both existing screens; nine viewport sizes and actual main-game navigation",
+        "passed": 2421,
+        "failed": 0
+      },
+      {
+        "name": "tests/how_to_play_design_test.gd",
+        "mode": "Godot Editor @tool previews",
+        "passed": 59,
+        "failed": 0
+      },
+      {
+        "name": "tests/settings_design_test.gd",
+        "passed": 443,
+        "failed": 0
+      },
+      {
+        "name": "tests/level_selection_layout_test.gd",
+        "passed": 1477,
+        "failed": 0
+      },
+      {
+        "name": "tests/antique_typography_test.gd",
+        "passed": 320,
+        "failed": 0
+      },
+      {
+        "name": "tests/storybook_heading_test.gd",
+        "passed": 232,
+        "failed": 0
+      }
+    ],
+    "total_passed": 4952,
+    "total_failed": 0,
+    "captures": [
+      "user://how_to_play_library_settings_1055x1491.png",
+      "user://how_to_play_library_levels_720x1280.png",
+      "user://how_to_play_library_settings_442x663.png",
+      "user://how_to_play_main_game_settings.png",
+      "user://how_to_play_main_game_levels.png",
+      "user://how_to_play_editor_settings_1086x1448.png",
+      "user://how_to_play_editor_levels_1086x1448.png"
+    ],
+    "visual_review": "Inspected native artwork, actual Settings/Level Selection renders, compact 442x663 preview, actual main-game Level Selection help and Editor preview. Eleven populated live rows, readable native lettering, separate working icons and centered GOT IT remain visible.",
+    "data_safety": "Help/settings regression fixtures use isolated save/settings files and restore the original audio preferences. No real player progress reset or new gameplay rule was introduced.",
+    "limitations": [
+      "Licensed Bree Serif and Nunito recreate the reference lettering; the reference typeface has not been identified exactly.",
+      "No physical Android device testing performed.",
+      "The Editor harness emits existing external-text-editor/current_window/renderer-cleanup messages on exit; no assertion, GDScript, or parse failures in the executed suites."
+    ],
+    "logs": "%TEMP%/historyroll-help-reference-20261206/"
+  }
+}
