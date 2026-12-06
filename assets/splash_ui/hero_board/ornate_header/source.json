@@ -1,0 +1,132 @@
+{
+  "task": "Ornate six-hero loading-screen header",
+  "date": "2026-12-06",
+  "scope": "User confirmed logo/hero header of the loading screen only.",
+  "generation_mode": "Built-in imagegen using the supplied finished banner as the main reference and the prior blank header as the replacement target. Saved as a new sibling asset.",
+  "prompt": "Use case: style-transfer. Asset type: transparent HistoryRoll loading-screen hero/logo header, intended as one finished RGBA game asset. Input images: Image 1 is the user's desired finished six-hero HISTORYROLL banner and is the MAIN design reference; Image 2 is the current blank six-hero parchment header to replace. Recreate the composition and ornate gold/red/cream banner style of Image 1 as closely as practical, replacing Image 2. Preserve the six illustrated adult-proportion Filipino hero figures: back left the long-haired headband-wearing warrior holding an upright spear; back center the white-shirted revolutionary with red neckerchief and raised fist; back right a young man in a formal dark suit; front left the red military-uniformed officer with gold epaulettes; front center the smiling elderly silver-haired woman in a cream shawl; front right the bespectacled mustached man in a navy formal coat. Keep the same head grouping, proportions, poses, warm skin tones, expressive faces, clean dark outlines, polished colorful illustrated style; not chibi and not pixel art. Under the figures, an elegant wide gold parchment scroll with curled ends, rich red backing and thick shiny gold edging, small Philippine-sun crest at its top center and a symmetrical gold scroll flourish at its bottom center. Gold laurel details only on the scroll sides as in the reference. EXACT TEXT: title 'HISTORYROLL' once, all uppercase, on one line, very large dark mahogany ornamental vintage display serif lettering, with decorative cutouts and sweeping serifs matching Image 1; spell H I S T O R Y R O L L. Subtitle '— Snake & Ladder —' exactly on the lower line, dark brown classic bold serif. Place one small white die with black pips on each side of the subtitle. All text must be completely legible and fit inside the parchment. No additional wording or duplicate title. Wide composition 1536 x 896, all spear tip, raised hand, heads, curled scroll ends and bottom gold ornament fully inside the canvas with approximately 12px transparent breathing room. Remove the blue sky and clouds from Image 1: all exterior space must be true transparent alpha, including space around and between hero outlines. No background color, no fog, no halo backdrop, no glow behind people, no checkerboard pixels, no watermark. Keep final image crisp at mobile display sizes.",
+  "asset": {
+    "path": "res://assets/splash_ui/hero_board/ornate_header/hero_header.png",
+    "selected_file": "exec-e48892d3-7d9e-4db2-9fb9-1a69b547ff64.png",
+    "dimensions": [
+      1641,
+      958
+    ],
+    "sha256": "521b157b5542666382fa230c847a59297a862296f8438cf72806522e4fc8fbef",
+    "alpha": "Real transparent background; all four outer edges checked by the automated test.",
+    "text": [
+      "HISTORYROLL",
+      "— Snake & Ladder —"
+    ],
+    "text_mode": "Decorative lettering is part of the PNG, reviewed visually. No claim that a source typeface was identified. No separate font overlay on this logo.",
+    "raster_edits": "Generated PNG copied unchanged; Godot AtlasTexture uses the complete image."
+  },
+  "created_files": [
+    "assets/splash_ui/hero_board/ornate_header/hero_header.png",
+    "assets/splash_ui/hero_board/ornate_header/hero_header.png.import",
+    "assets/splash_ui/hero_board/ornate_header/source.json"
+  ],
+  "modified_files": [
+    "splash_screen.tscn",
+    "tests/splash_screen_test.gd"
+  ],
+  "integration": "Reuse the existing Presentation/Logo TextureRect and IntroLogoAtlas. Remove only its obsolete antique_logo.gd attachment so baked lettering is not duplicated. The shared antique_logo.gd script and certificate scene remain unchanged.",
+  "preserved": [
+    "splash_screen.gd and all startup timing logic",
+    "Existing nine-second minimum and threaded Main Menu loading",
+    "Palace, board, die, books, captions, background and loading bar resources",
+    "Mouse/touch/keyboard input guards and duplicate navigation protection",
+    "Saved Music preference and global BGM behavior",
+    "Main Menu navigation, gameplay and progression"
+  ],
+  "verification": {
+    "engine": "Godot 4.7.1.stable.official.a13da4feb",
+    "status": "completed",
+    "scene_parse": "Passed with --check-only before the final full test run.",
+    "suites": [
+      {
+        "name": "splash_screen_test",
+        "passed": 1382,
+        "failed": 0
+      },
+      {
+        "name": "antique_typography_test",
+        "passed": 319,
+        "failed": 0
+      },
+      {
+        "name": "scene_music_test",
+        "passed": 388,
+        "failed": 0
+      }
+    ],
+    "total_passed": 2089,
+    "total_failed": 0,
+    "render_sizes": [
+      [
+        1024,
+        1536
+      ],
+      [
+        720,
+        1280
+      ],
+      [
+        1086,
+        1448
+      ],
+      [
+        1065,
+        1477
+      ],
+      [
+        1089,
+        1445
+      ],
+      [
+        1080,
+        1920
+      ],
+      [
+        1080,
+        2340
+      ],
+      [
+        1080,
+        2400
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        442,
+        663
+      ]
+    ],
+    "visually_reviewed": [
+      "user://splash_hero_board_442x663.png",
+      "user://splash_hero_board_1024x1536.png"
+    ],
+    "measured_transition_seconds": 9.623,
+    "coverage": [
+      "New complete transparent logo with no duplicate native text",
+      "Header aspect ratio and unclipped figure/scroll edges",
+      "All existing thirty decorative board numbers",
+      "Caption, palace, props and loading-bar bounds",
+      "Real startup routes into the existing Main Menu",
+      "Actual nine-second minimum including fades and early input guards",
+      "Saved Music setting preserved"
+    ],
+    "notes": [
+      "An obsolete scene-script reference was detected and corrected before the final passing runs.",
+      "Existing end-of-test ObjectDB cleanup warning remains; final runs have no GDScript or scene parse errors.",
+      "No physical Android-device testing was performed."
+    ]
+  },
+  "manual_test": [
+    "Open splash_screen.tscn in the Godot 2D Editor and inspect Presentation/Logo.",
+    "Run the project with F5 to view the updated six-hero header.",
+    "Confirm there is one HISTORYROLL title and the full gold scroll is visible.",
+    "Wait through loading and confirm the existing Main Menu opens."
+  ]
+}
