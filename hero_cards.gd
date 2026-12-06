@@ -92,7 +92,7 @@ func _apply_scene_theme() -> void:
 	# Preserve the existing node, but the selected-hero strip is the reference header.
 	title_label.hide()
 
-	status_label.custom_minimum_size.y = 88.0
+	status_label.custom_minimum_size.y = 96.0
 	status_label.add_theme_font_override("font", TITLE_FONT)
 	status_label.add_theme_color_override("font_color", INK)
 	status_label.add_theme_constant_override("outline_size", 0)
@@ -101,16 +101,20 @@ func _apply_scene_theme() -> void:
 	header.texture_margin_right = 48.0
 	header.texture_margin_top = 20.0
 	header.texture_margin_bottom = 20.0
-	header.content_margin_left = 98.0
-	header.content_margin_right = 24.0
+	# Match both ends so the caption is centered on the whole strip.
+	# The left allowance also keeps it clear of the existing Back control.
+	header.content_margin_left = 96.0
+	header.content_margin_right = 96.0
+	header.content_margin_top = 12.0
+	header.content_margin_bottom = 16.0
 	status_label.add_theme_stylebox_override("normal", header)
 
 	back_button.text = ""
 	back_button.tooltip_text = "Back to Main Menu"
-	back_button.custom_minimum_size = Vector2(72, 72)
-	back_button.size = Vector2(72, 72)
+	back_button.custom_minimum_size = Vector2(64, 64)
+	back_button.size = Vector2(64, 64)
 	back_button.set_anchors_preset(Control.PRESET_CENTER_LEFT)
-	back_button.position = Vector2(9, 8)
+	back_button.position = Vector2(16, 14)
 	back_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for state: String in ["normal", "hover", "pressed", "focus"]:
 		var back := _make_texture_style(BACK_ART, 0.0)
@@ -125,12 +129,13 @@ func _apply_scene_theme() -> void:
 func _fit_selected_header() -> void:
 	if not is_inside_tree():
 		return
-	var available := status_label.size.x - 122.0
+	var style := status_label.get_theme_stylebox("normal")
+	var content_rect := Rect2(style.get_offset(), status_label.size - style.get_minimum_size())
 	var font_size := 34
-	while font_size > 18 and TITLE_FONT.get_string_size(status_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > available:
+	while font_size > 18 and (TITLE_FONT.get_string_size(status_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > content_rect.size.x or TITLE_FONT.get_height(font_size) > content_rect.size.y):
 		font_size -= 1
 	status_label.add_theme_font_size_override("font_size", font_size)
-	back_button.position = Vector2(9, (status_label.size.y - 72.0) * 0.5)
+	back_button.position = Vector2(16, content_rect.get_center().y - back_button.size.y * 0.5)
 	var factor := maxf(0.1, get_viewport_rect().size.x / 1024.0)
 	var footer: TextureRect = $FooterOrnament
 	footer.scale = Vector2.ONE * factor
@@ -164,10 +169,14 @@ func _fit_card_heights() -> void:
 		var margin := button.get_child(0) as MarginContainer
 		var row := margin.get_child(0) as HBoxContainer
 		var required := row.get_combined_minimum_size().y
-		var height := maxf(400.0 if compact else 310.0, ceilf(required / 0.83))
-		# Keep live content inside the painted parchment, clear of its gold rim.
-		margin.add_theme_constant_override("margin_top", ceili(height * 0.085))
-		margin.add_theme_constant_override("margin_bottom", ceili(height * 0.085))
+		# The painted gold rim occupies about 10% of each end of CARD_ART.
+		# Reserve that space plus 12 logical pixels of breathing room. Round
+		# the total up first so the two rounded insets cannot clip the last line.
+		var height := maxf(400.0 if compact else 310.0, ceilf((required + 26.0) / 0.8))
+		var inset := ceili(height * 0.10) + 12
+		for side: String in ["margin_top", "margin_bottom"]:
+			if margin.get_theme_constant(side) != inset:
+				margin.add_theme_constant_override(side, inset)
 		if not is_equal_approx(button.custom_minimum_size.y, height):
 			button.custom_minimum_size.y = height
 
@@ -225,13 +234,15 @@ func _build_hero_card(character: Dictionary) -> Button:
 	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin.add_theme_constant_override("margin_left", 20)
 	margin.add_theme_constant_override("margin_top", 16)
-	margin.add_theme_constant_override("margin_right", 20)
+	margin.add_theme_constant_override("margin_right", 28)
 	margin.add_theme_constant_override("margin_bottom", 16)
 
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 16)
+	row.add_theme_constant_override("separation", 20)
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin.add_child(row)
+	# Wrapped text gets its final minimum height after its column is sized.
+	row.minimum_size_changed.connect(_fit_card_heights, CONNECT_DEFERRED)
 
 	row.add_child(_build_portrait(character, unlocked, compact))
 
@@ -292,7 +303,8 @@ func _build_hero_card(character: Dictionary) -> Button:
 
 func _build_portrait(character: Dictionary, unlocked: bool, compact: bool) -> PanelContainer:
 	var portrait_frame := PanelContainer.new()
-	portrait_frame.custom_minimum_size = Vector2(156, 0)
+	portrait_frame.custom_minimum_size = Vector2(156, 300)
+	portrait_frame.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	portrait_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var socket := _make_texture_style(PORTRAIT_SOCKET, 10.0)
 	socket.texture_margin_left = 28.0
@@ -352,7 +364,7 @@ func _build_status_badges(_unlocked: bool, compact: bool, horizontal: bool, leve
 		badges = HBoxContainer.new()
 	else:
 		badges = VBoxContainer.new()
-	badges.custom_minimum_size.x = 0 if horizontal else 156
+	badges.custom_minimum_size.x = 0 if horizontal else 164
 	badges.add_theme_constant_override("separation", 12)
 	badges.alignment = BoxContainer.ALIGNMENT_CENTER
 	badges.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -366,7 +378,8 @@ func _build_status_badges(_unlocked: bool, compact: bool, horizontal: bool, leve
 
 func _make_badge(text_value: String, fill: Color, border: Color, compact: bool) -> Label:
 	var label := _make_label(text_value, 22, Color("FFF9E0"), STORY_FONT)
-	label.custom_minimum_size.y = 94
+	label.custom_minimum_size.y = 112
+	label.add_theme_constant_override("line_spacing", 4)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.add_theme_color_override("font_outline_color", Color("26140D"))
@@ -376,8 +389,10 @@ func _make_badge(text_value: String, fill: Color, border: Color, compact: bool) 
 	style.texture_margin_right = 28.0
 	style.texture_margin_top = 26.0
 	style.texture_margin_bottom = 26.0
-	style.content_margin_left = 40.0
-	style.content_margin_right = 8.0
+	style.content_margin_left = 46.0
+	style.content_margin_right = 10.0
+	style.content_margin_top = 16.0
+	style.content_margin_bottom = 16.0
 	label.add_theme_stylebox_override("normal", style)
 	var arrow := TextureRect.new()
 	arrow.texture = STORY_ARROW
@@ -387,15 +402,15 @@ func _make_badge(text_value: String, fill: Color, border: Color, compact: bool) 
 	label.add_child(arrow)
 	arrow.anchor_top = 0.5
 	arrow.anchor_bottom = 0.5
-	arrow.offset_left = 10.0
-	arrow.offset_right = 35.0
-	arrow.offset_top = -17.0
-	arrow.offset_bottom = 17.0
+	arrow.offset_left = 12.0
+	arrow.offset_right = 34.0
+	arrow.offset_top = -16.0
+	arrow.offset_bottom = 16.0
 	return label
 
 
 func _fact_label(text_value: String, compact: bool, description := false) -> Label:
-	var label := _make_label(text_value, 18, INK, BODY_FONT)
+	var label := _make_label(text_value, 20, INK, BODY_FONT)
 	if not description:
 		var divider := StyleBoxFlat.new()
 		divider.bg_color = Color.TRANSPARENT

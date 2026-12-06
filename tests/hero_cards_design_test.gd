@@ -46,7 +46,9 @@ func _run() -> void:
 	await _capture(Vector2i(720, 1280), "hero_cards_720x1280.png")
 	await _capture(Vector2i(1080, 1920), "hero_cards_1080x1920.png")
 	await _capture(Vector2i(1080, 2400), "hero_cards_1080x2400.png")
-	var audio: Node = get_root().get_node_or_null("AudioManager")
+	if not Engine.is_editor_hint():
+		await _test_actual_window_readability()
+	var audio: Node = get_root().get_node_or_null("AudioManager") if not Engine.is_editor_hint() else null
 	if audio != null:
 		audio.stop_music(0.0)
 	await process_frame
@@ -115,6 +117,42 @@ func _capture(viewport_size: Vector2i, filename: String) -> void:
 	progress.free()
 
 
+func _test_actual_window_readability() -> void:
+	var original_size := root.size
+	var progress := MockProgress.new()
+	var cards = HeroCardsScene.instantiate()
+	cards.progress_manager = progress
+	root.add_child(cards)
+	current_scene = cards
+	# Resize the same running scene. Its logical viewport remains 1024 wide
+	# under the production canvas_items stretch settings.
+	for window_size: Vector2i in [Vector2i(442,663), Vector2i(720,1280), Vector2i(1024,1536)]:
+		root.size = window_size
+		for frame in 12:
+			await process_frame
+		var display_scale := root.get_stretch_transform().get_scale().y
+		_check_selected_header(cards, "%s actual game" % window_size)
+		_check(cards.hero_list.get_child_count() == 6, "%s actual game resize retains six heroes" % window_size)
+		for card: Button in cards.hero_list.get_children():
+			var details: VBoxContainer = card.get_child(0).get_child(0).get_child(1)
+			var cream := _parchment_rect(card.get_global_rect(), 1.0)
+			for fact: Label in details.get_children().slice(2):
+				_check(cream.encloses(fact.get_global_rect()), "%s actual game biography clears the painted gold rim" % window_size)
+				var rendered_size := float(fact.get_theme_font_size("font_size")) * fact.get_global_transform().get_scale().y * display_scale
+				_check(fact.get_theme_font_size("font_size") == 20, "%s actual game uses the original biography font size plus two" % window_size)
+				if window_size == Vector2i(442,663):
+					_check(rendered_size >= 8.5 and rendered_size <= 9.0, "compact actual game preserves the requested original layout scale")
+				_check(fact.get_line_count() <= fact.get_visible_line_count(), "%s actual game keeps the full biography unclipped" % window_size)
+		RenderingServer.force_draw(false)
+		var capture := root.get_texture().get_image()
+		_check(capture != null and capture.save_png("user://hero_cards_actual_%dx%d.png" % [window_size.x,window_size.y]) == OK, "%s actual game window screenshot saved" % window_size)
+	current_scene = null
+	cards.queue_free()
+	await process_frame
+	progress.free()
+	root.size = original_size
+
+
 func _labels(node: Node) -> Array[Label]:
 	var result: Array[Label] = []
 	if node is Label:
@@ -130,16 +168,25 @@ func _check_card_layout(cards, viewport_size: Vector2i) -> void:
 	_check(cards.status_label.get_theme_stylebox("normal") is StyleBoxTexture, "%s selected-hero strip uses cream and gold artwork" % viewport_size)
 	_check(cards.status_label.get_global_rect().encloses(cards.back_button.get_global_rect()), "%s circular Back stays inside the header" % viewport_size)
 	_check(cards.back_button.get_theme_stylebox("normal") is StyleBoxTexture, "%s displays the reference Back artwork" % viewport_size)
+	_check_selected_header(cards, str(viewport_size))
 	for child: Node in cards.hero_list.get_children():
 		var button := child as Button
 		var rect := button.get_global_rect()
 		for label: Label in _labels(button):
 			_check(_parchment_rect(rect, cards.get_viewport_rect().size.x / 1024.0).encloses(label.get_global_rect()), "%s %s lettering stays within the card" % [viewport_size, button.name])
+		var details: Control = button.get_child(0).get_child(0).get_child(1)
+		var badge: Label = button.get_child(0).get_child(0).get_child(2).get_child(0)
+		_check_story_spacing(badge, "%s %s" % [viewport_size, button.name])
+		var factor: float = cards.get_viewport_rect().size.x / 1024.0
+		_check(badge.get_global_rect().position.x - details.get_global_rect().end.x >= 19.9 * factor, "%s %s Watch Story has a clear gap from the biography" % [viewport_size, button.name])
+		_check(rect.end.x - badge.get_global_rect().end.x >= 27.9 * factor, "%s %s Watch Story clears the card rim" % [viewport_size, button.name])
 		var biography_labels := _labels(button)
 		_check(button.text.contains("Death:") and button.text.contains("Key contribution"), "%s retains historical dates and death information" % button.name)
 		for fact: Label in biography_labels:
 			_check(fact.get_theme_font("font").resource_path == "res://assets/fonts/BreeSerif-Regular.ttf", "%s uses the reference serif consistently" % button.name)
 			_check(fact.get_line_count() <= fact.get_visible_line_count(), "%s text is not clipped" % button.name)
+			if fact.get_parent() == button.get_child(0).get_child(0).get_child(1) and fact.get_index() >= 2:
+				_check(fact.get_theme_font_size("font_size") == 20, "%s biography is the original 18 plus 2 font-size steps at %s" % [button.name, viewport_size])
 		var portrait: TextureRect = button.get_child(0).get_child(0).get_child(0).get_child(0)
 		var atlas := portrait.texture as AtlasTexture
 		_check(atlas != null and atlas.atlas.resource_path.ends_with("_chibi.png"), "%s %s retains its full-body hero artwork" % [viewport_size, button.name])
@@ -148,13 +195,38 @@ func _check_card_layout(cards, viewport_size: Vector2i) -> void:
 		var portrait_height := minf(portrait.size.y, portrait.size.x * portrait.texture.get_height() / portrait.texture.get_width())
 		_check(portrait_height >= portrait.size.y * 0.65, "%s %s portrait fills its socket without clipping" % [viewport_size, button.name])
 		_check(portrait.modulate.is_equal_approx(Color.WHITE), "%s %s story portrait keeps its original colors" % [viewport_size, button.name])
-	if viewport_size == Vector2i(1024, 1536):
-		var third: Control = cards.hero_list.get_child(2)
-		_check(third.get_global_rect().end.y <= cards.scroll_container.get_global_rect().end.y + 1.0, "reference-size layout fits the first three hero cards")
+	var first: Control = cards.hero_list.get_child(0)
+	_check(cards.scroll_container.get_global_rect().intersects(first.get_global_rect()), "%s readable first biography is visible in the scroll area" % viewport_size)
+
+
+func _check_selected_header(cards, context: String) -> void:
+	var header: Label = cards.status_label
+	var back: Button = cards.back_button
+	var style := header.get_theme_stylebox("normal")
+	var content := Rect2(style.get_offset(), header.size - style.get_minimum_size())
+	var lettering := header.get_theme_font("font").get_string_size(header.text, HORIZONTAL_ALIGNMENT_LEFT, -1, header.get_theme_font_size("font_size"))
+	_check(is_equal_approx(style.get_content_margin(SIDE_LEFT), style.get_content_margin(SIDE_RIGHT)) and is_equal_approx(content.get_center().x, header.size.x * 0.5), context + " selected-hero text is centered on the entire strip")
+	_check(header.horizontal_alignment == HORIZONTAL_ALIGNMENT_CENTER and header.vertical_alignment == VERTICAL_ALIGNMENT_CENTER, context + " selected-hero lettering stays centered")
+	_check(lettering.x <= content.size.x and lettering.y <= content.size.y, context + " complete selected-hero name fits with vertical padding")
+	_check(back.get_rect().end.x + 12.0 <= content.position.x, context + " Back has a clear gap before the caption area")
+	_check(Rect2(Vector2(10, 10), header.size - Vector2(20, 20)).encloses(back.get_rect()), context + " Back clears the rounded gold rim")
+	_check(absf(back.get_rect().get_center().y - content.get_center().y) <= 0.5, context + " Back and caption share the same vertical center")
+
+
+func _check_story_spacing(badge: Label, context: String) -> void:
+	var style := badge.get_theme_stylebox("normal")
+	var available := badge.size - style.get_minimum_size()
+	var measured := badge.get_theme_font("font").get_multiline_string_size(badge.text, HORIZONTAL_ALIGNMENT_LEFT, -1, badge.get_theme_font_size("font_size"))
+	_check(measured.x + 4.0 <= available.x and measured.y <= available.y, context + " story caption fits its padded green button")
+	var arrow: TextureRect = badge.get_child(0)
+	_check(style.get_content_margin(SIDE_LEFT) - arrow.get_rect().end.x >= 11.9, context + " arrow has clear space before the caption")
+	_check(style.get_content_margin(SIDE_TOP) >= 16.0 and style.get_content_margin(SIDE_BOTTOM) >= 16.0, context + " story caption has top and bottom padding")
 
 
 func _parchment_rect(rect: Rect2, factor: float) -> Rect2:
-	var inset := Vector2(16.0, 28.0) * factor
+	# CARD_ART's cream starts below the rounded gold rim, about 10% down.
+	# Check breathing room inside the painted area, not only the outer Button.
+	var inset := Vector2(16.0 * factor, rect.size.y * 0.10 + 8.0 * factor)
 	return Rect2(rect.position + inset, rect.size - inset * 2.0)
 
 
@@ -209,6 +281,7 @@ func _test_routes(cards, progress: MockProgress, viewport: SubViewport) -> void:
 	_check(cards.status_label.text == "Selected Hero: Lapulapu", "selected-hero strip refreshes after selection")
 	var watched_badge: Label = cards.hero_list.get_child(0).get_child(0).get_child(0).get_child(2).get_child(0)
 	_check(watched_badge.text == "STORY\nWATCHED", "returning players retain the watched-story indicator")
+	_check_story_spacing(watched_badge, "watched story state")
 	for index: int in range(6):
 		var hero_id := str(cards.hero_list.get_child(index).get_meta("character_id"))
 		if not progress.unlocked_characters.has(hero_id):
@@ -218,7 +291,9 @@ func _test_routes(cards, progress: MockProgress, viewport: SubViewport) -> void:
 			await process_frame
 		var font_size: int = cards.status_label.get_theme_font_size("font_size")
 		var text_width: float = cards.TITLE_FONT.get_string_size(cards.status_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
-		_check(text_width <= cards.status_label.size.x - 122.0, "selected hero %d full name fits the header" % (index + 1))
+		var header_style: StyleBox = cards.status_label.get_theme_stylebox("normal")
+		_check(text_width <= cards.status_label.size.x - header_style.get_minimum_size().x, "selected hero %d full name fits the header" % (index + 1))
+		_check_selected_header(cards, "selected hero %d" % (index + 1))
 		_check(Rect2(Vector2.ZERO, Vector2(viewport.size)).encloses(cards.status_label.get_global_rect()), "selected hero %d header stays inside the viewport" % (index + 1))
 	requested.clear()
 	cards.back_button.pressed.emit()
