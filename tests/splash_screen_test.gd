@@ -76,14 +76,19 @@ func _test_layout(viewport_size: Vector2i) -> void:
 	if not board_loaded:
 		await _dispose(fixture)
 		return
-	_check(_texture_path(splash.logo.texture).ends_with("/splash_ui/hero_board/polished_reference/hero_header.png"), "%s uses the six-hero HistoryRoll header" % label)
-	var logo_lines: Array[Dictionary] = splash.logo.get_lettering_layout()
-	_check(logo_lines.size() == 2, "%s loading logo draws its two native antique text lines" % label)
-	for line: Dictionary in logo_lines:
-		var font: Font = line.font
-		var measured := font.get_string_size(line.text, HORIZONTAL_ALIGNMENT_LEFT, -1, line.font_size)
-		_check(measured.x <= line.box.size.x and font.get_height(line.font_size) <= line.box.size.y, "%s loading logo fits %s" % [label, line.text])
-		_check(Rect2(Vector2.ZERO, splash.logo.size).encloses(line.box), "%s loading logo keeps lettering inside its artwork" % label)
+	_check(_texture_path(splash.logo.texture).ends_with("/splash_ui/hero_board/ornate_header/hero_header.png"), "%s uses the six-hero HistoryRoll header" % label)
+	_check(splash.logo.get_script() == null, "%s reference lettering is not duplicated by a native text overlay" % label)
+	var header := splash.logo.texture as AtlasTexture
+	_check(header != null and header.region == Rect2(Vector2.ZERO, header.atlas.get_size()), "%s entire hero header is displayed without cropping" % label)
+	var header_image := header.atlas.get_image()
+	_check(header_image.detect_alpha() != Image.ALPHA_NONE, "%s header keeps its transparent backdrop" % label)
+	var clear_edges := true
+	for y: int in header_image.get_height():
+		clear_edges = clear_edges and header_image.get_pixel(0, y).a <= 16.0 / 255.0 and header_image.get_pixel(header_image.get_width() - 1, y).a <= 16.0 / 255.0
+	for x: int in header_image.get_width():
+		clear_edges = clear_edges and header_image.get_pixel(x, 0).a <= 16.0 / 255.0 and header_image.get_pixel(x, header_image.get_height() - 1).a <= 16.0 / 255.0
+	_check(clear_edges, "%s hero figures and scroll stay clear of all image edges" % label)
+
 	_check(_texture_path(splash.explorers.texture).ends_with("/splash_ui/hero_board/polished_reference/board.png"), "%s uses the separate grounded stone-path artwork" % label)
 	_check(splash.get_node("Background").texture.resource_path.ends_with("/splash_ui/hero_board/foreground_refinement/background.png"), "%s uses the matching clear-sky garden scenery" % label)
 	_check(not splash.get_node("GlowBottom").visible, "%s retired gradient decoration is hidden" % label)
