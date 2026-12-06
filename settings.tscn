@@ -1,27 +1,31 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene load_steps=32 format=3]
 
 [ext_resource type="FontFile" path="res://assets/fonts/vintage_headings/IMFeENsc28P.ttf" id="heading_font"]
 [ext_resource type="Script" path="res://storybook_heading.gd" id="heading_fit"]
 
 [ext_resource type="Script" path="res://settings.gd" id="1_settings"]
-[ext_resource type="Texture2D" path="res://assets/settings_ui/waterfall/background_terraces.png" id="2_background"]
+[ext_resource type="Texture2D" path="res://assets/settings_ui/rounded_reference/background.png" id="2_background"]
 [ext_resource type="Texture2D" path="res://assets/settings_ui/waterfall/frame.png" id="3_frame"]
-[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="4_title_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="4_title_font"]
 [ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="5_body_font"]
-[ext_resource type="Texture2D" path="res://assets/settings_ui/waterfall/back.svg" id="6_back_icon"]
+[ext_resource type="Texture2D" path="res://assets/settings_ui/rounded_reference/back.svg" id="6_back_icon"]
 [ext_resource type="Texture2D" path="res://assets/how_to_play_ui/library/frame.png" id="7_help_frame"]
 
-[ext_resource type="Texture2D" path="res://assets/settings_ui/waterfall/green_row.svg" id="8_teal"]
-[ext_resource type="Texture2D" path="res://assets/settings_ui/waterfall/red_button.svg" id="9_red"]
-[ext_resource type="Texture2D" path="res://assets/settings_ui/waterfall/music.svg" id="10_music"]
-[ext_resource type="Texture2D" path="res://assets/settings_ui/waterfall/speaker.svg" id="11_speaker"]
-[ext_resource type="Texture2D" path="res://assets/settings_ui/waterfall/book.svg" id="12_book"]
+[ext_resource type="Texture2D" path="res://assets/settings_ui/rounded_reference/green_row.svg" id="8_teal"]
+[ext_resource type="Texture2D" path="res://assets/settings_ui/rounded_reference/red_button.svg" id="9_red"]
+[ext_resource type="Texture2D" path="res://assets/settings_ui/rounded_reference/music.svg" id="10_music"]
+[ext_resource type="Texture2D" path="res://assets/settings_ui/rounded_reference/speaker.svg" id="11_speaker"]
+[ext_resource type="Texture2D" path="res://assets/settings_ui/rounded_reference/book.svg" id="12_book"]
 
 [ext_resource type="Script" path="res://how_to_play_panel.gd" id="13_help_layout"]
 
 [ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="14_help_title"]
 
 [ext_resource type="Theme" path="res://assets/fonts/antique/theme.tres" id="antique_theme"]
+
+[ext_resource type="FontVariation" path="res://assets/fonts/Nunito-ExtraBold.tres" id="15_ui_font"]
+[ext_resource type="Texture2D" path="res://assets/settings_ui/rounded_reference/switch_track.svg" id="16_switch_track"]
+[ext_resource type="Texture2D" path="res://assets/settings_ui/rounded_reference/switch_knob.svg" id="17_switch_knob"]
 
 [sub_resource type="StyleBoxFlat" id="HelpNumberCoin"]
 bg_color = Color(1, 0.741, 0.208, 1)
@@ -38,10 +42,10 @@ shadow_color = Color(0.416, 0.192, 0.027, 0.467)
 shadow_size = 2
 [sub_resource type="StyleBoxTexture" id="TealButton"]
 texture = ExtResource("8_teal")
-texture_margin_left = 36.0
-texture_margin_top = 18.0
-texture_margin_right = 36.0
-texture_margin_bottom = 18.0
+texture_margin_left = 60.0
+texture_margin_top = 0.0
+texture_margin_right = 60.0
+texture_margin_bottom = 0.0
 content_margin_left = 12.0
 content_margin_top = 6.0
 content_margin_right = 12.0
@@ -50,10 +54,10 @@ content_margin_bottom = 6.0
 [sub_resource type="StyleBoxTexture" id="TealHover"]
 texture = ExtResource("8_teal")
 modulate_color = Color(1.12, 1.12, 1.08, 1)
-texture_margin_left = 36.0
-texture_margin_top = 18.0
-texture_margin_right = 36.0
-texture_margin_bottom = 18.0
+texture_margin_left = 60.0
+texture_margin_top = 0.0
+texture_margin_right = 60.0
+texture_margin_bottom = 0.0
 content_margin_left = 12.0
 content_margin_top = 6.0
 content_margin_right = 12.0
@@ -62,10 +66,10 @@ content_margin_bottom = 6.0
 [sub_resource type="StyleBoxTexture" id="TealPressed"]
 texture = ExtResource("8_teal")
 modulate_color = Color(0.95, 0.98, 0.95, 1)
-texture_margin_left = 36.0
-texture_margin_top = 18.0
-texture_margin_right = 36.0
-texture_margin_bottom = 18.0
+texture_margin_left = 60.0
+texture_margin_top = 0.0
+texture_margin_right = 60.0
+texture_margin_bottom = 0.0
 content_margin_left = 12.0
 content_margin_top = 6.0
 content_margin_right = 12.0
@@ -73,10 +77,10 @@ content_margin_bottom = 6.0
 
 [sub_resource type="StyleBoxTexture" id="RedButton"]
 texture = ExtResource("9_red")
-texture_margin_left = 36.0
-texture_margin_top = 18.0
-texture_margin_right = 36.0
-texture_margin_bottom = 18.0
+texture_margin_left = 60.0
+texture_margin_top = 0.0
+texture_margin_right = 60.0
+texture_margin_bottom = 0.0
 content_margin_left = 12.0
 content_margin_top = 6.0
 content_margin_right = 12.0
@@ -85,40 +89,24 @@ content_margin_bottom = 6.0
 [sub_resource type="StyleBoxTexture" id="RedHover"]
 texture = ExtResource("9_red")
 modulate_color = Color(1.12, 1.1, 1.04, 1)
-texture_margin_left = 36.0
-texture_margin_top = 18.0
-texture_margin_right = 36.0
-texture_margin_bottom = 18.0
+texture_margin_left = 60.0
+texture_margin_top = 0.0
+texture_margin_right = 60.0
+texture_margin_bottom = 0.0
 content_margin_left = 12.0
 content_margin_top = 6.0
 content_margin_right = 12.0
 content_margin_bottom = 6.0
 
-[sub_resource type="StyleBoxFlat" id="SwitchTrack"]
-bg_color = Color(0.36, 0.57, 0.035, 1)
-border_width_left = 4
-border_width_top = 4
-border_width_right = 4
-border_width_bottom = 4
-border_color = Color(1, 0.74, 0.18, 1)
-corner_radius_top_left = 28
-corner_radius_top_right = 28
-corner_radius_bottom_right = 28
-corner_radius_bottom_left = 28
-shadow_color = Color(0.08, 0.03, 0.01, 0.6)
-shadow_size = 4
+[sub_resource type="StyleBoxTexture" id="SwitchTrack"]
+texture = ExtResource("16_switch_track")
+texture_margin_left = 36.0
+texture_margin_top = 0.0
+texture_margin_right = 36.0
+texture_margin_bottom = 0.0
 
-[sub_resource type="StyleBoxFlat" id="SwitchKnob"]
-bg_color = Color(1, 0.86, 0.48, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.48, 0.27, 0.06, 1)
-corner_radius_top_left = 24
-corner_radius_top_right = 24
-corner_radius_bottom_right = 24
-corner_radius_bottom_left = 24
+[sub_resource type="StyleBoxTexture" id="SwitchKnob"]
+texture = ExtResource("17_switch_knob")
 
 [sub_resource type="StyleBoxFlat" id="HelpPanel"]
 bg_color = Color(0.96, 0.84, 0.61, 0.99)
@@ -150,7 +138,7 @@ corner_radius_bottom_left = 18
 
 
 [node name="Settings" type="Control"]
-texture_filter = 1
+texture_filter = 2
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -172,7 +160,7 @@ mouse_filter = 2
 texture = ExtResource("2_background")
 expand_mode = 1
 stretch_mode = 6
-texture_filter = 1
+texture_filter = 2
 
 [node name="Shade" type="ColorRect" parent="."]
 visible = false
@@ -208,19 +196,18 @@ offset_bottom = 424.1067
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(1, 0.929, 0.769, 1)
 theme_override_colors/font_outline_color = Color(0.20, 0.065, 0.025, 1)
-theme_override_constants/outline_size = 0
-theme_override_fonts/font = ExtResource("heading_font")
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("4_title_font")
 theme_override_font_sizes/font_size = 84
 text = "SETTINGS"
 horizontal_alignment = 1
 vertical_alignment = 1
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
-theme_override_constants/shadow_offset_y = 0
+theme_override_colors/font_shadow_color = Color(0.27, 0.045, 0.01, 0.9)
+theme_override_constants/shadow_offset_y = 4
 texture_filter = 2
-script = ExtResource("heading_fit")
-maximum_font_size = 84
+
 
 
 [node name="Controls" type="VBoxContainer" parent="."]
@@ -277,7 +264,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
 theme_override_colors/font_outline_color = Color(0.08, 0.13, 0.10, 0.75)
 theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("4_title_font")
+theme_override_fonts/font = ExtResource("15_ui_font")
 theme_override_font_sizes/font_size = 40
 text = "MUSIC: ON"
 clip_text = true
@@ -347,9 +334,9 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
 theme_override_colors/font_outline_color = Color(0.08, 0.13, 0.10, 0.75)
 theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("4_title_font")
+theme_override_fonts/font = ExtResource("15_ui_font")
 theme_override_font_sizes/font_size = 29
-text = "SFX SOUND EFFECTS: ON"
+text = "SOUND EFFECTS: ON"
 clip_text = true
 vertical_alignment = 1
 
@@ -381,7 +368,7 @@ mouse_default_cursor_shape = 2
 theme_override_colors/font_color = Color(1, 0.92, 0.72, 1)
 theme_override_colors/font_outline_color = Color(0.22, 0.055, 0.025, 1)
 theme_override_constants/outline_size = 5
-theme_override_fonts/font = ExtResource("4_title_font")
+theme_override_fonts/font = ExtResource("15_ui_font")
 theme_override_font_sizes/font_size = 42
 theme_override_styles/normal = SubResource("RedButton")
 theme_override_styles/hover = SubResource("RedHover")
@@ -419,7 +406,7 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
 theme_override_colors/font_outline_color = Color(0.22, 0.055, 0.025, 1)
 theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("4_title_font")
+theme_override_fonts/font = ExtResource("15_ui_font")
 theme_override_font_sizes/font_size = 42
 text = "HOW TO PLAY"
 vertical_alignment = 1
@@ -437,7 +424,7 @@ theme_override_colors/font_outline_color = Color(0.22, 0.055, 0.025, 1)
 theme_override_constants/outline_size = 3
 theme_override_constants/h_separation = 16
 theme_override_constants/icon_max_width = 55
-theme_override_fonts/font = ExtResource("4_title_font")
+theme_override_fonts/font = ExtResource("15_ui_font")
 theme_override_font_sizes/font_size = 44
 theme_override_styles/normal = SubResource("RedButton")
 theme_override_styles/hover = SubResource("RedHover")
@@ -473,12 +460,13 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
 theme_override_colors/font_outline_color = Color(0.22, 0.055, 0.025, 1)
 theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("4_title_font")
+theme_override_fonts/font = ExtResource("15_ui_font")
 theme_override_font_sizes/font_size = 44
 text = "BACK"
 vertical_alignment = 1
 
 [node name="HowToPlayOverlay" type="Control" parent="."]
+texture_filter = 1
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
