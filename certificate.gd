@@ -63,15 +63,16 @@ func _apply_layout() -> void:
 	status_label.size = Vector2(safe.size.x, 70)
 	status_label.add_theme_font_size_override("font_size", clampi(roundi(size.x * 0.04), 20, 40))
 	var font := player_name_label.get_theme_font("font")
-	var name_size := 64
-	while name_size > 20 and font.get_string_size(player_name_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, name_size).x > player_name_label.size.x:
+	var name_size := 80
+	while name_size > 20 and (font.get_string_size(player_name_label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, name_size).x > player_name_label.size.x or font.get_height(name_size) > player_name_label.size.y):
 		name_size -= 1
 	player_name_label.add_theme_font_size_override("font_size", name_size)
-	# Long native captions also need fitting when the shared font changes.
-	for caption_name: String in ["CertifiesLabel", "CompletionLabel", "LegacyLabel"]:
+	# Fit native wording inside the blank parchment areas; keep the saved name live.
+	var caption_sizes := {"CertificateTitle": 64, "AchievementTitle": 92, "GameTitle": 62, "CertifiesLabel": 40, "CompletionLabel": 34, "LegacyLabel": 30}
+	for caption_name: String in caption_sizes:
 		var caption := certificate_canvas.get_node(caption_name) as Label
 		var caption_font := caption.get_theme_font("font")
-		var fitted := 40 if caption_name == "CertifiesLabel" else (36 if caption_name == "CompletionLabel" else 32)
+		var fitted: int = caption_sizes[caption_name]
 		while fitted > 16:
 			var measured := caption_font.get_multiline_string_size(caption.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fitted)
 			if measured.x <= caption.size.x and measured.y <= caption.size.y:

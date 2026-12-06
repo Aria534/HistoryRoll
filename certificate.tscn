@@ -1,12 +1,10 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=6 format=3]
 
-[ext_resource type="FontFile" path="res://assets/fonts/vintage_headings/IMFeENsc28P.ttf" id="heading_font"]
-[ext_resource type="Script" path="res://storybook_heading.gd" id="heading_fit"]
+[ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="heading_font"]
 [ext_resource type="Script" path="res://certificate.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/fonts/antique/certificate_blank.png" id="2_art"]
+[ext_resource type="Texture2D" path="res://assets/player_identity/ornate_certificate/certificate_blank.png" id="2_art"]
 [ext_resource type="Theme" path="res://assets/player_identity/identity_theme.tres" id="3_theme"]
-[ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="4_italic"]
-[ext_resource type="Script" path="res://antique_logo.gd" id="5_logo_font"]
+[ext_resource type="FontFile" path="res://assets/fonts/Lora-Italic.ttf" id="4_italic"]
 [node name="Certificate" type="Control"]
 layout_mode = 1
 anchors_preset = 15
@@ -41,111 +39,131 @@ grow_vertical = 2
 texture = ExtResource("2_art")
 expand_mode = 1
 mouse_filter = 2
-script = ExtResource("5_logo_font")
-design = 1
 
 [node name="CertificateTitle" type="Label" parent="CertificateCanvas"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 290.0
-offset_top = 275.0
-offset_right = 1246.0
-offset_bottom = 353.0
-theme_override_font_sizes/font_size = 54
-text = "CERTIFICATE OF ACHIEVEMENT"
+offset_left = 410.0
+offset_top = 252.0
+offset_right = 1126.0
+offset_bottom = 326.0
+theme_override_font_sizes/font_size = 20
+text = "CERTIFICATE OF"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("heading_font")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.26, 0.075, 0.025, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
 theme_override_constants/outline_size = 0
 theme_override_constants/shadow_offset_y = 0
 texture_filter = 2
-script = ExtResource("heading_fit")
-maximum_font_size = 54
 
-
-heading_color = Color(0.22, 0.06, 0.01, 1)
+[node name="AchievementTitle" type="Label" parent="CertificateCanvas"]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 326.0
+offset_right = 1136.0
+offset_bottom = 410.0
+theme_override_fonts/font = ExtResource("heading_font")
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.26, 0.075, 0.025, 1)
+theme_override_constants/outline_size = 0
+text = "ACHIEVEMENT"
+horizontal_alignment = 1
+vertical_alignment = 1
+clip_text = true
+mouse_filter = 2
 
 [node name="CertifiesLabel" type="Label" parent="CertificateCanvas"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 330.0
-offset_top = 367.0
-offset_right = 1206.0
-offset_bottom = 423.0
-theme_override_font_sizes/font_size = 40
+offset_left = 460.0
+offset_top = 440.0
+offset_right = 1076.0
+offset_bottom = 492.0
+theme_override_font_sizes/font_size = 20
 text = "This certifies that"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 mouse_filter = 2
+theme_override_fonts/font = ExtResource("4_italic")
+theme_override_colors/font_color = Color(0.26, 0.075, 0.025, 1)
+theme_override_constants/outline_size = 0
+
 [node name="PlayerNameLabel" type="Label" parent="CertificateCanvas"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 350.0
-offset_top = 438.0
-offset_right = 1186.0
-offset_bottom = 510.0
-theme_override_font_sizes/font_size = 64
+offset_left = 390.0
+offset_top = 516.0
+offset_right = 1146.0
+offset_bottom = 608.0
+theme_override_font_sizes/font_size = 20
 text = "Player Name"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 mouse_filter = 2
+theme_override_fonts/font = ExtResource("4_italic")
+theme_override_colors/font_color = Color(1, 0.94, 0.77, 1)
+theme_override_constants/outline_size = 0
+
 [node name="CompletionLabel" type="Label" parent="CertificateCanvas"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 310.0
-offset_top = 540.0
-offset_right = 1226.0
-offset_bottom = 592.0
-theme_override_font_sizes/font_size = 36
+offset_left = 355.0
+offset_top = 625.0
+offset_right = 1181.0
+offset_bottom = 668.0
+theme_override_font_sizes/font_size = 20
 text = "has successfully completed all six levels of"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 mouse_filter = 2
+theme_override_fonts/font = ExtResource("4_italic")
+theme_override_colors/font_color = Color(0.26, 0.075, 0.025, 1)
+theme_override_constants/outline_size = 0
+
 [node name="GameTitle" type="Label" parent="CertificateCanvas"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 400.0
-offset_top = 594.0
-offset_right = 1136.0
-offset_bottom = 666.0
-theme_override_font_sizes/font_size = 64
-text = "HistoryRoll"
+offset_left = 440.0
+offset_top = 663.0
+offset_right = 1096.0
+offset_bottom = 734.0
+theme_override_font_sizes/font_size = 20
+text = "HISTORYROLL"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("heading_font")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.26, 0.075, 0.025, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0)
 theme_override_constants/outline_size = 0
 theme_override_constants/shadow_offset_y = 0
 texture_filter = 2
-script = ExtResource("heading_fit")
-maximum_font_size = 64
-
-
-heading_color = Color(0.22, 0.06, 0.01, 1)
 
 [node name="LegacyLabel" type="Label" parent="CertificateCanvas"]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 300.0
-offset_top = 680.0
-offset_right = 1236.0
-offset_bottom = 780.0
-theme_override_font_sizes/font_size = 32
+offset_left = 355.0
+offset_top = 736.0
+offset_right = 1181.0
+offset_bottom = 808.0
+theme_override_font_sizes/font_size = 20
 text = "and has explored the stories, struggles, and contributions of\nsix Filipino heroes."
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 mouse_filter = 2
+theme_override_fonts/font = ExtResource("4_italic")
+theme_override_colors/font_color = Color(0.26, 0.075, 0.025, 1)
+theme_override_constants/outline_size = 0
+
 [node name="NameLine" type="ColorRect" parent="CertificateCanvas"]
 layout_mode = 0
 offset_left = 350.0
@@ -154,6 +172,8 @@ offset_right = 1186.0
 offset_bottom = 517.0
 color = Color(0.32,0.10,0.025,1)
 mouse_filter = 2
+visible = false
+
 [node name="StatusLabel" type="Label" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
