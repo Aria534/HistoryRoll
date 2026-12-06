@@ -1,0 +1,181 @@
+{
+  "task": "Settings screen rounded reference design",
+  "date": "2026-12-06",
+  "generation_mode": "Built-in imagegen for the background; native SVG controls based on the existing Settings icon set.",
+  "background": {
+    "path": "assets/settings_ui/rounded_reference/background.png",
+    "prompt": "Use case: historical-scene. Asset type: full-bleed portrait background for the Settings screen of the Filipino educational mobile game HistoryRoll, 1104x1424. Reference images: the user supplied complete Settings screen is the main visual style reference; the empty gold/wood panel shows only UI art that must NOT be included; the rice terraces landscape shows the scenery composition. Generate ONLY the clean tropical Philippine mountain/terrace background behind the UI, no panel, buttons, icons, lettering or people. Match the user's latest screenshot's smooth polished cartoon illustration rather than pixel art: brilliant clear blue sky, warm sunrise glow and soft sun rays behind the top center where a panel will cover the sun, soft cream and lilac clouds, layered blue mountains, lush green rice terraces down both sides, leafy tree with a brown trunk curving in from the top left, soft rounded foliage and small white daisy flowers at the lower corners, low warm stone walls at lower left/right, and a welcoming golden stone path leading from bottom center into the landscape. The middle 80 percent will be covered by the existing UI frame; keep attractive scenery visible around the left/right edges and at top/bottom, clean open center. Saturated green, blue and gold palette, gentle shadows, bold clean linework, smooth illustrated shading, consistent with the reference UI, no grain, no pixel grid, no watermarks. Full-bleed to all edges.",
+    "selected_file": "exec-c1eb6a72-87cb-407c-ba57-4c42e6fbd0cd.png",
+    "mode": "generate from the user Settings reference and the existing rice-terrace landscape"
+  },
+  "reused_art": [
+    "res://assets/settings_ui/waterfall/frame.png",
+    "res://assets/how_to_play_ui/library/frame.png"
+  ],
+  "native_ui": {
+    "assets": [
+      "green_row.svg",
+      "red_button.svg",
+      "music.svg",
+      "speaker.svg",
+      "book.svg",
+      "back.svg",
+      "switch_track.svg",
+      "switch_knob.svg"
+    ],
+    "description": "Rounded green audio rows, red/gold Help and Back buttons, icon dividers and glossy switch tracks/knobs. Music/SFX labels remain native Labels, switches remain the original Button/Panel nodes.",
+    "source_icons": "res://assets/settings_ui/waterfall/"
+  },
+  "fonts": [
+    {
+      "usage": "SETTINGS heading",
+      "path": "res://assets/fonts/BreeSerif-Regular.ttf",
+      "license": "res://assets/fonts/BreeSerif-OFL.txt"
+    },
+    {
+      "usage": "Rounded control captions",
+      "path": "res://assets/fonts/Nunito-ExtraBold.tres",
+      "base_font": "res://assets/fonts/Nunito-Variable.ttf",
+      "license": "res://assets/fonts/Nunito-OFL.txt"
+    }
+  ],
+  "modified_files": [
+    "settings.gd",
+    "settings.tscn",
+    "tests/settings_design_test.gd",
+    "tests/antique_typography_test.gd",
+    "tests/storybook_heading_test.gd"
+  ],
+  "created_files": [
+    "assets/settings_ui/rounded_reference/background.png",
+    "assets/settings_ui/rounded_reference/background.png.import",
+    "assets/settings_ui/rounded_reference/green_row.svg",
+    "assets/settings_ui/rounded_reference/green_row.svg.import",
+    "assets/settings_ui/rounded_reference/red_button.svg",
+    "assets/settings_ui/rounded_reference/red_button.svg.import",
+    "assets/settings_ui/rounded_reference/music.svg",
+    "assets/settings_ui/rounded_reference/music.svg.import",
+    "assets/settings_ui/rounded_reference/speaker.svg",
+    "assets/settings_ui/rounded_reference/speaker.svg.import",
+    "assets/settings_ui/rounded_reference/book.svg",
+    "assets/settings_ui/rounded_reference/book.svg.import",
+    "assets/settings_ui/rounded_reference/back.svg",
+    "assets/settings_ui/rounded_reference/back.svg.import",
+    "assets/settings_ui/rounded_reference/switch_track.svg",
+    "assets/settings_ui/rounded_reference/switch_track.svg.import",
+    "assets/settings_ui/rounded_reference/switch_knob.svg",
+    "assets/settings_ui/rounded_reference/switch_knob.svg.import",
+    "assets/settings_ui/rounded_reference/source.json"
+  ],
+  "preserved_behavior": [
+    "Existing Music/SFX config format in user://historyroll_settings.cfg",
+    "Separate audio toggle behavior and Music ON/OFF persistence",
+    "Existing global background music request",
+    "Existing How to Play overlay, eleven rules and close buttons",
+    "Existing Main Menu Back route",
+    "Existing node names and hierarchy",
+    "Gameplay, hero cards, progression and player save data"
+  ],
+  "layout": "Keep the existing 1086x1448 frame aspect ratio; main controls share its logical coordinates and scale together inside the available safe rectangle. Editor preview applies layout without loading/saving preferences or changing audio.",
+  "verification": {
+    "engine": "Godot 4.7.1.stable.official.a13da4feb",
+    "status": "completed",
+    "suites": [
+      {
+        "name": "settings_design_test",
+        "mode": "runtime",
+        "passed": 443,
+        "failed": 0
+      },
+      {
+        "name": "settings_design_test",
+        "mode": "actual Editor preview",
+        "passed": 321,
+        "failed": 0
+      },
+      {
+        "name": "antique_typography_test",
+        "passed": 319,
+        "failed": 0
+      },
+      {
+        "name": "storybook_heading_test",
+        "passed": 229,
+        "failed": 0
+      },
+      {
+        "name": "scene_music_test",
+        "passed": 388,
+        "failed": 0
+      }
+    ],
+    "total_passed": 1700,
+    "total_failed": 0,
+    "render_sizes": [
+      [
+        442,
+        663
+      ],
+      [
+        1024,
+        1536
+      ],
+      [
+        720,
+        1280
+      ],
+      [
+        1086,
+        1448
+      ],
+      [
+        1104,
+        1426
+      ],
+      [
+        1080,
+        1920
+      ],
+      [
+        1080,
+        2340
+      ],
+      [
+        1080,
+        2400
+      ]
+    ],
+    "visually_reviewed": [
+      "user://settings_1104x1426.png",
+      "user://settings_442x663.png",
+      "user://settings_off_720x1280.png",
+      "user://editor_settings_1104x1426.png",
+      "user://how_to_play_720x1280.png"
+    ],
+    "coverage": [
+      "Native text and icon fitting",
+      "Rounded frame and buttons remain inside the viewport",
+      "Actual pointer clicks on Music/SFX knobs and labels",
+      "Separate audio-bus mute behavior",
+      "ON/OFF text and knob position update",
+      "Both OFF preferences reload from the isolated test config",
+      "How to Play opens/closes and contains all eleven existing rules",
+      "Back requests Main Menu exactly once",
+      "Title/caption font roles",
+      "Scene music preserves enabled/disabled states"
+    ],
+    "notes": [
+      "No physical Android-device test was performed.",
+      "Existing external-editor configuration warnings and Editor renderer shutdown resource warnings remain; final tests contain no GDScript or parse errors.",
+      "Tall portrait layouts retain additional landscape space to preserve the frame proportions.",
+      "Tests use an isolated settings file and restore the live audio states."
+    ]
+  },
+  "manual_test": [
+    "Open settings.tscn in the Godot 2D Editor; the main Settings design now previews directly.",
+    "Run F5 and open Settings from the Main Menu.",
+    "Toggle Music and Sound Effects independently; verify their labels and knob positions.",
+    "Leave and reopen Settings to confirm the saved preferences.",
+    "Open How to Play, check all eleven rules, close it with GOT IT, and use Back to return to Main Menu."
+  ]
+}
