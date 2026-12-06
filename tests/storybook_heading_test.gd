@@ -11,7 +11,7 @@ const TARGETS := {
 	"story_mode.tscn": ["StoryUI/TopMargin/TopRow/TitleStack/SceneTitleLabel", "EndingPanel/Margin/Content/EndingTitle"],
 	"hero_story_video_player.tscn": ["EndingPanel/EndingMargin/EndingContent/HeroTitleLabel"],
 	"player_name_entry.tscn": ["Presentation/Form/WelcomeHeading"],
-	"certificate.tscn": ["CertificateCanvas/CertificateTitle", "CertificateCanvas/GameTitle"],
+	"certificate.tscn": ["CertificateCanvas/CertificateTitle", "CertificateCanvas/AchievementTitle", "CertificateCanvas/GameTitle"],
 	"gameplay_placeholder.tscn": ["ResultsPanel/ResultsMargin/ResultsContent/GreatJobLabel", "ResultsPanel/ResultsMargin/ResultsContent/LevelCompletionTitle"],
 }
 var passed := 0
@@ -46,7 +46,8 @@ func _run() -> void:
 				var rounded_entry := filename == "player_name_entry.tscn"
 				var reference_selection := filename == "level_selection.tscn" and path == "UIRoot/TitleBanner/TitleLabel"
 				var reference_settings := filename == "settings.tscn" and path == "Title"
-				var expected_font: Font = load("res://assets/fonts/BreeSerif-Regular.ttf") if rounded_entry or reference_selection or reference_settings else ACTIVE_FONT
+				var reference_certificate := filename == "certificate.tscn"
+				var expected_font: Font = load("res://assets/fonts/BreeSerif-Regular.ttf") if rounded_entry or reference_selection or reference_settings or reference_certificate else ACTIVE_FONT
 				_check(label.get_theme_font("font") == expected_font, filename + " assigns its screen heading font")
 				_check(label.get_theme_constant("outline_size") == (6 if rounded_entry else (5 if reference_settings else 0)), filename + " uses the outline appropriate to its heading font")
 		scene.free()

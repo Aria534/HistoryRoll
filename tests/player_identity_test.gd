@@ -1,3 +1,4 @@
+@tool
 extends SceneTree
 
 const Progress = preload("res://progress_manager.gd")
@@ -20,7 +21,7 @@ func _run() -> void:
 		quit(0 if valid else 1)
 		return
 	_cleanup()
-	var audio := get_root().get_node_or_null("AudioManager")
+	var audio := get_root().get_node_or_null("AudioManager") if not Engine.is_editor_hint() else null
 	var music_enabled: bool = audio.is_music_enabled() if audio != null else true
 	if Engine.is_editor_hint():
 		await _test_editor()
@@ -29,6 +30,7 @@ func _run() -> void:
 		_test_save_compatibility()
 		await _test_entry()
 		await _test_certificate_gate()
+		await _test_certificate_reference()
 		for dimensions: Vector2i in [Vector2i(1024,1536), Vector2i(720,1280), Vector2i(1080,2400), Vector2i(442,663), Vector2i(390,844)]:
 			await _test_layout(dimensions)
 		await _test_actual_navigation()
@@ -234,6 +236,52 @@ func _test_certificate_gate() -> void:
 	await _frames()
 	progress.free()
 	reloaded.free()
+
+func _test_certificate_reference() -> void:
+	# Render the production scene with an isolated earned profile, without
+	# granting completion or changing the real player's name/progress.
+	var progress = _new_progress()
+	progress.player_name = "History Explorer"
+	progress.completed_levels.assign([1,2,3,4,5,6])
+	var viewport := _viewport(Vector2i(1584,1332))
+	var screen = CertificateScene.instantiate()
+	screen.progress_manager = progress
+	viewport.add_child(screen)
+	await _frames()
+	var canvas: Control = screen.certificate_canvas
+	var artwork: TextureRect = canvas.get_node("Artwork")
+	_check(artwork.texture.resource_path == "res://assets/player_identity/ornate_certificate/certificate_blank.png", "certificate uses the ornate sepia reference template")
+	_check(artwork.texture.get_size() == Vector2(1536,1024), "certificate art keeps the landscape reference dimensions")
+	_check(artwork.get_script() == null, "baked top logo has no duplicate native logo overlay")
+	_check(canvas.get_node("CertificateTitle").text == "CERTIFICATE OF" and canvas.get_node("AchievementTitle").text == "ACHIEVEMENT", "certificate has the reference two-line title")
+	_check(canvas.get_node("GameTitle").text == "HISTORYROLL", "completion wording retains the game name")
+	_check(not canvas.get_node("NameLine").visible, "red name ribbon replaces the former underline")
+	var banner_text_area := Rect2(384,512,768,102)
+	_check(banner_text_area.encloses(screen.player_name_label.get_rect()), "saved-name label stays inside the red ribbon")
+	var achievement: Label = canvas.get_node("AchievementTitle")
+	_check(achievement.get_rect().end.y <= 411.0, "achievement title stays above the gold divider")
+	_check(not canvas.get_node("CertificateTitle").get_rect().intersects(achievement.get_rect()), "certificate title lines have separate text areas")
+	for label_name: String in ["CertificateTitle", "AchievementTitle", "GameTitle", "CertifiesLabel", "CompletionLabel", "LegacyLabel", "PlayerNameLabel"]:
+		var label := canvas.get_node(label_name) as Label
+		var expected := "BreeSerif-Regular.ttf" if label_name in ["CertificateTitle", "AchievementTitle", "GameTitle"] else "Lora-Italic.ttf"
+		_check(label.get_theme_font("font").resource_path.ends_with(expected), "certificate %s retains its local reference serif/italic font" % label_name)
+		var bounds: Vector2 = label.get_theme_font("font").get_multiline_string_size(label.text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size"))
+		_check(bounds.x <= label.size.x + 1.0 and bounds.y <= label.size.y + 1.0, "certificate reference %s fits its parchment area" % label_name)
+	if DisplayServer.get_name() != "headless":
+		RenderingServer.force_draw(false)
+		var capture := viewport.get_texture().get_image()
+		var card := capture.get_region(Rect2i(canvas.get_global_rect()))
+		_check(card.get_size() == Vector2i(1536,1024) and card.save_png("user://certificate_reference_1536x1024.png") == OK, "actual Godot certificate captured at native landscape resolution")
+	for sample: String in ["Jose Maria", "Anne-Marie O'Connor", "W".repeat(30)]:
+		progress.player_name = sample
+		progress.progress_changed.emit()
+		await _frames()
+		var label: Label = screen.player_name_label
+		var measured: Vector2 = label.get_theme_font("font").get_string_size(sample, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size"))
+		_check(label.text == sample and measured.x <= label.size.x and measured.y <= label.size.y, "certificate displays and fits the unchanged saved name: " + sample)
+	viewport.queue_free()
+	await _frames()
+	progress.free()
 
 func _test_layout(dimensions: Vector2i) -> void:
 	var progress = _new_progress()
