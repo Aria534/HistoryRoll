@@ -102,6 +102,10 @@ var _reaction_generation := 0
 
 
 func _ready() -> void:
+	# Only the visible quiz/reaction panels capture pointer input. The
+	# full-screen transparent layer must leave Back reachable outside them;
+	# the existing state guards still block rolling before an answer.
+	question_popup_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	reaction_skin.configure(reaction_popup, reaction_face, reaction_title, reaction_score)
 	reaction_face.resized.connect(_align_reaction_face_pivot)
 	_request_music("res://assets/audio/music/gameplay.ogg")

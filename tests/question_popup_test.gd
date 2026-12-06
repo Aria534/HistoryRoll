@@ -68,8 +68,68 @@ func _run() -> void:
 	game.queue_free()
 	await process_frame
 	progress.free()
+	await _test_back_during_questions()
+	var audio := root.get_node_or_null("AudioManager")
+	if audio != null:
+		audio.stop_music(0.0)
+	await process_frame
 	print("Question popup tests: %d passed, %d failed." % [passed, failed])
 	quit(0 if failed == 0 else 1)
+
+
+func _test_back_during_questions() -> void:
+	var original_size := root.size
+	var original_touch_emulation := Input.emulate_mouse_from_touch
+	root.size = Vector2i(442, 663)
+	Input.emulate_mouse_from_touch = true
+	for level: int in range(1, 7):
+		for touch: bool in [false, true]:
+			var progress := MockProgress.new()
+			progress.selected_level = level
+			var game = GameplayScene.instantiate()
+			game.progress_manager = progress
+			game.shuffle_questions = false
+			root.add_child(game)
+			current_scene = game
+			await create_timer(0.35).timeout
+			var context := "Level %d %s" % [level, "touch" if touch else "mouse"]
+			_check(game.question_popup_layer.visible and not game.back_button.disabled, context + " shows Back beside an unanswered question")
+			await _pointer_click(game.roll_button.get_global_rect().get_center(), touch)
+			_check(game.state == GameplayScript.GameplayState.QUESTION and game.player_position == 1 and game.score == 0 and game.correct_answers == 0 and game.incorrect_answers == 0, context + " outside tap cannot roll or submit an answer")
+			if level == 1 and not touch:
+				RenderingServer.force_draw(false)
+				var capture := root.get_texture().get_image()
+				_check(capture != null and capture.save_png("user://gameplay_back_question_442x663.png") == OK, "actual gameplay question and Back screenshot saved")
+			await _pointer_click(game.back_button.get_global_rect().get_center(), touch)
+			for frame in 3:
+				await process_frame
+			_check(current_scene != null and current_scene.scene_file_path == "res://level_selection.tscn", context + " Back opens real Level Selection before answering")
+			if current_scene != null:
+				var screen := current_scene
+				current_scene = null
+				screen.queue_free()
+			await process_frame
+			progress.free()
+	root.size = original_size
+	Input.emulate_mouse_from_touch = original_touch_emulation
+
+
+func _pointer_click(logical_point: Vector2, touch: bool) -> void:
+	var point := root.get_final_transform() * logical_point
+	for down: bool in [true, false]:
+		if touch:
+			var event := InputEventScreenTouch.new()
+			event.position = point
+			event.index = 0
+			event.pressed = down
+			Input.parse_input_event(event)
+		else:
+			var event := InputEventMouseButton.new()
+			event.position = point
+			event.button_index = MOUSE_BUTTON_LEFT
+			event.pressed = down
+			Input.parse_input_event(event)
+		await process_frame
 
 
 func _check(value: bool, description: String) -> void:
