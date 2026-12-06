@@ -1,0 +1,84 @@
+﻿{
+  "asset": "certificate_blank.png",
+  "generation": {
+    "mode": "built-in image_gen",
+    "intent": "edit",
+    "reference": "User-supplied Certificate of Achievement image in the current request",
+    "prompt": "Use case: precise-object-edit. Asset type: landscape 1536x1024 certificate background template for the HistoryRoll educational game. The attached image is the main design reference. Recreate its ornate antique parchment, red/gold frame, sepia portrait composition and ceremonial atmosphere as closely as practical, but prepare a BLANK CENTRAL TEXT TEMPLATE for live Godot labels. Keep exactly six sepia illustrated hero busts along the sides: left column top long-haired Lapulapu with headband/earring, middle Andres Bonifacio in revolutionary neckerchief, bottom Jose Rizal in formal suit; right column top General Antonio Luna with peaked officer cap and mustache, middle elderly silver-haired Melchora Aquino, bottom clean-shaven Apolinario Mabini in formal suit. Their busts stay in the side gutters x=25..325 and x=1210..1510, leaving the central text area entirely unobstructed. Keep the top center HistoryRoll crest with an open book, golden Philippine sun, laurel leaves, Philippine-flag ribbons and two small white dice on a rich red plaque. The ONLY printed words in the image should be 'HistoryRoll' and the small subtitle '— SNAKE & LADDER —' inside that TOP logo, as in the reference. Remove ALL other printed words from the reference: no Certificate of Achievement wording, no This certifies that, no History Explorer, no completion or legacy paragraphs, no lower HistoryRoll word. Those will be live native text. Retain a large EMPTY red/mahogany player-name ribbon with gold edging, spanning x=350..1190 and y=505..620; absolutely NO name or placeholder text on it. Keep empty warm cream parchment for a two-line certificate heading at x=410..1126,y=260..405, with gold laurel sprays on its left and right, and a delicate gold horizontal flourish below at y=420. Keep another blank cream line at x=480..1056,y=442..490. Keep the central cream area at x=360..1176,y=625..800 completely blank for three lines of native text. Keep the bottom open-book gold award medallion with red ribbon centered near x=768,y=910, plus sepia fort on the bottom left, sepia Philippine church on bottom right and mountain silhouettes. Preserve the faint antique compass rose near upper left and Philippines map silhouette near upper right, fine aged paper texture, rich maroon outer background, ornate gold corner flourishes, crisp dark brown outlines, warm tasteful colors and beautiful detail. All frame edges and corner decorations must be visible inside the canvas. Full-bleed opaque rectangular certificate; no black margins, no extra text, no watermark. Not chibi and not pixel art.",
+    "generated_source": "C:/Users/user/.codex/generated_images/01a12b7b-b7b4-7872-9547-afcc7e838a11/exec-64b4e93b-a1c3-4c6c-90fe-f1927b3ffb84.png",
+    "pixels": [
+      1536,
+      1024
+    ]
+  },
+  "integration": {
+    "scene": "res://certificate.tscn",
+    "name": "Live PlayerNameLabel reads ProgressManager.player_name; no baked sample name.",
+    "eligibility": "Existing ProgressManager gate requires all six completed levels.",
+    "fonts": [
+      "res://assets/fonts/BreeSerif-Regular.ttf",
+      "res://assets/fonts/Lora-Italic.ttf"
+    ],
+    "unchanged": [
+      "ProgressManager",
+      "save schema",
+      "name validation",
+      "scene navigation",
+      "music settings",
+      "shared typography themes"
+    ]
+  },
+  "verification": {
+    "engine": "Godot 4.7.1.stable.official.a13da4feb",
+    "date": "2026-12-06",
+    "suites": [
+      {
+        "name": "tests/player_identity_test.gd",
+        "mode": "runtime rendered with Dummy audio",
+        "passed": 347,
+        "failed": 0
+      },
+      {
+        "name": "tests/player_identity_test.gd",
+        "mode": "Godot Editor @tool preview",
+        "passed": 6,
+        "failed": 0
+      },
+      {
+        "name": "tests/antique_typography_test.gd",
+        "passed": 320,
+        "failed": 0
+      },
+      {
+        "name": "tests/storybook_heading_test.gd",
+        "passed": 232,
+        "failed": 0
+      },
+      {
+        "name": "tests/scene_music_test.gd",
+        "passed": 388,
+        "failed": 0
+      }
+    ],
+    "total_passed": 1293,
+    "total_failed": 0,
+    "captures": [
+      "user://certificate_reference_1536x1024.png",
+      "user://identity_certificate_earned_720x1280.png",
+      "user://identity_certificate_1024x1536.png",
+      "user://identity_certificate_720x1280.png",
+      "user://identity_certificate_1080x2400.png",
+      "user://identity_certificate_442x663.png",
+      "user://identity_certificate_390x844.png",
+      "user://identity_editor_Certificate.png"
+    ],
+    "visual_review": "Inspected actual native-resolution and portrait Godot captures, plus the Editor preview: sepia side portraits, intact gold frame, title above divider, centered ivory saved name inside red/gold ribbon, and completion/legacy wording above medallion.",
+    "data_safety": "Rendered earned profiles use a separate historyroll_identity_test.json fixture. The real progress manager save path/state is restored by navigation checks. No real player completion or name was changed.",
+    "limitations": [
+      "Bundled licensed Bree Serif and Lora Italic recreate the reference typography; the reference's exact typeface has not been identified.",
+      "No physical Android device test performed.",
+      "Editor harness exits with existing external-text-editor/renderer cleanup/ObjectDB messages; no test assertion, GDScript, or parse failures in the executed suites."
+    ],
+    "logs": "%TEMP%/historyroll-ornate-certificate-20261206/"
+  }
+}
