@@ -1,7 +1,7 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://splash_screen.gd" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/polished_reference/hero_header.png" id="2_logo"]
+[ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/ornate_header/hero_header.png" id="2_logo"]
 [ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="3_title"]
 [ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="4_body"]
 
@@ -17,14 +17,13 @@
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/clean_reference/palace.png" id="13_castle"]
 [ext_resource type="Texture2D" path="res://assets/splash_ui/hero_board/loading_refinement/dice.svg" id="14_dice"]
 
-[ext_resource type="Script" path="res://antique_logo.gd" id="14_logo_font"]
 
 [ext_resource type="Theme" path="res://assets/fonts/antique/theme.tres" id="antique_theme"]
 [ext_resource type="FontVariation" path="res://assets/fonts/Nunito-ExtraBold.tres" id="tagline_font"]
 
 [sub_resource type="AtlasTexture" id="IntroLogoAtlas"]
 atlas = ExtResource("2_logo")
-region = Rect2(0, 0, 1536, 896)
+region = Rect2(0, 0, 1641, 958)
 filter_clip = true
 
 [sub_resource type="AtlasTexture" id="IntroExplorersAtlas"]
@@ -109,8 +108,6 @@ mouse_filter = 2
 texture = SubResource("IntroLogoAtlas")
 expand_mode = 1
 stretch_mode = 5
-script = ExtResource("14_logo_font")
-design = 2
 
 [node name="Tagline" type="Label" parent="Presentation"]
 layout_mode = 0
