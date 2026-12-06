@@ -3,9 +3,10 @@ extends Control
 ## Shared visual layout for the existing Settings and Level Selection help overlays.
 ## Game rules and progression remain owned by their existing gameplay systems.
 
-const DESIGN_SIZE := Vector2(1086, 1448)
-const TITLE_FONT = preload("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
-const BODY_FONT = preload("res://assets/fonts/antique/UncialAntiqua-Regular.ttf")
+const DESIGN_SIZE := Vector2(1055, 1491)
+const TITLE_FONT = preload("res://assets/fonts/BreeSerif-Regular.ttf")
+const BODY_FONT = preload("res://assets/fonts/BreeSerif-Regular.ttf")
+const BUTTON_FONT = preload("res://assets/fonts/Nunito-ExtraBold.tres")
 const CONFIRM_ART = preload("res://assets/how_to_play_ui/library/got_it.png")
 const BACK_ART = preload("res://assets/level_selection_pixel/parchment_forest/back.svg")
 const HINT_ART = preload("res://assets/level_selection_pixel/parchment_forest/icon_base.svg")
@@ -109,13 +110,17 @@ func _update_layout() -> void:
 		return
 	var ui_scale := minf(size.x / DESIGN_SIZE.x, size.y / DESIGN_SIZE.y)
 	var art_rect := Rect2((size - DESIGN_SIZE * ui_scale) * 0.5, DESIGN_SIZE * ui_scale)
-	_place(frame, art_rect, Rect2(0, 0, 1086, 1448), ui_scale)
-	_place(heading, art_rect, Rect2(275, 154, 536, 110), ui_scale)
-	_rows_target = Rect2(art_rect.position + Vector2(235, 325) * ui_scale, Vector2(615, 675) * ui_scale)
-	_place(rows, art_rect, Rect2(235, 325, 615, 675), ui_scale)
-	_place(instructions, art_rect, Rect2(235, 325, 615, 675), ui_scale)
-	_place(close_button, art_rect, Rect2(340, 1035, 406, 136), ui_scale)
-	heading.set("maximum_font_size", maxi(22, roundi(64.0 * ui_scale)))
+	_place(frame, art_rect, Rect2(Vector2.ZERO, DESIGN_SIZE), ui_scale)
+	_place(heading, art_rect, Rect2(252, 150, 552, 100), ui_scale)
+	var rule_rect := Rect2(254, 323, 600, 721)
+	# Compact previews retain the 12-pixel text floor by using the full paper width.
+	if 26.0 * ui_scale < 12.0:
+		rule_rect.size.x = 618.0
+	_rows_target = Rect2(art_rect.position + rule_rect.position * ui_scale, rule_rect.size * ui_scale)
+	_place(rows, art_rect, rule_rect, ui_scale)
+	_place(instructions, art_rect, rule_rect, ui_scale)
+	heading.set("heading_font", TITLE_FONT)
+	heading.set("maximum_font_size", maxi(22, roundi(88.0 * ui_scale)))
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	heading.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	rows.add_theme_constant_override("separation", maxi(1, roundi(5.0 * ui_scale)))
@@ -127,10 +132,10 @@ func _update_layout() -> void:
 		var description := row.get_child(1) as Label
 		number.custom_minimum_size = Vector2.ONE * 50.0 * ui_scale
 		number.add_theme_font_override("font", TITLE_FONT)
-		number.add_theme_font_size_override("font_size", maxi(14, roundi(32.0 * ui_scale)))
-		number.add_theme_color_override("font_color", Color("FFF0BF"))
+		number.add_theme_font_size_override("font_size", maxi(14, roundi(34.0 * ui_scale)))
+		number.add_theme_color_override("font_color", Color("48200D"))
 		number.add_theme_color_override("font_outline_color", Color("4D2108"))
-		number.add_theme_constant_override("outline_size", maxi(1, roundi(3.0 * ui_scale)))
+		number.add_theme_constant_override("outline_size", 0)
 		var coin := StyleBoxFlat.new()
 		coin.bg_color = Color("FFBD35")
 		coin.border_color = Color("87500B")
@@ -140,9 +145,16 @@ func _update_layout() -> void:
 		coin.shadow_size = maxi(1, roundi(2.0 * ui_scale))
 		number.add_theme_stylebox_override("normal", coin)
 		description.add_theme_font_override("font", _body_font)
-		description.add_theme_font_size_override("font_size", maxi(12, roundi(28.0 * ui_scale)))
+		description.add_theme_font_size_override("font_size", maxi(12, roundi(26.0 * ui_scale)))
 		description.add_theme_color_override("font_color", Color("48200D"))
 		description.add_theme_constant_override("line_spacing", maxi(1, roundi(2.0 * ui_scale)))
+		# A thin baseline separates the native rules without baking wording into art.
+		var divider := StyleBoxFlat.new()
+		divider.bg_color = Color.TRANSPARENT
+		divider.border_color = Color("B77A294D")
+		divider.border_width_bottom = maxi(1, roundi(ui_scale))
+		divider.content_margin_bottom = 4.0 * ui_scale
+		description.add_theme_stylebox_override("normal", divider)
 
 	_fit_rule_font(ui_scale)
 	close_button.custom_minimum_size = Vector2.ZERO
@@ -151,7 +163,7 @@ func _update_layout() -> void:
 	for color_name: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		close_button.add_theme_color_override(color_name, Color("FFF0C5"))
 		help_hint_button.add_theme_color_override(color_name, Color("FFF0C5"))
-	close_button.add_theme_font_override("font", TITLE_FONT)
+	close_button.add_theme_font_override("font", BUTTON_FONT)
 	close_button.add_theme_font_size_override("font_size", maxi(22, roundi(64.0 * ui_scale)))
 	close_button.add_theme_color_override("font_outline_color", Color("3D2408"))
 	close_button.add_theme_constant_override("outline_size", maxi(2, roundi(4.0 * ui_scale)))
@@ -174,20 +186,22 @@ func _update_layout() -> void:
 		icon.texture = HINT_ART
 		icon.modulate_color = Color(1.10, 1.07, 1.0) if state == "hover" or state == "focus" else Color.WHITE
 		help_hint_button.add_theme_stylebox_override(state, icon)
+	# Apply after theme minimums so compact previews keep GOT IT centered.
+	_place(close_button, art_rect, Rect2(300, 1060, 455, 145), ui_scale)
 	# Apply navigation bounds after fonts/styles so saved Editor theme minimums
 	# cannot leave the question button larger than Back on its first layout.
 	_place(help_back_button, art_rect, Rect2(64, 56, 110, 110), ui_scale)
-	_place(help_hint_button, art_rect, Rect2(912, 56, 110, 110), ui_scale)
+	_place(help_hint_button, art_rect, Rect2(881, 56, 110, 110), ui_scale)
 	_layout_revision += 1
 	call_deferred("_settle_rows", _layout_revision)
 
 
 func _fit_rule_font(ui_scale: float) -> void:
-	# Measure wrapping at the final width before the Container pass. The
-	# antique face is wider than the previous sans-serif body font.
+	# Measure wrapping at the final width before the Container pass, leaving
+	# the painted parchment corners clear of the rule lettering.
 	var text_width := _rows_target.size.x - 50.0 * ui_scale - maxi(6, roundi(20.0 * ui_scale))
 	var separation := rows.get_theme_constant("separation")
-	var fitted := maxi(12, roundi(28.0 * ui_scale))
+	var fitted := maxi(12, roundi(26.0 * ui_scale))
 	while fitted > 12:
 		var required := float(maxi(0, rows.get_child_count() - 1) * separation)
 		for row: HBoxContainer in rows.get_children():

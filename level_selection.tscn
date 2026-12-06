@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" path="res://assets/fonts/antique/rows_blank.png" id="16_row_frame"]
 [ext_resource type="Texture2D" uid="uid://dj28v74vtnngw" path="res://assets/how_to_play_ui/library/got_it.png" id="17_b6sn7"]
 [ext_resource type="Script" uid="uid://dn7p550u6nijw" path="res://how_to_play_panel.gd" id="17_help_layout"]
-[ext_resource type="Texture2D" uid="uid://dvg655oabashr" path="res://assets/how_to_play_ui/library/frame.png" id="18_help_art"]
+[ext_resource type="Texture2D" uid="uid://x6lle4opvj1j" path="res://assets/how_to_play_ui/library_reference/frame.png" id="18_help_art"]
 [ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="19_help_body"]
 [ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="20_round_font"]
 [ext_resource type="Script" uid="uid://1une6qq2i245" path="res://curved_title_label.gd" id="21_curve_label"]
@@ -23,6 +23,8 @@
 [ext_resource type="Theme" path="res://assets/fonts/antique/theme.tres" id="antique_theme"]
 [ext_resource type="Texture2D" path="res://assets/level_selection_pixel/serif_reference/portraits.png" id="24_reference_portraits"]
 [ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="25_reference_serif"]
+
+[ext_resource type="FontVariation" path="res://assets/fonts/Nunito-ExtraBold.tres" id="help_button_font"]
 
 [sub_resource type="AtlasTexture" id="SkyStrip"]
 atlas = ExtResource("2_background")
@@ -658,13 +660,14 @@ theme_override_colors/font_outline_color = Color(0.3019608, 0.09019608, 0.019607
 theme_override_constants/shadow_offset_x = 0
 theme_override_constants/shadow_offset_y = 0
 theme_override_constants/outline_size = 0
-theme_override_fonts/font = ExtResource("heading_font")
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 58
 text = "HOW TO PLAY"
 horizontal_alignment = 1
 vertical_alignment = 1
 clip_text = true
 script = ExtResource("heading_fit")
+heading_font = ExtResource("25_reference_serif")
 
 [node name="Instructions" type="Label" parent="UIRoot/HelpOverlay/Panel/Margin/Content" unique_id=908964260]
 visible = false
@@ -705,7 +708,7 @@ theme_override_colors/font_pressed_color = Color(1, 0.9490196, 0.78039217, 1)
 theme_override_colors/font_hover_color = Color(1, 0.9490196, 0.78039217, 1)
 theme_override_colors/font_outline_color = Color(0.23921569, 0.14117648, 0.03137255, 1)
 theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("4_font")
+theme_override_fonts/font = ExtResource("help_button_font")
 theme_override_font_sizes/font_size = 64
 theme_override_styles/normal = SubResource("StyleBoxTexture_0015f")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_tcj11")
@@ -733,10 +736,10 @@ theme_override_constants/separation = 20
 [node name="Number" type="Label" parent="UIRoot/HelpOverlay/Panel/Margin/Content/HelpRows/Rule1" unique_id=1785599117]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9411765, 0.7490196, 1)
+theme_override_colors/font_color = Color(0.282, 0.125, 0.051, 1)
 theme_override_colors/font_outline_color = Color(0.3019608, 0.12941177, 0.03137255, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("4_font")
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_82vgc")
 text = "1"
@@ -748,7 +751,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.28235295, 0.1254902, 0.050980393, 1)
 theme_override_constants/line_spacing = 2
-theme_override_fonts/font = SubResource("FontVariation_ppcpj")
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 23
 text = "Answer the multiple-choice question first."
 vertical_alignment = 1
@@ -764,10 +767,10 @@ theme_override_constants/separation = 20
 [node name="Number" type="Label" parent="UIRoot/HelpOverlay/Panel/Margin/Content/HelpRows/Rule2" unique_id=651456869]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9411765, 0.7490196, 1)
+theme_override_colors/font_color = Color(0.282, 0.125, 0.051, 1)
 theme_override_colors/font_outline_color = Color(0.3019608, 0.12941177, 0.03137255, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("4_font")
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_lphe5")
 text = "2"
@@ -779,7 +782,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.28235295, 0.1254902, 0.050980393, 1)
 theme_override_constants/line_spacing = 2
-theme_override_fonts/font = SubResource("FontVariation_ppcpj")
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 23
 text = "Earn 10 points for a correct answer."
 vertical_alignment = 1
@@ -795,10 +798,10 @@ theme_override_constants/separation = 20
 [node name="Number" type="Label" parent="UIRoot/HelpOverlay/Panel/Margin/Content/HelpRows/Rule3" unique_id=576094200]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9411765, 0.7490196, 1)
+theme_override_colors/font_color = Color(0.282, 0.125, 0.051, 1)
 theme_override_colors/font_outline_color = Color(0.3019608, 0.12941177, 0.03137255, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("4_font")
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_oal2d")
 text = "3"
@@ -810,7 +813,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.28235295, 0.1254902, 0.050980393, 1)
 theme_override_constants/line_spacing = 2
-theme_override_fonts/font = SubResource("FontVariation_ppcpj")
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 23
 text = "Lose 2 points for a wrong answer. Your score never goes below zero."
 vertical_alignment = 1
@@ -826,10 +829,10 @@ theme_override_constants/separation = 20
 [node name="Number" type="Label" parent="UIRoot/HelpOverlay/Panel/Margin/Content/HelpRows/Rule4" unique_id=398705105]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9411765, 0.7490196, 1)
+theme_override_colors/font_color = Color(0.282, 0.125, 0.051, 1)
 theme_override_colors/font_outline_color = Color(0.3019608, 0.12941177, 0.03137255, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("4_font")
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_kj6cg")
 text = "4"
@@ -841,7 +844,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.28235295, 0.1254902, 0.050980393, 1)
 theme_override_constants/line_spacing = 2
-theme_override_fonts/font = SubResource("FontVariation_ppcpj")
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 23
 text = "Roll the dice after answering."
 vertical_alignment = 1
@@ -857,10 +860,10 @@ theme_override_constants/separation = 20
 [node name="Number" type="Label" parent="UIRoot/HelpOverlay/Panel/Margin/Content/HelpRows/Rule5" unique_id=1768059854]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9411765, 0.7490196, 1)
+theme_override_colors/font_color = Color(0.282, 0.125, 0.051, 1)
 theme_override_colors/font_outline_color = Color(0.3019608, 0.12941177, 0.03137255, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("4_font")
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_lyp5f")
 text = "5"
@@ -872,7 +875,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.28235295, 0.1254902, 0.050980393, 1)
 theme_override_constants/line_spacing = 2
-theme_override_fonts/font = SubResource("FontVariation_ppcpj")
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 23
 text = "Move your hero by the number shown on the dice."
 vertical_alignment = 1
@@ -888,10 +891,10 @@ theme_override_constants/separation = 20
 [node name="Number" type="Label" parent="UIRoot/HelpOverlay/Panel/Margin/Content/HelpRows/Rule6" unique_id=953749712]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9411765, 0.7490196, 1)
+theme_override_colors/font_color = Color(0.282, 0.125, 0.051, 1)
 theme_override_colors/font_outline_color = Color(0.3019608, 0.12941177, 0.03137255, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("4_font")
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_3qsfa")
 text = "6"
@@ -903,7 +906,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.28235295, 0.1254902, 0.050980393, 1)
 theme_override_constants/line_spacing = 2
-theme_override_fonts/font = SubResource("FontVariation_ppcpj")
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 23
 text = "Ladders move you forward."
 vertical_alignment = 1
@@ -919,10 +922,10 @@ theme_override_constants/separation = 20
 [node name="Number" type="Label" parent="UIRoot/HelpOverlay/Panel/Margin/Content/HelpRows/Rule7" unique_id=1040869005]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9411765, 0.7490196, 1)
+theme_override_colors/font_color = Color(0.282, 0.125, 0.051, 1)
 theme_override_colors/font_outline_color = Color(0.3019608, 0.12941177, 0.03137255, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("4_font")
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_nchy3")
 text = "7"
@@ -934,7 +937,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.28235295, 0.1254902, 0.050980393, 1)
 theme_override_constants/line_spacing = 2
-theme_override_fonts/font = SubResource("FontVariation_ppcpj")
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 23
 text = "Snakes move you backward unless you have a shield."
 vertical_alignment = 1
@@ -950,10 +953,10 @@ theme_override_constants/separation = 20
 [node name="Number" type="Label" parent="UIRoot/HelpOverlay/Panel/Margin/Content/HelpRows/Rule8" unique_id=14444751]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9411765, 0.7490196, 1)
+theme_override_colors/font_color = Color(0.282, 0.125, 0.051, 1)
 theme_override_colors/font_outline_color = Color(0.3019608, 0.12941177, 0.03137255, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("4_font")
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_0ejh6")
 text = "8"
@@ -965,7 +968,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.28235295, 0.1254902, 0.050980393, 1)
 theme_override_constants/line_spacing = 2
-theme_override_fonts/font = SubResource("FontVariation_ppcpj")
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 23
 text = "One shield protects you from one snake."
 vertical_alignment = 1
@@ -981,10 +984,10 @@ theme_override_constants/separation = 20
 [node name="Number" type="Label" parent="UIRoot/HelpOverlay/Panel/Margin/Content/HelpRows/Rule9" unique_id=358737656]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9411765, 0.7490196, 1)
+theme_override_colors/font_color = Color(0.282, 0.125, 0.051, 1)
 theme_override_colors/font_outline_color = Color(0.3019608, 0.12941177, 0.03137255, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("4_font")
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_ihh7s")
 text = "9"
@@ -996,7 +999,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.28235295, 0.1254902, 0.050980393, 1)
 theme_override_constants/line_spacing = 2
-theme_override_fonts/font = SubResource("FontVariation_ppcpj")
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 23
 text = "Bonus Tiles can give extra points."
 vertical_alignment = 1
@@ -1012,10 +1015,10 @@ theme_override_constants/separation = 20
 [node name="Number" type="Label" parent="UIRoot/HelpOverlay/Panel/Margin/Content/HelpRows/Rule10" unique_id=970612359]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9411765, 0.7490196, 1)
+theme_override_colors/font_color = Color(0.282, 0.125, 0.051, 1)
 theme_override_colors/font_outline_color = Color(0.3019608, 0.12941177, 0.03137255, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("4_font")
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_2bjll")
 text = "10"
@@ -1027,7 +1030,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.28235295, 0.1254902, 0.050980393, 1)
 theme_override_constants/line_spacing = 2
-theme_override_fonts/font = SubResource("FontVariation_ppcpj")
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 23
 text = "Reach the final tile with an exact dice roll."
 vertical_alignment = 1
@@ -1043,10 +1046,10 @@ theme_override_constants/separation = 20
 [node name="Number" type="Label" parent="UIRoot/HelpOverlay/Panel/Margin/Content/HelpRows/Rule11" unique_id=1981906302]
 custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.9411765, 0.7490196, 1)
+theme_override_colors/font_color = Color(0.282, 0.125, 0.051, 1)
 theme_override_colors/font_outline_color = Color(0.3019608, 0.12941177, 0.03137255, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("4_font")
+theme_override_constants/outline_size = 0
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_ald0f")
 text = "11"
@@ -1058,7 +1061,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.28235295, 0.1254902, 0.050980393, 1)
 theme_override_constants/line_spacing = 2
-theme_override_fonts/font = SubResource("FontVariation_ppcpj")
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 23
 text = "Complete the level to unlock the next one."
 vertical_alignment = 1
@@ -1102,7 +1105,7 @@ theme_override_colors/font_pressed_color = Color(1, 0.9490196, 0.78039217, 1)
 theme_override_colors/font_hover_color = Color(1, 0.9490196, 0.78039217, 1)
 theme_override_colors/font_outline_color = Color(0.3019608, 0.12941177, 0.03137255, 1)
 theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("4_font")
+theme_override_fonts/font = ExtResource("25_reference_serif")
 theme_override_font_sizes/font_size = 80
 theme_override_styles/normal = SubResource("StyleBoxTexture_mx2e4")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_4fgkv")
