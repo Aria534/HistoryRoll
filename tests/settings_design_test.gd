@@ -1,9 +1,10 @@
+@tool
 extends SceneTree
 
 const SettingsScene = preload("res://settings.tscn")
 const TEST_SETTINGS_PATH := "user://historyroll_settings_design_test.cfg"
 const VIEWPORTS := [
-	Vector2i(1024, 1536), Vector2i(720, 1280), Vector2i(1086, 1448),
+	Vector2i(442, 663), Vector2i(1024, 1536), Vector2i(720, 1280), Vector2i(1086, 1448), Vector2i(1104, 1426),
 	Vector2i(1080, 1920), Vector2i(1080, 2340), Vector2i(1080, 2400),
 ]
 
@@ -16,15 +17,20 @@ func _init() -> void:
 
 
 func _run() -> void:
-	_cleanup()
-	var audio: Node = get_root().get_node("AudioManager")
-	var saved_music: bool = audio.is_music_enabled()
-	var saved_sfx: bool = audio.is_sfx_enabled()
-	for viewport_size: Vector2i in VIEWPORTS:
-		await _capture(viewport_size)
-	audio.set_music_enabled(saved_music, false)
-	audio.set_sfx_enabled(saved_sfx, false)
-	_cleanup()
+	if Engine.is_editor_hint():
+		await create_timer(4.0).timeout
+		for viewport_size: Vector2i in VIEWPORTS:
+			await _capture(viewport_size)
+	else:
+		_cleanup()
+		var audio: Node = get_root().get_node("AudioManager")
+		var saved_music: bool = audio.is_music_enabled()
+		var saved_sfx: bool = audio.is_sfx_enabled()
+		for viewport_size: Vector2i in VIEWPORTS:
+			await _capture(viewport_size)
+		audio.set_music_enabled(saved_music, false)
+		audio.set_sfx_enabled(saved_sfx, false)
+		_cleanup()
 	print("Settings design tests: %d passed, %d failed." % [passed, failed])
 	quit(0 if failed == 0 else 1)
 
@@ -47,12 +53,12 @@ func _capture(viewport_size: Vector2i) -> void:
 	var frame_rect := frame.get_global_rect()
 	var background := settings.get_node("Background") as TextureRect
 	_check(frame.texture.resource_path == "res://assets/settings_ui/waterfall/frame.png", "%s uses the waterfall and wood Settings frame" % label)
-	_check(background.texture.resource_path == "res://assets/settings_ui/waterfall/background_terraces.png", "%s uses the sunrise rice-terraces scenery" % label)
+	_check(background.texture.resource_path == "res://assets/settings_ui/rounded_reference/background.png", "%s uses the sunrise rice-terraces scenery" % label)
 	_check(frame.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED, "%s panel artwork keeps its proportions" % label)
 	_check(_inside(frame_rect, viewport_size), "%s whole frame stays inside the viewport" % label)
 	_check(not settings.get_node("Shade").visible, "%s scenery has no dark overlay" % label)
 	_check(settings.music_state_label.text == "MUSIC: ON", "%s displays Music ON" % label)
-	_check(settings.sfx_state_label.text == "SFX SOUND EFFECTS: ON", "%s displays Sound Effects ON" % label)
+	_check(settings.sfx_state_label.text == "SOUND EFFECTS: ON", "%s displays Sound Effects ON" % label)
 	_check(settings.help_button.get_node("Content/Row/Caption").text == "HOW TO PLAY" and settings.help_button.get_node("Content/Row/Icon").texture != null, "%s How to Play has a book icon" % label)
 	_check(settings.back_button.get_node("Content/Row/Caption").text == "BACK" and settings.back_button.get_node("Content/Row/Icon").texture.resource_path.ends_with("/back.svg"), "%s red Back control has a cream arrow" % label)
 	_check(settings.music_switch_knob.anchor_left > 0.5 and settings.sfx_switch_knob.anchor_left > 0.5, "%s ON knobs appear on the right" % label)
@@ -81,7 +87,24 @@ func _capture(viewport_size: Vector2i) -> void:
 		var state_label := row.get_child(1) as Label
 		_check(icon.get_global_rect().end.x < state_label.get_global_rect().position.x and state_label.get_global_rect().end.x < track.get_global_rect().position.x, "%s %s icon, text, and switch do not overlap" % [label, track.name])
 	_check(settings.get_node("Title").get_global_rect().end.y < settings.music_toggle.get_global_rect().position.y, "%s title and Music row do not overlap" % label)
+	var title: Label = settings.get_node("Title")
+	var title_size := title.get_theme_font("font").get_string_size(title.text, HORIZONTAL_ALIGNMENT_LEFT, -1, title.get_theme_font_size("font_size"))
+	_check(title_size.x <= title.size.x and title_size.y <= title.size.y, "%s enlarged title stays inside the ribbon" % label)
+	_check(settings.get_node("Title").get_theme_font("font").resource_path.ends_with("BreeSerif-Regular.ttf"), "%s heading uses the reference serif font" % label)
+	for state_label: Label in [settings.music_state_label, settings.sfx_state_label]:
+		var font := state_label.get_theme_font("font") as FontVariation
+		_check(font != null and font.base_font.resource_path.ends_with("Nunito-Variable.ttf"), "%s labels use the rounded bold font" % label)
+	_check(settings.music_toggle.get_theme_stylebox("normal").texture.resource_path.contains("rounded_reference"), "%s audio controls use rounded reference artwork" % label)
 	await _save_capture(viewport, "settings_%s.png" % label)
+	if Engine.is_editor_hint():
+		settings.how_to_play_overlay.show()
+		await _settle()
+		_check(settings.help_rows.get_child_count() == 11, "%s Editor help preview keeps all eleven instruction rows" % label)
+		if viewport_size == Vector2i(720, 1280):
+			await _save_capture(viewport, "how_to_play_%s.png" % label)
+		viewport.queue_free()
+		await process_frame
+		return
 
 	# Push actual pointer events through the production scene: child artwork must
 	# not swallow clicks, including clicks directly on the switch graphics.
@@ -95,7 +118,7 @@ func _capture(viewport_size: Vector2i) -> void:
 	await _settle()
 	_check(not settings.sfx_enabled and not settings.sfx_toggle.button_pressed, "%s clicking the SFX switch disables sound effects" % label)
 	_check(AudioServer.is_bus_mute(AudioServer.get_bus_index("SFX")), "%s Sound Effects bus is muted separately" % label)
-	_check(settings.sfx_state_label.text == "SFX SOUND EFFECTS: OFF" and settings.sfx_switch_knob.anchor_left < 0.1, "%s SFX OFF label and knob update" % label)
+	_check(settings.sfx_state_label.text == "SOUND EFFECTS: OFF" and settings.sfx_switch_knob.anchor_left < 0.1, "%s SFX OFF label and knob update" % label)
 	if viewport_size == Vector2i(720, 1280):
 		await _save_capture(viewport, "settings_off_%s.png" % label)
 	var config := ConfigFile.new()
@@ -144,7 +167,11 @@ func _settle() -> void:
 
 
 func _save_capture(viewport: SubViewport, filename: String) -> void:
-	await RenderingServer.frame_post_draw
+	if Engine.is_editor_hint():
+		filename = "editor_" + filename
+		RenderingServer.force_draw(false)
+	else:
+		await RenderingServer.frame_post_draw
 	var image: Image = viewport.get_texture().get_image()
 	var error := image.save_png(ProjectSettings.globalize_path("user://%s" % filename)) if image != null and not image.is_empty() else ERR_CANT_CREATE
 	_check(error == OK, "%s actual Godot render saved" % filename)

@@ -75,6 +75,8 @@ func _audit_fonts(node: Node, context: String) -> void:
 				expected = load("res://assets/fonts/Nunito-Variable.ttf") if node is Button else load("res://assets/fonts/BreeSerif-Regular.ttf")
 			if context.begins_with("hero_cards") and str(node.name) == "StatusLabel":
 				expected = load("res://assets/fonts/BreeSerif-Regular.ttf")
+			if (context.begins_with("settings") or context.begins_with("editor/settings")) and not context.contains("HowToPlayOverlay"):
+				expected = load("res://assets/fonts/BreeSerif-Regular.ttf") if node.name == "Title" else load("res://assets/fonts/Nunito-Variable.ttf")
 			if context.begins_with("main_menu_tscn"):
 				expected = NAME_ENTRY_FONT
 			if context.begins_with("gameplay_placeholder") and str(node.name) in ["QuestionLabel", "AnswerButton0", "AnswerButton1", "AnswerButton2", "AnswerButton3", "PositionLabel", "ScoreLabel", "PowerStatusLabel", "RollTitle"]:
@@ -141,9 +143,8 @@ func _capture_editor() -> void:
 				ui.size = Vector2(dimensions) / factor
 				scene.get_node("Background").size = Vector2(dimensions)
 			elif scene_name == "settings":
-				var factor := minf(float(dimensions.x) / 1086.0, float(dimensions.y) / 1448.0)
-				scene.scale = Vector2.ONE * factor
-				scene.size = Vector2(dimensions) / factor
+				# Its tool controller now previews the production responsive layout.
+				scene.scale = Vector2.ONE
 			for frame in 10:
 				await process_frame
 			_audit_fonts(scene, "editor/" + scene_name)
