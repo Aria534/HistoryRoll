@@ -80,6 +80,11 @@ func _audit_fonts(node: Node, context: String) -> void:
 				expected = load("res://assets/fonts/BreeSerif-Regular.ttf")
 			if (context.begins_with("settings") or context.begins_with("editor/settings")) and not context.contains("HowToPlayOverlay"):
 				expected = load("res://assets/fonts/BreeSerif-Regular.ttf") if node.name == "Title" else load("res://assets/fonts/Nunito-Variable.ttf")
+			if context.contains("HowToPlayOverlay") or context.contains("HelpOverlay"):
+				if str(node.name) in ["Heading", "Number", "Description", "HelpHintButton"]:
+					expected = load("res://assets/fonts/BreeSerif-Regular.ttf")
+				elif node.name == "CloseHelpButton":
+					expected = load("res://assets/fonts/Nunito-Variable.ttf")
 			if context.begins_with("main_menu_tscn"):
 				expected = NAME_ENTRY_FONT
 			if context.begins_with("gameplay_placeholder") and str(node.name) in ["QuestionLabel", "AnswerButton0", "AnswerButton1", "AnswerButton2", "AnswerButton3", "PositionLabel", "ScoreLabel", "PowerStatusLabel", "RollTitle"]:

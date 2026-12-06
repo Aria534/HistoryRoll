@@ -1,3 +1,4 @@
+@tool
 extends SceneTree
 
 const SettingsScene = preload("res://settings.tscn")
@@ -8,6 +9,7 @@ const HELP_SETTINGS := "user://historyroll_help_design_settings.cfg"
 const HELP_PROGRESS := "user://historyroll_help_design_progress.json"
 const VIEWPORTS := [
 	Vector2i(1024, 1536), Vector2i(720, 1280), Vector2i(1086, 1448),
+	Vector2i(442, 663), Vector2i(1055, 1491),
 	Vector2i(1080, 1920), Vector2i(1080, 2340), Vector2i(1080, 2400), Vector2i(1024, 1055),
 ]
 var passed := 0
@@ -76,17 +78,24 @@ func _capture(viewport_size: Vector2i, from_settings: bool) -> void:
 	_click(viewport, screen.help_button.get_global_rect().get_center())
 	await _settle()
 	_check(overlay.visible, label + " actual pointer opens help")
-	_check(panel.frame.texture.resource_path.ends_with("how_to_play_ui/library/frame.png"), label + " uses the library artwork")
+	_check(panel.frame.texture.resource_path.ends_with("how_to_play_ui/library_reference/frame.png"), label + " uses the library artwork")
 	_check(panel.rows.get_child_count() == 11, label + " shows all eleven numbered rules")
 	_check(panel.heading.text == "HOW TO PLAY", label + " title is live text")
+	_check(panel.heading.get_theme_font("font").resource_path.ends_with("BreeSerif-Regular.ttf"), label + " title uses the reference serif font")
+	_check(is_equal_approx(panel.frame.size.aspect(), panel.DESIGN_SIZE.aspect()), label + " new library artwork keeps its native aspect")
+	_check(panel.close_button.get_theme_font("font") is FontVariation and panel.close_button.get_theme_font("font").base_font.resource_path.ends_with("Nunito-Variable.ttf"), label + " GOT IT uses rounded bold lettering")
 	_check(panel.get_node_or_null("PlayButton") == null, label + " has no extra PLAY control")
 	_check(not panel.instructions.visible, label + " original text is retained without duplicate lettering")
 	var paper_rect: Rect2 = panel.frame.get_global_rect()
+	_check(absf(panel.close_button.get_global_rect().get_center().x - paper_rect.get_center().x) < 1.0, label + " GOT IT remains centered after theme and font changes")
 	var previous_rect := Rect2()
 	for row: HBoxContainer in panel.rows.get_children():
 		var number := row.get_child(0) as Label
 		var description := row.get_child(1) as Label
 		var rect := row.get_global_rect()
+		_check(description.get_theme_font("font") is FontVariation and description.get_theme_font("font").base_font.resource_path.ends_with("BreeSerif-Regular.ttf"), label + " " + row.name + " uses clear serif lettering")
+		_check(number.get_theme_color("font_color").r < 0.35 and number.get_theme_constant("outline_size") == 0, label + " " + row.name + " has a dark number on its gold coin")
+		_check(description.get_theme_stylebox("normal") is StyleBoxFlat and description.get_theme_stylebox("normal").border_width_bottom > 0, label + " " + row.name + " keeps its thin divider")
 		_check(paper_rect.encloses(rect), label + " " + row.name + " remains inside the illustrated frame")
 		_check(panel.rows.get_global_rect().grow(0.5).encloses(rect), label + " " + row.name + " fits the parchment text area")
 		_check(number.get_global_rect().end.x < description.get_global_rect().position.x, label + " " + row.name + " number has a text gap")

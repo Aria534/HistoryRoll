@@ -47,7 +47,8 @@ func _run() -> void:
 				var reference_selection := filename == "level_selection.tscn" and path == "UIRoot/TitleBanner/TitleLabel"
 				var reference_settings := filename == "settings.tscn" and path == "Title"
 				var reference_certificate := filename == "certificate.tscn"
-				var expected_font: Font = load("res://assets/fonts/BreeSerif-Regular.ttf") if rounded_entry or reference_selection or reference_settings or reference_certificate else ACTIVE_FONT
+				var reference_help := path.contains("HowToPlayOverlay") or path.contains("HelpOverlay")
+				var expected_font: Font = load("res://assets/fonts/BreeSerif-Regular.ttf") if rounded_entry or reference_selection or reference_settings or reference_certificate or reference_help else ACTIVE_FONT
 				_check(label.get_theme_font("font") == expected_font, filename + " assigns its screen heading font")
 				_check(label.get_theme_constant("outline_size") == (6 if rounded_entry else (5 if reference_settings else 0)), filename + " uses the outline appropriate to its heading font")
 		scene.free()
