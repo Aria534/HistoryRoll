@@ -612,10 +612,10 @@ func _layout_face_sprite(sprite: TextureRect, token: Control, cell_size: Vector2
 		return
 	# Keep the existing token's movement anchor at the cell center, while the
 	# face sits below the number badge and stays inside the tile.
-	var face_side := minf(token.size.x * 0.96, minf(cell_size.x * 0.78, cell_size.y * 0.54))
+	var face_side := minf(token.size.x * 1.075, minf(cell_size.x * 0.87, cell_size.y * 0.60))
 	sprite.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
 	sprite.size = Vector2.ONE * face_side
-	sprite.position = token.size * 0.5 - sprite.size * 0.5 + Vector2(0, cell_size.y * 0.20)
+	sprite.position = token.size * 0.5 - sprite.size * 0.5 + Vector2(0, cell_size.y * 0.17)
 
 
 func _position_board_die() -> void:
