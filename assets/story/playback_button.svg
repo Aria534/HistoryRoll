@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="200" viewBox="0 0 480 200">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#FFF3A4"/><stop offset=".14" stop-color="#FFD64C"/>
+      <stop offset=".65" stop-color="#FFC420"/><stop offset="1" stop-color="#E58B00"/>
+    </linearGradient>
+    <linearGradient id="brown" x1="0" y1="0" x2=".25" y2="1">
+      <stop stop-color="#642F0B"/><stop offset=".52" stop-color="#481F06"/><stop offset="1" stop-color="#2B1003"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#E7A345" stop-opacity=".16"/><stop offset="1" stop-color="#E7A345" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="7" y="15" width="466" height="181" rx="50" fill="#713300"/>
+  <rect x="7" y="5" width="466" height="181" rx="50" fill="url(#gold)" stroke="#8D4B00" stroke-width="2"/>
+  <rect x="20" y="18" width="440" height="155" rx="38" fill="url(#brown)" stroke="#FFDD65" stroke-width="2"/>
+  <rect x="23" y="21" width="434" height="73" rx="34" fill="url(#gloss)"/>
+  <path d="M58 12H422" fill="none" stroke="#FFF2A1" stroke-width="3" stroke-linecap="round" opacity=".65"/>
+</svg>

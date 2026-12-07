@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="FontFile" path="res://assets/fonts/vintage_headings/IMFeENsc28P.ttf" id="heading_font"]
 [ext_resource type="Script" path="res://storybook_heading.gd" id="heading_fit"]
@@ -8,6 +8,56 @@
 [ext_resource type="FontFile" path="res://assets/fonts/antique/UncialAntiqua-Regular.ttf" id="3_body"]
 
 [ext_resource type="Theme" path="res://assets/fonts/antique/theme.tres" id="antique_theme"]
+
+[ext_resource type="Texture2D" path="res://assets/story/playback_button.svg" id="playback_art"]
+[ext_resource type="FontFile" path="res://assets/fonts/BreeSerif-Regular.ttf" id="playback_font"]
+
+[sub_resource type="FontVariation" id="Font_playback"]
+base_font = ExtResource("playback_font")
+variation_embolden = 0.8
+
+[sub_resource type="StyleBoxTexture" id="Style_playback_normal"]
+texture = ExtResource("playback_art")
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 18.0
+
+[sub_resource type="StyleBoxTexture" id="Style_playback_hover"]
+texture = ExtResource("playback_art")
+modulate_color = Color(1.12, 1.08, 1, 1)
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 18.0
+
+[sub_resource type="StyleBoxTexture" id="Style_playback_pressed"]
+texture = ExtResource("playback_art")
+modulate_color = Color(0.82, 0.77, 0.68, 1)
+content_margin_left = 20.0
+content_margin_top = 18.0
+content_margin_right = 20.0
+content_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxTexture" id="Style_playback_disabled"]
+texture = ExtResource("playback_art")
+modulate_color = Color(0.55, 0.55, 0.55, 1)
+content_margin_left = 20.0
+content_margin_top = 14.0
+content_margin_right = 20.0
+content_margin_bottom = 18.0
+
+[sub_resource type="StyleBoxFlat" id="Style_playback_focus"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.96, 0.73, 1)
+corner_radius_top_left = 26
+corner_radius_top_right = 26
+corner_radius_bottom_right = 26
+corner_radius_bottom_left = 26
 
 [sub_resource type="StyleBoxFlat" id="Style_control_button"]
 bg_color = Color(0.17, 0.075, 0.035, 0.92)
@@ -199,39 +249,43 @@ layout_mode = 2
 
 [node name="TopControls" type="HBoxContainer" parent="ControlsLayer/SafeArea/ControlColumn"]
 layout_mode = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 18
 alignment = 2
 
 [node name="PauseResumeButton" type="Button" parent="ControlsLayer/SafeArea/ControlColumn/TopControls"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(178, 72)
+custom_minimum_size = Vector2(252, 104)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_colors/font_color = Color(1, 0.957, 0.82, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.15, 0.05, 0.02, 1)
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("2_title")
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("Style_control_button")
-theme_override_styles/hover = SubResource("Style_control_hover")
-theme_override_styles/pressed = SubResource("Style_control_button")
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = SubResource("Font_playback")
+theme_override_font_sizes/font_size = 54
+theme_override_styles/normal = SubResource("Style_playback_normal")
+theme_override_styles/hover = SubResource("Style_playback_hover")
+theme_override_styles/pressed = SubResource("Style_playback_pressed")
+theme_override_styles/disabled = SubResource("Style_playback_disabled")
+theme_override_styles/focus = SubResource("Style_playback_focus")
 text = "PAUSE"
 
 [node name="SkipButton" type="Button" parent="ControlsLayer/SafeArea/ControlColumn/TopControls"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(156, 72)
+custom_minimum_size = Vector2(252, 104)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(1, 0.96, 0.82, 1)
+theme_override_colors/font_color = Color(1, 0.957, 0.82, 1)
 theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0.15, 0.05, 0.02, 1)
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("2_title")
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("Style_control_button")
-theme_override_styles/hover = SubResource("Style_control_hover")
-theme_override_styles/pressed = SubResource("Style_control_button")
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = SubResource("Font_playback")
+theme_override_font_sizes/font_size = 54
+theme_override_styles/normal = SubResource("Style_playback_normal")
+theme_override_styles/hover = SubResource("Style_playback_hover")
+theme_override_styles/pressed = SubResource("Style_playback_pressed")
+theme_override_styles/disabled = SubResource("Style_playback_disabled")
+theme_override_styles/focus = SubResource("Style_playback_focus")
 text = "SKIP"
 
 [node name="Spacer" type="Control" parent="ControlsLayer/SafeArea/ControlColumn"]
