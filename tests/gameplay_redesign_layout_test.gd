@@ -2,6 +2,7 @@ extends SceneTree
 
 const GameplayScene = preload("res://gameplay_placeholder.tscn")
 const GameplayScript = preload("res://gameplay_placeholder.gd")
+const QuizQuestionBank = preload("res://quiz_question_bank.gd")
 
 var passed := 0
 var failed := 0
@@ -23,6 +24,7 @@ func _run() -> void:
 	await _capture_level(1, Vector2i(1080, 2400), "gameplay_level_1_1080x2400.png")
 	await _capture_level(6, Vector2i(720, 1280), "gameplay_level_6_720x1280.png")
 	await _capture_reference_quizzes()
+	await _capture_reference_quizzes(Vector2i(442, 663))
 	await _capture_long_mactan_question()
 	await _capture_dice_on_board("gameplay_dice_on_board.png")
 	await _capture_reaction(true, "gameplay_happy_reaction.png")
@@ -43,7 +45,7 @@ func _capture_level(level_id: int, viewport_size: Vector2i, filename: String) ->
 	get_root().add_child(viewport)
 	var progress := MockProgress.new(); progress.selected_level = level_id
 	var game = GameplayScene.instantiate(); game.progress_manager = progress; game.shuffle_questions = false
-	viewport.add_child(game); await process_frame; await process_frame
+	viewport.add_child(game); await create_timer(0.35).timeout
 	_check(game.question_label.visible, "Level %d question is visible before rolling at %s" % [level_id, viewport_size])
 	_check(game.question_popup_layer.visible, "Level %d question opens in a modal popup" % level_id)
 	_check(game.question_popup_layer.z_index > game.board_panel.z_index, "Level %d question popup appears above the board" % level_id)
@@ -141,15 +143,21 @@ func _capture_level(level_id: int, viewport_size: Vector2i, filename: String) ->
 	_check(image != null and image.save_png(ProjectSettings.globalize_path("user://%s" % ready_filename)) == OK, "%s ready-board capture is saved" % ready_filename)
 	game.progress_manager = null; game.queue_free(); viewport.queue_free(); await process_frame; progress.free()
 
-func _check_quiz_content(game, label: String) -> void:
+func _check_quiz_content(game, label: String, minimum_lettering: float = 15.0) -> void:
 	var panel_rect: Rect2 = game.quiz_panel.get_global_rect()
 	_check(panel_rect.size.x >= game.get_viewport_rect().size.x * 0.975, "%s popup uses the wider portrait bounds" % label)
 	_check(panel_rect.encloses(game.question_label.get_global_rect()), "%s question stays inside the illustrated frame" % label)
 	_check(panel_rect.encloses(game.answers_grid.get_global_rect()), "%s answers stay inside the illustrated frame" % label)
+	var cream_left := panel_rect.position.x + panel_rect.size.x * 0.15
+	var cream_right := panel_rect.end.x - panel_rect.size.x * 0.15
+	for control: Control in [game.question_label, game.answers_grid]:
+		var rect := control.get_global_rect()
+		_check(rect.position.x >= cream_left and rect.end.x <= cream_right, "%s %s clears the painted banners and corner curls" % [label, control.name])
 	var status_row: Control = game.get_node("MarginContainer/Content/BodyCenter/Body/StatusRow")
 	_check(panel_rect.end.y < status_row.get_global_rect().position.y, "%s question popup keeps the score/shield bar visible" % label)
-	_check(game.question_label.get_global_rect().position.y >= panel_rect.position.y + panel_rect.size.y * 0.14, "%s question clears the top rail" % label)
-	_check(game.answers_grid.get_global_rect().end.y <= panel_rect.end.y - panel_rect.size.y * 0.14, "%s choices clear the bottom curls and footer" % label)
+	_check(panel_rect.position.y >= game.back_button.get_global_rect().end.y + 11.0, "%s question popup leaves the Back icon reachable" % label)
+	_check(game.question_label.get_global_rect().position.y >= panel_rect.position.y + panel_rect.size.y * 0.18, "%s question clears the top rail" % label)
+	_check(game.answers_grid.get_global_rect().end.y <= panel_rect.end.y - panel_rect.size.y * 0.18, "%s choices clear the bottom curls and footer" % label)
 	_check(game.question_label.get_global_rect().end.y <= game.answers_grid.get_global_rect().position.y, "%s question does not overlap its answers" % label)
 	_check(not game.question_label.text.begins_with("\n"), "%s question has no obsolete spacer line" % label)
 	var question_style: StyleBox = game.question_label.get_theme_stylebox("normal")
@@ -164,18 +172,25 @@ func _check_quiz_content(game, label: String) -> void:
 		var style := button.get_theme_stylebox("normal")
 		var available_width := button.size.x - style.get_content_margin(SIDE_LEFT) - style.get_content_margin(SIDE_RIGHT)
 		var font := button.get_theme_font("font")
-		var lettering_at_phone_width: float = button.get_theme_font_size("font_size") * 433.0 / game.get_viewport_rect().size.x
-		_check(lettering_at_phone_width >= 15.0, "%s choice %d keeps readable lettering at the screenshot width" % [label, index + 1])
+		# Phone-aspect previews use the 433 px phone reference. A short, wide
+		# Editor viewport is read at its actual size instead of pretending it
+		# has the phone's available vertical space.
+		var lettering_size := float(button.get_theme_font_size("font_size"))
+		var viewport_size: Vector2 = game.get_viewport_rect().size
+		if viewport_size.y / viewport_size.x >= 1.4:
+			lettering_size *= 433.0 / viewport_size.x
+		_check(lettering_size >= minimum_lettering, "%s choice %d keeps readable lettering in its target aspect ratio" % [label, index + 1])
 		var text_height := font.get_multiline_string_size(button.text, HORIZONTAL_ALIGNMENT_CENTER, available_width, button.get_theme_font_size("font_size")).y
 		_check(text_height <= button.size.y * 0.64 + 1.0, "%s choice %d lettering fits within the cream face" % [label, index + 1])
 		_check(style is StyleBoxTexture and style.texture.resource_path.ends_with("cream_reference/answer.svg"), "%s choice %d uses the leaf-free illustrated button" % [label, index + 1])
 
 
-func _capture_reference_quizzes() -> void:
-	var viewport := SubViewport.new()
-	viewport.size = Vector2i(720, 1280)
-	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	get_root().add_child(viewport)
+func _capture_reference_quizzes(dimensions := Vector2i(720, 1280)) -> void:
+	# Use the production Window stretch at both physical phone sizes. A
+	# small logical SubViewport bypasses the project's 1024 px design width.
+	var original_window_size := root.size
+	root.size = dimensions
+	var viewport: Viewport = root
 	var progress := MockProgress.new()
 	var game = GameplayScene.instantiate()
 	game.progress_manager = progress
@@ -193,6 +208,19 @@ func _capture_reference_quizzes() -> void:
 		{"id": "four_choices", "question": "Which hero defended Mactan during the battle in 1521?", "choices": ["Lapu-Lapu", "Andres Bonifacio", "Jose Rizal", "Antonio Luna"]},
 		{"id": "long_choices", "question": "Why couldn't the Spanish ships get close to the shore of Mactan?", "choices": ["Shallow water and coral reefs blocked them", "The sea was too deep", "Large rocks crashed their ships"]},
 	]
+	# Use the existing bank's longest complete question/choice set per level
+	# to retain coverage for dense content beyond the visual reference cases.
+	for level_id: int in range(1, 7):
+		var longest: Dictionary = {}
+		var longest_length := -1
+		for question: Dictionary in QuizQuestionBank.get_questions_for_level(level_id, "regular"):
+			var length := str(question.get("question_text", "")).length()
+			for choice: String in question.get("choices", []):
+				length += choice.length()
+			if length > longest_length:
+				longest = question
+				longest_length = length
+		fixtures.append({"id": "bank_longest_%d" % level_id, "question": longest.get("question_text", ""), "choices": longest.get("choices", [])})
 	for fixture: Dictionary in fixtures:
 		var choices: Array = fixture.choices
 		game.current_question["choices"] = choices
@@ -204,22 +232,22 @@ func _capture_reference_quizzes() -> void:
 			game.answer_buttons[index].modulate = Color.WHITE
 			game.answer_buttons[index].text = str(choices[index]) if index < choices.size() else ""
 		game._set_quiz_panel_height(true)
-		await process_frame
-		await process_frame
+		for frame in 4:
+			await process_frame
 		await RenderingServer.frame_post_draw
-		_check_quiz_content(game, str(fixture.id))
+		_check_quiz_content(game, str(fixture.id), 12.0 if str(fixture.id).begins_with("bank_longest_") else 15.0)
 		if fixture.id == "long_choices":
 			_check(game.answers_grid.columns == 1, "long mobile choices use full-width buttons")
 			for index: int in range(choices.size()):
 				_check(game.answer_buttons[index].size.x >= game.answers_grid.size.x * 0.99, "long choice %d fills its available box" % (index + 1))
-		_check(_rect_inside(game.quiz_panel.get_global_rect(), viewport.size), "%s popup fits the portrait screen" % str(fixture.id))
+		_check(_rect_inside(game.quiz_panel.get_global_rect(), Vector2i(game.get_viewport_rect().size)), "%s popup fits the portrait screen" % str(fixture.id))
 		var image: Image = viewport.get_texture().get_image()
-		_check(image != null and image.save_png("user://quiz_gold_%s_720x1280.png" % str(fixture.id)) == OK, "%s leaf-free popup capture is saved" % str(fixture.id))
+		_check(image != null and image.save_png("user://quiz_gold_%s_%dx%d.png" % [fixture.id, dimensions.x, dimensions.y]) == OK, "%s leaf-free popup capture is saved" % str(fixture.id))
 	game.progress_manager = null
 	game.queue_free()
-	viewport.queue_free()
 	await process_frame
 	progress.free()
+	root.size = original_window_size
 
 
 func _capture_long_mactan_question() -> void:

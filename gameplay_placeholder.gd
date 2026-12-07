@@ -237,7 +237,7 @@ func _begin_question(question_type: String) -> void:
 	_show_question_popup()
 
 
-func _apply_question_typography(choices: Array) -> void:
+func _apply_question_typography(choices: Array, fit_scale: float = 1.0) -> void:
 	var question_text := question_label.text.strip_edges()
 	var question_length := question_text.length()
 	var text_scale := clampf(get_viewport_rect().size.x / 1024.0, 0.65, 1.25)
@@ -246,6 +246,14 @@ func _apply_question_typography(choices: Array) -> void:
 		question_font_size = clampi(roundi(42.0 * text_scale), 29, 52)
 	if question_length > 95:
 		question_font_size = clampi(roundi(40.0 * text_scale), 28, 50)
+	# Keep phone-sized text readable; wide Editor previews have less height
+	# and must use that height when choosing their compact typography limit.
+	var reading_width := minf(get_viewport_rect().size.x, get_viewport_rect().size.y / 1.5)
+	# Prefer 15 px phone lettering. Only unusually long questions use the
+	# bounded 12 px fallback after the normal layouts have been exhausted.
+	var preferred_pixels := 15.0 if fit_scale >= 0.70 else 12.0
+	var minimum_readable := maxi(27, ceili(preferred_pixels * reading_width / 433.0))
+	question_font_size = maxi(minimum_readable, roundi(question_font_size * fit_scale))
 	question_label.text = question_text
 	question_label.add_theme_font_size_override("font_size", question_font_size)
 	var panel_width := get_viewport_rect().size.x * (quiz_panel.anchor_right - quiz_panel.anchor_left)
@@ -258,8 +266,9 @@ func _apply_question_typography(choices: Array) -> void:
 	question_label.custom_minimum_size.y = maxf(74.0, ceilf(question_text_height) + 12.0)
 
 	# Preserve readable lettering for long answers too: wrap and enlarge their
-	# boxes instead of shrinking the font to fit a narrow row.
+	# boxes before applying the bounded compact fit for shorter screens.
 	var answer_font_size := clampi(roundi((50.0 if choices.size() == 2 else 40.0) * text_scale), 28, 62)
+	answer_font_size = maxi(minimum_readable, roundi(answer_font_size * fit_scale))
 	var answer_columns := choices.size() if choices.size() <= 3 else 2
 	var column_width := (content_width - answers_grid.get_theme_constant("h_separation") * (answer_columns - 1)) / maxi(1, answer_columns)
 	# Keep short choices together, but give long answers the full parchment width
@@ -275,17 +284,39 @@ func _apply_question_typography(choices: Array) -> void:
 				answer_columns = 1
 				column_width = content_width
 				break
+	# Dense later-level choices can use two columns more efficiently than
+	# four stacked rows. Compare complete row heights, never text length alone.
+	if fit_scale < 1.0 and answer_columns == 1 and (choices.size() == 4 or (choices.size() == 3 and fit_scale < 0.70)):
+		var two_column_width := (content_width - answers_grid.get_theme_constant("h_separation")) * 0.5
+		var single_height := 0.0
+		var paired_height := 0.0
+		var paired_row := 0.0
+		for index: int in range(choices.size()):
+			single_height += _get_answer_minimum_height(answer_buttons[index], str(choices[index]), answer_font_size, content_width, text_scale, fit_scale)
+			paired_row = maxf(paired_row, _get_answer_minimum_height(answer_buttons[index], str(choices[index]), answer_font_size, two_column_width, text_scale, fit_scale))
+			if index % 2 == 1 or index == choices.size() - 1:
+				paired_height += paired_row
+				paired_row = 0.0
+		var row_gap := answers_grid.get_theme_constant("v_separation")
+		single_height += row_gap * (choices.size() - 1)
+		paired_height += row_gap * (ceili(float(choices.size()) / 2.0) - 1)
+		if paired_height < single_height:
+			answer_columns = 2
+			column_width = two_column_width
 	answers_grid.columns = answer_columns
 	for index: int in range(answer_buttons.size()):
 		var answer_button := answer_buttons[index]
 		answer_button.add_theme_font_size_override("font_size", answer_font_size)
-		var answer_style := answer_button.get_theme_stylebox("normal")
-		var answer_width := maxf(32.0, column_width - answer_style.get_content_margin(SIDE_LEFT) - answer_style.get_content_margin(SIDE_RIGHT))
 		var answer_text := str(choices[index]) if index < choices.size() else ""
-		var answer_font := answer_button.get_theme_font("font")
-		var answer_text_height := answer_font.get_multiline_string_size(answer_text, HORIZONTAL_ALIGNMENT_CENTER, answer_width, answer_font_size).y
-		# Keep wrapped lettering within the cream face and thick golden rim.
-		answer_button.custom_minimum_size.y = maxf(84.0 * maxf(1.0, text_scale), maxf(112.0 * text_scale, ceilf(answer_text_height / 0.64) + 18.0))
+		answer_button.custom_minimum_size.y = _get_answer_minimum_height(answer_button, answer_text, answer_font_size, column_width, text_scale, fit_scale)
+
+
+func _get_answer_minimum_height(button: Button, text: String, font_size: int, column_width: float, text_scale: float, fit_scale: float) -> float:
+	var style := button.get_theme_stylebox("normal")
+	var width := maxf(32.0, column_width - style.get_content_margin(SIDE_LEFT) - style.get_content_margin(SIDE_RIGHT))
+	var text_height := button.get_theme_font("font").get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, width, font_size).y
+	var extra_padding := 18.0 if is_equal_approx(fit_scale, 1.0) else 0.0
+	return maxf(84.0 * maxf(1.0, text_scale), maxf(112.0 * text_scale * fit_scale, ceilf(text_height / 0.64) + extra_padding))
 
 
 func _on_answer_pressed(choice_index: int) -> void:
@@ -638,48 +669,58 @@ func _update_question_popup_layout() -> void:
 	# overshoot; controls and artwork share the same responsive bounds.
 	quiz_panel.anchor_left = 0.01
 	quiz_panel.anchor_right = 0.99
-	var side_margin := clampf(get_viewport_rect().size.x * 0.065, 28.0, 80.0)
+	# The red banners and lower curls extend into the outer 15% of the art.
+	# Fit both question and buttons to the cream, not the frame's outer bounds.
+	var panel_width := get_viewport_rect().size.x * (quiz_panel.anchor_right - quiz_panel.anchor_left)
+	var side_margin := panel_width * 0.15 + 4.0
 	var side_style := quiz_panel.get_theme_stylebox("panel").duplicate() as StyleBoxTexture
 	side_style.content_margin_left = side_margin
 	side_style.content_margin_right = side_margin
 	quiz_panel.add_theme_stylebox_override("panel", side_style)
-	_apply_question_typography(choices)
+	var status_row := $MarginContainer/Content/BodyCenter/Body/StatusRow as Control
+	var top_limit := maxf(40.0, back_button.get_global_rect().end.y + 12.0)
+	var available_height := maxf(1.0, status_row.get_global_rect().position.y - 12.0 - top_limit)
+	var text_scale := clampf(get_viewport_rect().size.x / 1024.0, 0.65, 1.25)
+	var popup_height := 0.0
+	var content_height := 0.0
+	var style := quiz_panel.get_theme_stylebox("panel").duplicate() as StyleBoxTexture
+	for attempt: int in range(16):
+		_apply_question_typography(choices, 1.0 - attempt * 0.03)
+		content_height = _get_question_content_height(choices)
+		popup_height = maxf((480.0 if choices.size() >= 4 else 390.0) * text_scale, ceilf((content_height + 8.0) / 0.64))
+		style.content_margin_top = popup_height * 0.18 + 4.0
+		style.content_margin_bottom = popup_height * 0.18 + 4.0
+		if popup_height <= available_height:
+			break
+		# Reduce the preferred empty space only when the painted rails still
+		# retain their full 18% inset at each end of the existing artwork.
+		if content_height + 8.0 <= available_height * 0.64:
+			popup_height = available_height
+			var decorative_space := popup_height - content_height - 8.0
+			style.content_margin_top = decorative_space * 0.5 + 4.0
+			style.content_margin_bottom = decorative_space * 0.5 + 4.0
+			break
+	quiz_panel.add_theme_stylebox_override("panel", style)
+	_set_popup_height(popup_height)
+
+
+func _get_question_content_height(choices: Array) -> float:
 	var answer_columns := answers_grid.columns
 	var answer_rows := ceili(float(choices.size()) / answer_columns)
-	# Grid rows have independent heights. Sum each row instead of assigning the
-	# tallest wrapped answer to every row and unnecessarily stretching the popup.
-	var answer_height := 0.0
+	var content_height := question_label.custom_minimum_size.y
+	# Each grid row follows its own tallest answer, including wrapped text.
 	for row: int in range(answer_rows):
 		var row_height := 0.0
 		for column: int in range(answer_columns):
 			var index := row * answer_columns + column
 			if index < choices.size():
 				row_height = maxf(row_height, answer_buttons[index].custom_minimum_size.y)
-		answer_height += row_height
-	var content_height := question_label.custom_minimum_size.y + answer_height
+		content_height += row_height
 	content_height += answers_grid.get_theme_constant("v_separation") * (answer_rows - 1)
 	content_height += $QuestionPopupLayer/QuizPanel/QuizMargin/QuizContent.get_theme_constant("separation")
 	if fixture_notice.visible:
 		content_height += fixture_notice.get_minimum_size().y + 12.0
-	# Reserve the reference's top rail and lower curls; the middle 64% is
-	# usable parchment. Grow for wrapped questions and supported 2-4 choices.
-	var text_scale := clampf(get_viewport_rect().size.x / 1024.0, 0.65, 1.25)
-	var popup_height := maxf((480.0 if choices.size() >= 4 else 390.0) * text_scale, ceilf((content_height + 8.0) / 0.64))
-	popup_height = minf(popup_height, get_viewport_rect().size.y - 100.0)
-	var style := quiz_panel.get_theme_stylebox("panel").duplicate() as StyleBoxTexture
-	style.content_margin_top = popup_height * 0.17 + 4.0
-	style.content_margin_bottom = popup_height * 0.19 + 4.0
-	var status_row := $MarginContainer/Content/BodyCenter/Body/StatusRow as Control
-	var available_height := status_row.get_global_rect().position.y - 56.0
-	# A wide, shorter portrait can fit the same lettering with less decorative
-	# padding. Keep the frame rail/footer clear and the entire HUD uncovered.
-	if available_height > 0.0 and popup_height > available_height and content_height + 8.0 <= available_height * 0.72:
-		popup_height = available_height
-		var decorative_space := popup_height - content_height - 8.0
-		style.content_margin_top = decorative_space * 0.47 + 4.0
-		style.content_margin_bottom = decorative_space * 0.53 + 4.0
-	quiz_panel.add_theme_stylebox_override("panel", style)
-	_set_popup_height(popup_height)
+	return content_height
 
 
 func _update_gameplay_layout() -> void:
@@ -753,12 +794,10 @@ func _align_status_icons() -> void:
 func _set_popup_height(popup_height: float) -> void:
 	quiz_panel.custom_minimum_size.y = popup_height
 	var viewport_height := get_viewport_rect().size.y
-	var center_y := viewport_height * 0.5
 	var status_row := $MarginContainer/Content/BodyCenter/Body/StatusRow as Control
-	# Keep the score/shield bar below the modal whenever the content fits.
-	if status_row.get_global_rect().position.y > viewport_height * 0.4:
-		center_y = minf(center_y, status_row.get_global_rect().position.y - 12.0 - popup_height * 0.5)
-	center_y = maxf(center_y, popup_height * 0.5 + 40.0)
+	var top_limit := maxf(40.0, back_button.get_global_rect().end.y + 12.0)
+	var bottom_limit := minf(viewport_height - 40.0, status_row.get_global_rect().position.y - 12.0)
+	var center_y := clampf(viewport_height * 0.5, top_limit + popup_height * 0.5, maxf(top_limit + popup_height * 0.5, bottom_limit - popup_height * 0.5))
 	quiz_panel.anchor_top = 0.0
 	quiz_panel.anchor_bottom = 0.0
 	quiz_panel.offset_top = center_y - popup_height * 0.5
