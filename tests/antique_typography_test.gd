@@ -76,6 +76,8 @@ func _audit_fonts(node: Node, context: String) -> void:
 			# Certificate wording is live reference serif/italic text on blank art.
 			if (context.begins_with("certificate") or context.begins_with("editor/certificate")) and context.contains("CertificateCanvas"):
 				expected = load("res://assets/fonts/BreeSerif-Regular.ttf") if str(node.name) in ["CertificateTitle", "AchievementTitle", "GameTitle"] else load("res://assets/fonts/Lora-Italic.ttf")
+			if context.begins_with("hero_story_video_player") and str(node.name) in ["PauseResumeButton", "SkipButton"]:
+				expected = load("res://assets/fonts/BreeSerif-Regular.ttf")
 			if context.begins_with("hero_cards") and str(node.name) == "StatusLabel":
 				expected = load("res://assets/fonts/BreeSerif-Regular.ttf")
 			if (context.begins_with("settings") or context.begins_with("editor/settings")) and not context.contains("HowToPlayOverlay"):

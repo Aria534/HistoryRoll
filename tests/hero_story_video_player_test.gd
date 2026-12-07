@@ -71,14 +71,15 @@ func _test_player_flow(story_level: int = 1) -> void:
 	_check(not progress.is_story_watched(story_level), "opening hero %d movie does not mark it watched" % story_level)
 	print("Hero %d native video duration: %s" % [story_level, player.video_player.get_stream_length()])
 	await _check_video_audio(player)
-	player.video_player.paused = false; player._on_pause_resume_pressed()
+	player.video_player.paused = false
+	await _press_control(player.pause_resume_button, false)
 	_check(player.playback_paused and player.pause_resume_button.text == "RESUME", "Pause preserves the stream and shows Resume")
 	var paused_at: float = player.video_player.stream_position
 	await create_timer(0.2).timeout
 	_check(is_equal_approx(paused_at, player.video_player.stream_position), "Pause freezes the actual playback position")
-	player._on_pause_resume_pressed()
+	await _press_control(player.pause_resume_button, true)
 	_check(not player.playback_paused and player.pause_resume_button.text == "PAUSE", "Resume continues the same stream")
-	player._on_skip_pressed()
+	await _press_control(player.skip_button, story_level % 2 == 0)
 	_check(player.ending_visible and progress.is_story_watched(story_level), "Skip opens ending options and saves watched status")
 	_check(progress.highest_unlocked_level == 1, "watching a story does not unlock levels")
 	player._on_replay_pressed()
@@ -98,6 +99,26 @@ func _test_player_flow(story_level: int = 1) -> void:
 	_check(reloaded.is_story_watched(story_level), "hero %d watched status persists after restart" % story_level)
 	reloaded.free(); progress.free()
 
+
+func _press_control(button: Button, touch: bool) -> void:
+	var previous_emulation := Input.emulate_mouse_from_touch
+	Input.emulate_mouse_from_touch = true
+	var point := root.get_final_transform() * button.get_global_rect().get_center()
+	for down: bool in [true, false]:
+		if touch:
+			var event := InputEventScreenTouch.new()
+			event.position = point
+			event.index = 0
+			event.pressed = down
+			Input.parse_input_event(event)
+		else:
+			var event := InputEventMouseButton.new()
+			event.position = point
+			event.button_index = MOUSE_BUTTON_LEFT
+			event.pressed = down
+			Input.parse_input_event(event)
+		await process_frame
+	Input.emulate_mouse_from_touch = previous_emulation
 
 func _test_missing_video() -> void:
 	var progress = ProgressManagerScript.new(); progress.save_path = SAVE_PATH; progress.selected_story_level = 4
@@ -133,6 +154,16 @@ func _test_layout(viewport_size: Vector2i, filename: String, story_level: int = 
 	var texture: Texture2D = player.video_player.get_video_texture()
 	_check(texture != null and is_equal_approx(playing_rect.size.aspect(), texture.get_size().aspect()), "%s preserves the movie aspect ratio without stretching" % viewport_size)
 	_check(_inside(playing_rect, viewport_size), "%s shows the complete landscape movie inside the portrait game" % viewport_size)
+	var pause_rect: Rect2 = player.pause_resume_button.get_global_rect()
+	var skip_rect: Rect2 = player.skip_button.get_global_rect()
+	_check(_inside(pause_rect, viewport_size) and _inside(skip_rect, viewport_size) and pause_rect.end.x < skip_rect.position.x, "%s keeps both playback controls on-screen without overlap" % viewport_size)
+	_check(pause_rect.size.is_equal_approx(skip_rect.size), "%s keeps Pause and Skip equally sized" % viewport_size)
+	for caption: String in ["PAUSE", "RESUME", "SKIP"]:
+		var button: Button = player.skip_button if caption == "SKIP" else player.pause_resume_button
+		var font := button.get_theme_font("font")
+		var text_size := font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, button.get_theme_font_size("font_size"))
+		var available := button.size - button.get_theme_stylebox("normal").get_minimum_size()
+		_check(text_size.x <= available.x and text_size.y <= available.y, "%s fits the complete %s caption inside its border" % [viewport_size, caption])
 	await RenderingServer.frame_post_draw
 	var playing_image := viewport.get_texture().get_image()
 	_check(playing_image != null and playing_image.save_png("user://hero_story_%d_playing_%dx%d.png" % [story_level, viewport_size.x, viewport_size.y]) == OK, "actual video frame capture is saved")
