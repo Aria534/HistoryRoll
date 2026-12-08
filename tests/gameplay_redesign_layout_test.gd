@@ -200,6 +200,8 @@ func _capture_reference_quizzes(dimensions := Vector2i(720, 1280)) -> void:
 	# Display-only fixtures exercise each supported layout. They do not alter
 	# the approved question bank or submit answers to the active QuizSession.
 	var fixtures := [
+		{"id": "short_prompt", "question": "Who was Lapu-Lapu?", "choices": ["A Spanish explorer", "A native chieftain of Mactan", "The first President of the Philippines"]},
+		{"id": "short_choices", "question": "Which island did Lapu-Lapu rule?", "choices": ["Cebu", "Bohol", "Mactan"]},
 		{"id": "reference_shrine", "question": "A large bronze statue of Lapu-Lapu stands at the Mactan Shrine.", "choices": ["True", "False"]},
 		{"id": "true_false", "question": "The Battle of Mactan took place in 1521.", "choices": ["True", "False"]},
 		{"id": "reference_true_false", "question": "Lapu-Lapu's victory delayed Spanish colonization of the Philippines for over 40 years.", "choices": ["True", "False"]},
@@ -236,6 +238,19 @@ func _capture_reference_quizzes(dimensions := Vector2i(720, 1280)) -> void:
 			await process_frame
 		await RenderingServer.frame_post_draw
 		_check_quiz_content(game, str(fixture.id), 12.0 if str(fixture.id).begins_with("bank_longest_") else 15.0)
+		if fixture.id == "short_prompt":
+			_check(game.question_label.get_theme_font_size("font_size") >= game.answer_buttons[0].get_theme_font_size("font_size") * 1.2, "short question is visibly larger than its answer lettering")
+		if fixture.id in ["reference_shrine", "true_false", "reference_true_false"]:
+			_check(game.answers_grid.columns == 2 and game.answer_buttons[0].get_global_rect().position.y == game.answer_buttons[1].get_global_rect().position.y, "True/False keeps its clean side-by-side layout")
+		if fixture.id == "short_choices":
+			_check(game.answers_grid.columns == 3, "short single-line choices retain their balanced row")
+		if fixture.id == "festival":
+			_check(game.answers_grid.columns == 1, "festival names receive full-width rows instead of cramped circular buttons")
+			for index: int in range(choices.size()):
+				var button: Button = game.answer_buttons[index]
+				var font := button.get_theme_font("font")
+				var available := button.size.x - button.get_theme_stylebox("normal").get_minimum_size().x
+				_check(font.get_string_size(button.text, HORIZONTAL_ALIGNMENT_LEFT, -1, button.get_theme_font_size("font_size")).x <= available, "complete festival name fits on one line with side padding")
 		if fixture.id == "long_choices":
 			_check(game.answers_grid.columns == 1, "long mobile choices use full-width buttons")
 			for index: int in range(choices.size()):

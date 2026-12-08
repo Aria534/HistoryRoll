@@ -241,17 +241,18 @@ func _apply_question_typography(choices: Array, fit_scale: float = 1.0) -> void:
 	var question_text := question_label.text.strip_edges()
 	var question_length := question_text.length()
 	var text_scale := clampf(get_viewport_rect().size.x / 1024.0, 0.65, 1.25)
-	var question_font_size := clampi(roundi(44.0 * text_scale), 30, 55)
+	# Give the prompt visual priority over the unchanged answer lettering.
+	var question_font_size := clampi(roundi(60.0 * text_scale), 39, 75)
 	if question_length > 55:
-		question_font_size = clampi(roundi(42.0 * text_scale), 29, 52)
+		question_font_size = clampi(roundi(56.0 * text_scale), 36, 70)
 	if question_length > 95:
-		question_font_size = clampi(roundi(40.0 * text_scale), 28, 50)
+		question_font_size = clampi(roundi(52.0 * text_scale), 34, 65)
 	# Keep phone-sized text readable; wide Editor previews have less height
 	# and must use that height when choosing their compact typography limit.
 	var reading_width := minf(get_viewport_rect().size.x, get_viewport_rect().size.y / 1.5)
 	# Prefer 15 px phone lettering. Only unusually long questions use the
 	# bounded 12 px fallback after the normal layouts have been exhausted.
-	var preferred_pixels := 15.0 if fit_scale >= 0.70 else 12.0
+	var preferred_pixels := 15.0 if fit_scale >= 0.61 else 12.0
 	var minimum_readable := maxi(27, ceili(preferred_pixels * reading_width / 433.0))
 	question_font_size = maxi(minimum_readable, roundi(question_font_size * fit_scale))
 	question_label.text = question_text
@@ -269,10 +270,11 @@ func _apply_question_typography(choices: Array, fit_scale: float = 1.0) -> void:
 	# boxes before applying the bounded compact fit for shorter screens.
 	var answer_font_size := clampi(roundi((50.0 if choices.size() == 2 else 40.0) * text_scale), 28, 62)
 	answer_font_size = maxi(minimum_readable, roundi(answer_font_size * fit_scale))
+	answers_grid.add_theme_constant_override("v_separation", 18 if choices.size() > 2 and fit_scale >= 0.61 else 10)
 	var answer_columns := choices.size() if choices.size() <= 3 else 2
 	var column_width := (content_width - answers_grid.get_theme_constant("h_separation") * (answer_columns - 1)) / maxi(1, answer_columns)
-	# Keep short choices together, but give long answers the full parchment width
-	# instead of squeezing three or more lines into a narrow button.
+	# Three choices share one row only when every caption fits on one line.
+	# Otherwise stack full-width buttons; True/False retains its paired layout.
 	if choices.size() > 2:
 		for index: int in range(choices.size()):
 			var sample_button := answer_buttons[index]
@@ -280,13 +282,14 @@ func _apply_question_typography(choices: Array, fit_scale: float = 1.0) -> void:
 			var sample_width := maxf(32.0, column_width - sample_style.get_content_margin(SIDE_LEFT) - sample_style.get_content_margin(SIDE_RIGHT))
 			var sample_font := sample_button.get_theme_font("font")
 			var sample_height := sample_font.get_multiline_string_size(str(choices[index]), HORIZONTAL_ALIGNMENT_CENTER, sample_width, answer_font_size).y
-			if sample_height > sample_font.get_height(answer_font_size) * 2.0 + 1.0:
+			var allowed_lines := 1.0 if choices.size() == 3 else 2.0
+			if sample_height > sample_font.get_height(answer_font_size) * allowed_lines + 1.0:
 				answer_columns = 1
 				column_width = content_width
 				break
 	# Dense later-level choices can use two columns more efficiently than
 	# four stacked rows. Compare complete row heights, never text length alone.
-	if fit_scale < 1.0 and answer_columns == 1 and (choices.size() == 4 or (choices.size() == 3 and fit_scale < 0.70)):
+	if fit_scale < 1.0 and answer_columns == 1 and choices.size() == 4:
 		var two_column_width := (content_width - answers_grid.get_theme_constant("h_separation")) * 0.5
 		var single_height := 0.0
 		var paired_height := 0.0
@@ -702,6 +705,10 @@ func _update_question_popup_layout() -> void:
 			break
 	quiz_panel.add_theme_stylebox_override("panel", style)
 	_set_popup_height(popup_height)
+	# A changed caption/font can update GridContainer's minimum after its
+	# parent has sorted. Sort again so the previous question's height is gone.
+	answers_grid.queue_sort()
+	$QuestionPopupLayer/QuizPanel/QuizMargin/QuizContent.queue_sort.call_deferred()
 
 
 func _get_question_content_height(choices: Array) -> float:
