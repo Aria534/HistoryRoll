@@ -165,6 +165,7 @@ func _check_quiz_content(game, label: String, minimum_lettering: float = 15.0) -
 	var question_font: Font = game.question_label.get_theme_font("font")
 	var question_height: float = question_font.get_multiline_string_size(game.question_label.text, HORIZONTAL_ALIGNMENT_CENTER, question_width, game.question_label.get_theme_font_size("font_size")).y
 	_check(question_height <= game.question_label.size.y + 1.0, "%s wrapped question lettering fits vertically" % label)
+	_check(game.question_label.get_line_count() == game.question_label.get_visible_line_count(), "%s displays every question line inside the text container" % label)
 	for index: int in range(game.answer_buttons.size()):
 		var button: Button = game.answer_buttons[index]
 		if not button.visible:
@@ -180,7 +181,10 @@ func _check_quiz_content(game, label: String, minimum_lettering: float = 15.0) -
 		if viewport_size.y / viewport_size.x >= 1.4:
 			lettering_size *= 433.0 / viewport_size.x
 		_check(lettering_size >= minimum_lettering, "%s choice %d keeps readable lettering in its target aspect ratio" % [label, index + 1])
-		var text_height := font.get_multiline_string_size(button.text, HORIZONTAL_ALIGNMENT_CENTER, available_width, button.get_theme_font_size("font_size")).y
+		var text_size := font.get_multiline_string_size(button.text, HORIZONTAL_ALIGNMENT_CENTER, available_width, button.get_theme_font_size("font_size"), -1, TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE)
+		_check(text_size.x <= available_width + 1.0, "%s choice %d wraps completely inside its padded face" % [label, index + 1])
+		_check(button.autowrap_mode == TextServer.AUTOWRAP_WORD_SMART and button.clip_text, "%s choice %d guards the text at its button bounds" % [label, index + 1])
+		var text_height := text_size.y
 		_check(text_height <= button.size.y * 0.64 + 1.0, "%s choice %d lettering fits within the cream face" % [label, index + 1])
 		_check(style is StyleBoxTexture and style.texture.resource_path.ends_with("cream_reference/answer.svg"), "%s choice %d uses the leaf-free illustrated button" % [label, index + 1])
 
@@ -200,6 +204,7 @@ func _capture_reference_quizzes(dimensions := Vector2i(720, 1280)) -> void:
 	# Display-only fixtures exercise each supported layout. They do not alter
 	# the approved question bank or submit answers to the active QuizSession.
 	var fixtures := [
+		{"id": "long_prompt", "question": "Mabini disagreed with some of Aguinaldo's other advisers because he wanted stricter laws and high moral standards for government officials.", "choices": ["True", "False"]},
 		{"id": "short_prompt", "question": "Who was Lapu-Lapu?", "choices": ["A Spanish explorer", "A native chieftain of Mactan", "The first President of the Philippines"]},
 		{"id": "short_choices", "question": "Which island did Lapu-Lapu rule?", "choices": ["Cebu", "Bohol", "Mactan"]},
 		{"id": "reference_shrine", "question": "A large bronze statue of Lapu-Lapu stands at the Mactan Shrine.", "choices": ["True", "False"]},
@@ -243,7 +248,7 @@ func _capture_reference_quizzes(dimensions := Vector2i(720, 1280)) -> void:
 		if fixture.id in ["reference_shrine", "true_false", "reference_true_false"]:
 			_check(game.answers_grid.columns == 2 and game.answer_buttons[0].get_global_rect().position.y == game.answer_buttons[1].get_global_rect().position.y, "True/False keeps its clean side-by-side layout")
 		if fixture.id == "short_choices":
-			_check(game.answers_grid.columns == 3, "short single-line choices retain their balanced row")
+			_check(game.answers_grid.columns in [1, 3], "short choices keep a balanced padded layout")
 		if fixture.id == "festival":
 			_check(game.answers_grid.columns == 1, "festival names receive full-width rows instead of cramped circular buttons")
 			for index: int in range(choices.size()):

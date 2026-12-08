@@ -263,13 +263,17 @@ func _apply_question_typography(choices: Array, fit_scale: float = 1.0) -> void:
 	var inset := question_label.get_theme_stylebox("normal")
 	var question_width := maxf(32.0, content_width - inset.get_content_margin(SIDE_LEFT) - inset.get_content_margin(SIDE_RIGHT))
 	var question_font := question_label.get_theme_font("font")
-	var question_text_height := question_font.get_multiline_string_size(question_text, HORIZONTAL_ALIGNMENT_CENTER, question_width, question_font_size).y
-	question_label.custom_minimum_size.y = maxf(74.0, ceilf(question_text_height) + 12.0)
+	var question_text_height := question_font.get_multiline_string_size(question_text, HORIZONTAL_ALIGNMENT_CENTER, question_width, question_font_size, -1, TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE).y
+	var question_lines := maxi(1, ceili(question_text_height / question_font.get_height(question_font_size)))
+	var line_spacing := question_label.get_theme_constant("line_spacing") * (question_lines - 1)
+	# Label adds theme spacing between lines; Font's size measurement does not.
+	question_label.custom_minimum_size.y = maxf(74.0, ceilf(question_text_height) + line_spacing + 12.0)
 
 	# Preserve readable lettering for long answers too: wrap and enlarge their
 	# boxes before applying the bounded compact fit for shorter screens.
 	var answer_font_size := clampi(roundi((50.0 if choices.size() == 2 else 40.0) * text_scale), 28, 62)
 	answer_font_size = maxi(minimum_readable, roundi(answer_font_size * fit_scale))
+	_set_answer_padding(42.0 if fit_scale >= 0.61 else 32.0)
 	answers_grid.add_theme_constant_override("v_separation", 18 if choices.size() > 2 and fit_scale >= 0.61 else 10)
 	var answer_columns := choices.size() if choices.size() <= 3 else 2
 	var column_width := (content_width - answers_grid.get_theme_constant("h_separation") * (answer_columns - 1)) / maxi(1, answer_columns)
@@ -281,7 +285,7 @@ func _apply_question_typography(choices: Array, fit_scale: float = 1.0) -> void:
 			var sample_style := sample_button.get_theme_stylebox("normal")
 			var sample_width := maxf(32.0, column_width - sample_style.get_content_margin(SIDE_LEFT) - sample_style.get_content_margin(SIDE_RIGHT))
 			var sample_font := sample_button.get_theme_font("font")
-			var sample_height := sample_font.get_multiline_string_size(str(choices[index]), HORIZONTAL_ALIGNMENT_CENTER, sample_width, answer_font_size).y
+			var sample_height := sample_font.get_multiline_string_size(str(choices[index]), HORIZONTAL_ALIGNMENT_CENTER, sample_width, answer_font_size, -1, TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE).y
 			var allowed_lines := 1.0 if choices.size() == 3 else 2.0
 			if sample_height > sample_font.get_height(answer_font_size) * allowed_lines + 1.0:
 				answer_columns = 1
@@ -314,10 +318,23 @@ func _apply_question_typography(choices: Array, fit_scale: float = 1.0) -> void:
 		answer_button.custom_minimum_size.y = _get_answer_minimum_height(answer_button, answer_text, answer_font_size, column_width, text_scale, fit_scale)
 
 
+func _set_answer_padding(padding: float) -> void:
+	if is_equal_approx(answer_buttons[0].get_theme_stylebox("normal").content_margin_left, padding):
+		return
+	# Compact dense questions keep safe insets without consuming another
+	# answer line. Clone styles so this cannot change another scene instance.
+	for state_name: String in ["normal", "hover", "pressed", "disabled"]:
+		var style := answer_buttons[0].get_theme_stylebox(state_name).duplicate() as StyleBoxTexture
+		style.content_margin_left = padding
+		style.content_margin_right = padding
+		for button: Button in answer_buttons:
+			button.add_theme_stylebox_override(state_name, style)
+
+
 func _get_answer_minimum_height(button: Button, text: String, font_size: int, column_width: float, text_scale: float, fit_scale: float) -> float:
 	var style := button.get_theme_stylebox("normal")
 	var width := maxf(32.0, column_width - style.get_content_margin(SIDE_LEFT) - style.get_content_margin(SIDE_RIGHT))
-	var text_height := button.get_theme_font("font").get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, width, font_size).y
+	var text_height := button.get_theme_font("font").get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_CENTER, width, font_size, -1, TextServer.BREAK_MANDATORY | TextServer.BREAK_WORD_BOUND | TextServer.BREAK_ADAPTIVE).y
 	var extra_padding := 18.0 if is_equal_approx(fit_scale, 1.0) else 0.0
 	return maxf(84.0 * maxf(1.0, text_scale), maxf(112.0 * text_scale * fit_scale, ceilf(text_height / 0.64) + extra_padding))
 

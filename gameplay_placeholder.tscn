@@ -137,9 +137,9 @@ content_margin_left = 38.0
 texture = ExtResource("20_quiz_answer")
 texture_margin_left = 90.0
 texture_margin_right = 90.0
-content_margin_left = 28.0
+content_margin_left = 42.0
 content_margin_top = 12.0
-content_margin_right = 28.0
+content_margin_right = 42.0
 content_margin_bottom = 14.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBox_answer_hover"]
@@ -147,9 +147,9 @@ texture = ExtResource("20_quiz_answer")
 texture_margin_left = 90.0
 texture_margin_right = 90.0
 modulate_color = Color(1.05, 1.03, 1, 1)
-content_margin_left = 28.0
+content_margin_left = 42.0
 content_margin_top = 12.0
-content_margin_right = 28.0
+content_margin_right = 42.0
 content_margin_bottom = 14.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBox_answer_pressed"]
@@ -157,9 +157,9 @@ texture = ExtResource("20_quiz_answer")
 texture_margin_left = 90.0
 texture_margin_right = 90.0
 modulate_color = Color(0.92, 0.88, 0.8, 1)
-content_margin_left = 28.0
+content_margin_left = 42.0
 content_margin_top = 12.0
-content_margin_right = 28.0
+content_margin_right = 42.0
 content_margin_bottom = 14.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBox_disabled"]
@@ -167,9 +167,9 @@ texture = ExtResource("20_quiz_answer")
 texture_margin_left = 90.0
 texture_margin_right = 90.0
 modulate_color = Color(0.92, 0.91, 0.87, 1)
-content_margin_left = 28.0
+content_margin_left = 42.0
 content_margin_top = 12.0
-content_margin_right = 28.0
+content_margin_right = 42.0
 content_margin_bottom = 14.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_feedback_backing"]
@@ -702,7 +702,8 @@ theme_override_styles/normal = SubResource("StyleBox_question_inset")
 text = "Question"
 horizontal_alignment = 1
 vertical_alignment = 1
-autowrap_mode = 2
+clip_text = true
+autowrap_mode = 3
 
 [node name="Answers" type="GridContainer" parent="QuestionPopupLayer/QuizPanel/QuizMargin/QuizContent"]
 visible = false
@@ -729,7 +730,8 @@ theme_override_styles/hover = SubResource("StyleBox_answer_hover")
 theme_override_styles/pressed = SubResource("StyleBox_answer_pressed")
 theme_override_styles/disabled = SubResource("StyleBox_disabled")
 text = "Answer 1"
-autowrap_mode = 2
+clip_text = true
+autowrap_mode = 3
 
 [node name="AnswerButton1" type="Button" parent="QuestionPopupLayer/QuizPanel/QuizMargin/QuizContent/Answers"]
 unique_name_in_owner = true
@@ -749,7 +751,8 @@ theme_override_styles/hover = SubResource("StyleBox_answer_hover")
 theme_override_styles/pressed = SubResource("StyleBox_answer_pressed")
 theme_override_styles/disabled = SubResource("StyleBox_disabled")
 text = "Answer 2"
-autowrap_mode = 2
+clip_text = true
+autowrap_mode = 3
 
 [node name="AnswerButton2" type="Button" parent="QuestionPopupLayer/QuizPanel/QuizMargin/QuizContent/Answers"]
 unique_name_in_owner = true
@@ -769,7 +772,8 @@ theme_override_styles/hover = SubResource("StyleBox_answer_hover")
 theme_override_styles/pressed = SubResource("StyleBox_answer_pressed")
 theme_override_styles/disabled = SubResource("StyleBox_disabled")
 text = "Answer 3"
-autowrap_mode = 2
+clip_text = true
+autowrap_mode = 3
 
 [node name="AnswerButton3" type="Button" parent="QuestionPopupLayer/QuizPanel/QuizMargin/QuizContent/Answers"]
 unique_name_in_owner = true
@@ -789,7 +793,8 @@ theme_override_styles/hover = SubResource("StyleBox_answer_hover")
 theme_override_styles/pressed = SubResource("StyleBox_answer_pressed")
 theme_override_styles/disabled = SubResource("StyleBox_disabled")
 text = "Answer 4"
-autowrap_mode = 2
+clip_text = true
+autowrap_mode = 3
 
 [node name="TurnMessageLabel" type="Label" parent="QuestionPopupLayer/QuizPanel/QuizMargin/QuizContent"]
 unique_name_in_owner = true
