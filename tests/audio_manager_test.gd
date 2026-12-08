@@ -74,8 +74,8 @@ func _run() -> void:
 	for sample_index: int in range(400):
 		fallback_peak = maxf(fallback_peak, absf(manager._sample_fallback_music(float(sample_index) / 200.0, "main_menu")))
 	_check(fallback_peak >= 0.10 and fallback_peak <= 0.28, "fallback music has a clear but clipping-safe output level")
-	_check(manager.play_correct_answer() and manager.get_last_sfx_role() == "correct", "correct answers play the positive feedback sound")
-	_check(manager.play_incorrect_answer() and manager.get_last_sfx_role() == "incorrect", "incorrect answers play the negative feedback sound")
+	await _check_reference_effect(manager, true)
+	await _check_reference_effect(manager, false)
 	var correct_stream := manager._get_fallback_sfx("correct")
 	var incorrect_stream := manager._get_fallback_sfx("incorrect")
 	_check(correct_stream.data.size() > 1000 and incorrect_stream.data.size() > 1000, "offline answer sounds contain generated PCM audio")
@@ -105,7 +105,7 @@ func _run() -> void:
 	manager.set_music_enabled(true, false)
 	_check(manager.is_music_playing(), "Music ON resumes the track requested by the current scene")
 	manager.set_sfx_enabled(false, true)
-	_check(not manager.play_correct_answer(), "Sound Effects OFF blocks answer feedback audio")
+	_check(not manager.play_correct_answer() and not manager.play_incorrect_answer(), "Sound Effects OFF blocks both installed answer effects")
 	_check(AudioServer.is_bus_mute(AudioServer.get_bus_index("SFX")), "Sound Effects OFF mutes the SFX bus")
 	_check(config.load(TEST_SETTINGS_PATH) == OK and not bool(config.get_value("audio", "sfx_enabled", true)), "Sound Effects OFF persists in the existing config format")
 	manager.set_sfx_enabled(true, false)
@@ -121,6 +121,40 @@ func _run() -> void:
 	await process_frame
 	_cleanup()
 	call_deferred("_finish")
+
+
+func _check_reference_effect(manager: Node, correct: bool) -> void:
+	for player: AudioStreamPlayer in manager._sfx_players:
+		player.stop()
+	var role := "correct" if correct else "incorrect"
+	var expected_path: String = AudioManagerScript.CORRECT_ANSWER_SFX if correct else AudioManagerScript.INCORRECT_ANSWER_SFX
+	var music_stream: AudioStream = manager.get_child(0).stream
+	var bus := AudioServer.get_bus_index("SFX")
+	var capture := AudioEffectCapture.new()
+	capture.buffer_length = 1.0
+	var effect_index := AudioServer.get_bus_effect_count(bus)
+	AudioServer.add_bus_effect(bus, capture)
+	var started: bool = manager.play_correct_answer() if correct else manager.play_incorrect_answer()
+	_check(started and manager.get_last_sfx_role() == role, role + " answers start their feedback sound immediately")
+	var active: AudioStreamPlayer
+	for player: AudioStreamPlayer in manager._sfx_players:
+		if player.playing and player.stream != null and player.stream.resource_path == expected_path:
+			active = player
+	_check(active != null and active.stream is AudioStreamOggVorbis, role + " uses the installed reference Ogg rather than the generated fallback")
+	if active != null:
+		var stream := active.stream as AudioStreamOggVorbis
+		_check(stream != null and not stream.loop and stream.get_length() > 0.25 and stream.get_length() < 2.0, role + " cue has no video intro silence and does not loop")
+		await create_timer(0.25).timeout
+		var samples := capture.get_buffer(capture.get_frames_available())
+		var peak := 0.0
+		for sample: Vector2 in samples:
+			peak = maxf(peak, maxf(absf(sample.x), absf(sample.y)))
+		_check(samples.size() > 1000 and peak > 0.02 and peak < 1.0, role + " reference audio reaches the SFX bus with audible unclipped output")
+		await create_timer(stream.get_length() + 0.1).timeout
+		_check(not active.playing, role + " reference cue finishes naturally after one play")
+		print("Reference %s cue: %.3f seconds, captured peak %.4f." % [role, stream.get_length(), peak])
+	_check(manager.get_child(0).stream == music_stream, role + " cue leaves background music unchanged")
+	AudioServer.remove_bus_effect(bus, effect_index)
 
 
 func _finish() -> void:

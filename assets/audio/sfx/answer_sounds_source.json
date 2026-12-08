@@ -1,0 +1,35 @@
+{
+  "source_url": "https://www.youtube.com/watch?v=jBsOdep6YqI",
+  "source_title": "Correct and Incorrect sound effect - right or wrong",
+  "creator": "Sound4effects | Free Sound effects for editting",
+  "publisher_url": "https://sound4effects.com/downloads/correct-and-incorrect-sound-effect-right-or-wrong/",
+  "usage_reference": "The creator offers the effects as free downloads for quizzes, games, educational content and mobile apps on the linked publisher page.",
+  "source_sha256": "52b70eab8d34fdfe8e5ac1b21c8156cd73f5149e462ea26251df5c324e5c7375",
+  "prepared_date": "2026-12-08",
+  "codec": "Ogg Vorbis",
+  "sample_rate": 48000,
+  "channels": 1,
+  "processing": "Reference audio excerpts; leading/trailing silence trimmed, peak target -2 dBFS, 4 ms input and 10 ms output boundary fades. Original pitch and playback speed preserved.",
+  "clips": [
+    {
+      "role": "correct",
+      "source_start_seconds": 3.55,
+      "source_end_seconds": 4.92,
+      "duration_seconds": 1.37,
+      "gain_db": 0.6965,
+      "resource_path": "res://assets/audio/sfx/correct_answer.ogg",
+      "sha256": "9d3106674ddfb8ed1e9737dc1ac071f5bfe03562bbb4f6dc71bb0014559877c9",
+      "bytes": 16553
+    },
+    {
+      "role": "incorrect",
+      "source_start_seconds": 7.2,
+      "source_end_seconds": 8.35,
+      "duration_seconds": 1.15,
+      "gain_db": -2.0,
+      "resource_path": "res://assets/audio/sfx/incorrect_answer.ogg",
+      "sha256": "f61e92b1cc825719ad09b028a8215e303e6cb07fa4c69610b9b5632e93f6d4a8",
+      "bytes": 14659
+    }
+  ]
+}
