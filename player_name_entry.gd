@@ -115,8 +115,7 @@ func _on_name_input_gui_input(event: InputEvent) -> void:
 		name_input.edit()
 
 func _on_name_changed(value: String) -> void:
-	# Keep the empty placeholder readable while entered names remain prominent.
-	name_input.add_theme_font_size_override("font_size", 56 if value.is_empty() else 84)
+	# Validate input without resizing the field, lettering or editing caret.
 	var error := ProgressScript.get_player_name_error(value)
 	continue_button.disabled = not error.is_empty() or scene_transition_pending
 	certificate_button.disabled = continue_button.disabled
