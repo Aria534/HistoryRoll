@@ -294,9 +294,6 @@ func _on_button_mouse_exited(button: BaseButton) -> void:
 
 
 func _on_button_down(button: BaseButton) -> void:
-	var audio_manager := get_node_or_null("/root/AudioManager")
-	if audio_manager != null and audio_manager.has_method("play_sfx"):
-		audio_manager.call("play_sfx", "res://assets/audio/sfx/menu_press.ogg", "menu_press")
 	_animate_button(button, _get_rest_scale(button) * press_scale)
 
 

@@ -1,6 +1,6 @@
 extends Node
 
-## Global, single-player background-music controller.
+## Global music and sound-effects controller.
 ##
 ## Scene scripts request a track by path. Only this Autoload owns the music
 ## player, so changing scenes cannot create overlapping background tracks.
@@ -10,6 +10,7 @@ const MAIN_MENU_TRACK := "res://assets/audio/music/main_menu.ogg"
 const LEVEL_SELECT_TRACK := "res://assets/audio/music/level_select.ogg"
 const GAMEPLAY_TRACK := "res://assets/audio/music/gameplay.ogg"
 const VICTORY_TRACK := "res://assets/audio/music/victory.ogg"
+const BUTTON_CLICK_SFX := "res://assets/audio/sfx/menu_press.ogg"
 const CORRECT_ANSWER_SFX := "res://assets/audio/sfx/correct_answer.ogg"
 const INCORRECT_ANSWER_SFX := "res://assets/audio/sfx/incorrect_answer.ogg"
 const SILENCE_DB := -60.0
@@ -72,6 +73,32 @@ func _ready() -> void:
 		_sfx_players.append(sfx_player)
 	_load_audio_settings()
 	_apply_bus_mute()
+	# Only the real Autoload registers the global hook. Isolated test managers
+	# may own their own players without adding a second click to every button.
+	if get_node_or_null("/root/AudioManager") == self:
+		get_tree().node_added.connect(_register_button_click)
+		for node: Node in get_tree().root.find_children("*", "BaseButton", true, false):
+			_register_button_click(node)
+
+
+func _register_button_click(node: Node) -> void:
+	if not node is BaseButton:
+		return
+	var button := node as BaseButton
+	var callback := _on_button_click.bind(button)
+	if not button.button_down.is_connected(callback):
+		button.button_down.connect(callback)
+
+
+func _on_button_click(button: BaseButton) -> void:
+	# button_down gives immediate mouse, touch and keyboard feedback. Using it
+	# also avoids sounds from programmatic pressed relays used by Help/Back.
+	if is_instance_valid(button) and not button.disabled and button.is_visible_in_tree():
+		play_button_click()
+
+
+func play_button_click() -> bool:
+	return play_sfx(BUTTON_CLICK_SFX, "menu_press")
 
 
 func play_music(track_path: String, fade_duration := 0.6) -> bool:
@@ -426,6 +453,8 @@ func _save_sfx_setting() -> bool:
 
 
 func _exit_tree() -> void:
+	if get_tree().node_added.is_connected(_register_button_click):
+		get_tree().node_added.disconnect(_register_button_click)
 	_kill_fade()
 	if _player != null:
 		_player.stop()
