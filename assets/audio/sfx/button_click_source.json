@@ -1,0 +1,13 @@
+{
+  "source_url": "https://www.youtube.com/watch?v=nUsHboYC5zc",
+  "source_title": "Click Sound Effect",
+  "source_uploader": "be professional",
+  "source_sha256": "359ce1c91c5307557207decc1a82bd9aead37fb8143ea3af85e66cf1a78721a3",
+  "source_start_seconds": 2.35,
+  "source_end_seconds": 2.595,
+  "duration_seconds": 0.245,
+  "processing": "Trimmed surrounding silence; mono 48000 Hz Ogg Vorbis, quality 5, gain 0.961, 1 ms fade-in and 3 ms fade-out. Original pitch and speed preserved.",
+  "output_file": "menu_press.ogg",
+  "output_sha256": "9d03f8202943124a92a83c2d2c4394ae7dfafe7ff2fc825de937e1f67261fdb5",
+  "usage": "User-requested in-game button click. No explicit license was supplied in the video metadata."
+}
