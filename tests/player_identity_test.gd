@@ -118,9 +118,12 @@ func _test_entry() -> void:
 	await _frames()
 	_check(screen.name_input.has_focus() and screen.name_input.is_editing(), "one mouse click immediately enters name editing")
 	await _capture(viewport, "identity_entry_caret_empty_720x1280.png")
+	var empty_input_rect: Rect2 = screen.name_input.get_global_rect()
 	_type_text(viewport, "Ana")
 	await _frames()
 	_check(screen.name_input.text == "Ana" and screen.character_count.text == "3 / 30" and not screen.continue_button.disabled, "real keyboard typing after one click updates the name and Continue")
+	_check(screen.name_input.get_global_rect().is_equal_approx(empty_input_rect), "real typing keeps the empty field size and position")
+	_check_name_field_content(screen, "typed name")
 	await _capture(viewport, "identity_entry_focused_720x1280.png")
 	# Exercise the native clear hit target after replacing its decorative icon.
 	var clear_point: Vector2 = screen.name_input.get_global_rect().end - Vector2(46.0, screen.name_input.size.y * 0.5) * screen.presentation.scale
@@ -317,6 +320,18 @@ func _test_layout(dimensions: Vector2i) -> void:
 			var content: Vector2 = button.size - button.get_theme_stylebox(state).get_minimum_size()
 			_check(lettering.x + icon_size.x + button.get_theme_constant("h_separation") <= content.x + 1.0, "%s %s %s keeps text and arrow inside the padded face" % [dimensions, button.name, state])
 			_check(maxf(lettering.y, icon_size.y) <= content.y + 1.0, "%s %s %s has vertical breathing room" % [dimensions, button.name, state])
+	var fixed_input_rect: Rect2 = entry.name_input.get_global_rect()
+	entry.name_input.grab_focus()
+	entry.name_input.edit()
+	for value: String in ["", "Ana", "José Niño", "W".repeat(30)]:
+		_input(entry, value)
+		entry.name_input.caret_column = value.length()
+		await _frames()
+		_check(entry.name_input.get_global_rect().is_equal_approx(fixed_input_rect), "%s field stays fixed for %d typed characters" % [dimensions, value.length()])
+		_check_name_field_content(entry, "%s %d-character name" % [dimensions, value.length()])
+		if value.is_empty():
+			await _capture(viewport, "identity_input_empty_%dx%d.png" % [dimensions.x,dimensions.y])
+	await _capture(viewport, "identity_input_long_%dx%d.png" % [dimensions.x,dimensions.y])
 	await _capture(viewport, "identity_entry_%dx%d.png" % [dimensions.x,dimensions.y])
 	entry._keyboard_height = roundi(entry.get_window().size.y * 0.42)
 	entry._apply_layout()
@@ -396,6 +411,15 @@ func _viewport(dimensions: Vector2i) -> SubViewport:
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	get_root().add_child(viewport)
 	return viewport
+
+func _check_name_field_content(screen: Node, context: String) -> void:
+	var field: LineEdit = screen.name_input
+	var lettering_height := field.get_theme_font("font").get_height(field.get_theme_font_size("font_size"))
+	for state: String in ["normal", "focus"]:
+		var inner_height := field.size.y - field.get_theme_stylebox(state).get_minimum_size().y
+		_check(lettering_height <= inner_height, context + " text and caret fit vertically in the " + state + " input face")
+	_check(not field.expand_to_text_length and field.size.x <= screen.form.size.x, context + " cannot widen the input beyond its container")
+
 
 func _input(screen: Node, value: String) -> void:
 	screen.name_input.text = value
