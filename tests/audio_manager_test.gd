@@ -30,7 +30,7 @@ func _run() -> void:
 	var menu_started: bool = manager.play_music(AudioManagerScript.MAIN_MENU_TRACK, 0.0)
 	var menu_stream := manager.get_child(0).stream as AudioStreamOggVorbis
 	_check(menu_started and menu_stream != null and not manager.is_using_fallback_music(), "Main Menu loads the installed Ogg soundtrack instead of fallback music")
-	_check(menu_stream != null and absf(menu_stream.get_length() - 39.0) < 0.02, "installed menu excerpt lasts 39 seconds (source 00:19-00:58)")
+	_check(menu_stream != null and absf(menu_stream.get_length() - 80.0) < 0.02, "the custom 32-bar instrumental lasts exactly 80 seconds")
 	_check(menu_stream != null and menu_stream.loop, "installed menu excerpt loops through the existing AudioManager")
 	await create_timer(0.12).timeout
 	var music_player := manager.get_child(0) as AudioStreamPlayer
@@ -42,10 +42,10 @@ func _run() -> void:
 		_check(music_player.stream == menu_stream and manager._transition_serial == original_serial
 			and music_player.get_playback_position() >= original_position,
 			"role %s keeps the same player position without a new fade or restart" % role.get_file())
-	music_player.seek(38.9)
+	music_player.seek(music_player.stream.get_length() - 0.1)
 	await create_timer(0.35).timeout
 	_check(manager.is_music_playing() and music_player.get_playback_position() < 1.0,
-		"actual Ogg playback wraps to the beginning at the 39-second loop boundary")
+		"actual Ogg playback wraps to the beginning at the installed track loop boundary")
 	music_player.seek(1.0)
 	await create_timer(0.08).timeout
 	manager.set_music_paused(true)
